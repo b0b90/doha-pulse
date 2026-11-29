@@ -1,74 +1,50 @@
-import Image from "next/image";
-import { Hero } from "@/components/landing/Hero";
-import { NavigationButtons } from "@/components/landing/NavigationButtons";
-import { TechStack } from "@/components/landing/TechStack";
+import type { Metadata } from "next";
+import { HomeClient } from "@/components/site/HomeClient";
+import { getAllPostMeta } from "@/lib/blog";
+import { fetchStations } from "@/lib/supabase";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-/**
- * Landing page component (Server Component)
- *
- * Following Next.js 16 best practices:
- * - Server Component by default for better performance
- * - Only child components that need interactivity are Client Components
- * - Image optimization with Next.js Image component
- * - Optimized for dark background with light text
- */
-export default function Home() {
+export const metadata: Metadata = {
+  title: `${SITE_NAME} — EV Charging Stations in Doha, Qatar`,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: SITE_URL,
+    languages: { en: SITE_URL, ar: `${SITE_URL}?lang=ar` },
+  },
+  openGraph: {
+    title: `${SITE_NAME} — EV Charging Stations in Doha, Qatar`,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    type: "website",
+  },
+};
+
+export default async function HomePage() {
+  const stations = await fetchStations();
+  const posts = getAllPostMeta();
+  const verified = stations.filter((s) => s.status === "verified").length;
+
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "EV charging stations in Doha",
+    itemListElement: stations.slice(0, 14).map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE_URL}/stations/${s.slug}`,
+      name: s.name.en,
+    })),
+  };
+
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black">
-      {/* Background image */}
-      <div className="absolute inset-0">
-        <Image
-          src="/vimal-s-GBg3jyGS-Ug-unsplash.jpg"
-          alt="Map background"
-          fill
-          className="object-cover"
-          priority
-        />
-        {/* Darker overlay for better text readability on dark background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
-      </div>
-
-      {/* Unsplash attribution */}
-      <div className="absolute bottom-4 left-4 z-10 text-xs text-white/90">
-        <div className="flex items-center gap-1 px-3 py-2 bg-black/50 backdrop-blur-sm rounded-lg">
-          <span>Photo by</span>
-          <a
-            href="https://unsplash.com/@vimal_s?utm_source=nextjs-leaflet&utm_medium=referral"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-white transition-colors"
-          >
-            Vimal S
-          </a>
-          <span>on</span>
-          <a
-            href="https://unsplash.com?utm_source=nextjs-leaflet&utm_medium=referral"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-white transition-colors"
-          >
-            Unsplash
-          </a>
-        </div>
-      </div>
-
-      {/* Main content */}
-      <main className="relative flex flex-col items-center justify-center min-h-screen">
-        {/* Hero section */}
-        <section className="w-full">
-          <Hero />
-        </section>
-
-        {/* Navigation buttons */}
-        <section className="w-full py-8">
-          <NavigationButtons />
-        </section>
-
-        {/* Tech stack */}
-        <section className="w-full py-8">
-          <TechStack />
-        </section>
-      </main>
-    </div>
+    <>
+      <JsonLd data={itemListJsonLd} />
+      <HomeClient stations={stations} posts={posts} />
+      <p className="sr-only">
+        Doha Pulse lists {verified} verified EV charging stations in Doha,
+        Qatar, operated mainly by Kahramaa through the Tarsheed programme.
+      </p>
+    </>
   );
 }

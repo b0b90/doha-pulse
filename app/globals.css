@@ -1,70 +1,104 @@
 @import "tailwindcss";
 
+/*
+ * Doha Pulse design tokens — see DESIGN.md.
+ * Direction: "Corniche at dusk" — Qatar maroon voice, desert sand paper,
+ * one gold accent, warm ink text. No gradients as decoration.
+ */
+
 :root {
-  /* Base colors */
+  --color-maroon: #8a1538;
+  --color-maroon-deep: #6b1029;
+  --color-maroon-soft: #f6e8ec;
+  --color-sand: #f5f0e8;
+  --color-sand-deep: #eae2d3;
+  --color-gold: #c9a86a;
+  --color-gold-deep: #a98548;
+  --color-ink: #1a1512;
+  --color-ink-soft: #5c554e;
+  --color-paper: #fffdf9;
+  --color-pine: #0e6b5c;
+  --color-ember: #b45309;
+  --color-slate-blue: #33546d;
+  --color-night: #14090d;
+  --color-night-panel: #221016;
 
-  /* Map-specific colors */
-  --map-background: #f5f5f5;
-  --map-border: #e5e5e5;
-
-  /* Dock colors */
-  --dock-background: rgba(255, 255, 255, 0.1);
-  --dock-border: rgba(255, 255, 255, 0.2);
-  --dock-shadow: rgba(0, 0, 0, 0.1);
-
-  /* Button colors */
-  --button-background: rgba(255, 255, 255, 0.8);
-  --button-hover: rgba(255, 255, 255, 1);
-  --button-active: rgba(59, 130, 246, 0.2);
-  --button-disabled: rgba(156, 163, 175, 0.5);
-
-  /* Accent colors */
-  --accent-primary: #3b82f6;
-  --accent-secondary: #8b5cf6;
-  --accent-success: #10b981;
-  --accent-warning: #f59e0b;
-  --accent-error: #ef4444;
-
-  /* Gradient colors */
-  --gradient-start: #3b82f6;
-  --gradient-end: #8b5cf6;
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-maroon);
+  --primary-foreground: #fffdf9;
+  --secondary: var(--color-sand);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-sand);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-sand-deep);
+  --accent-foreground: var(--color-ink);
+  --destructive: #9b2226;
+  --destructive-foreground: #fffdf9;
+  --border: var(--color-sand-deep);
+  --input: var(--color-sand-deep);
+  --ring: var(--color-maroon);
+
+  --map-background: var(--color-sand);
+  --map-border: var(--color-sand-deep);
+  --dock-background: rgba(255, 253, 249, 0.92);
+  --dock-border: rgba(138, 21, 56, 0.14);
+  --dock-shadow: rgba(26, 21, 18, 0.12);
+  --button-background: rgba(255, 253, 249, 0.9);
+  --button-hover: rgba(255, 253, 249, 1);
+  --button-active: rgba(138, 21, 56, 0.12);
+  --button-disabled: rgba(92, 85, 78, 0.5);
+  --accent-primary: var(--color-maroon);
+  --accent-secondary: var(--color-gold);
+  --accent-success: var(--color-pine);
+  --accent-warning: var(--color-ember);
+  --accent-error: var(--destructive);
+  --gradient-start: var(--color-maroon);
+  --gradient-end: var(--color-gold);
 }
 
 @theme inline {
+  --color-maroon: var(--color-maroon);
+  --color-maroon-deep: var(--color-maroon-deep);
+  --color-maroon-soft: var(--color-maroon-soft);
+  --color-sand: var(--color-sand);
+  --color-sand-deep: var(--color-sand-deep);
+  --color-gold: var(--color-gold);
+  --color-gold-deep: var(--color-gold-deep);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-paper: var(--color-paper);
+  --color-pine: var(--color-pine);
+  --color-ember: var(--color-ember);
+  --color-slate-blue: var(--color-slate-blue);
+  --color-night: var(--color-night);
+  --color-night-panel: var(--color-night-panel);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
   --color-map-background: var(--map-background);
   --color-map-border: var(--map-border);
   --color-dock-background: var(--dock-background);
@@ -80,152 +114,55 @@
   --color-accent-error: var(--accent-error);
   --color-gradient-start: var(--gradient-start);
   --color-gradient-end: var(--gradient-end);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
+
+  --font-sans: var(--font-plex-sans-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-arabic-display: var(--font-amiri), "IBM Plex Sans Arabic", serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Base colors */
-
-    /* Map-specific colors */
-    --map-background: #1a1a1a;
-    --map-border: #2a2a2a;
-
-    /* Dock colors */
-    --dock-background: rgba(0, 0, 0, 0.3);
-    --dock-border: rgba(255, 255, 255, 0.1);
-    --dock-shadow: rgba(0, 0, 0, 0.3);
-
-    /* Button colors */
-    --button-background: rgba(0, 0, 0, 0.6);
-    --button-hover: rgba(0, 0, 0, 0.8);
-    --button-active: rgba(59, 130, 246, 0.3);
-    --button-disabled: rgba(75, 85, 99, 0.5);
-
-    /* Accent colors remain the same for consistency */
-  }
-}
-
-/* Dark mode class for manual theme switching */
+/* Dark mode: maroon-black night, same tokens re-pointed */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --color-maroon-soft: #3a1420;
+  --color-sand: #1d1216;
+  --color-sand-deep: #2e1a20;
+  --color-paper: var(--color-night-panel);
+  --color-ink: #f5efe6;
+  --color-ink-soft: #c9bfb2;
+
+  --background: var(--color-night);
+  --foreground: #f5efe6;
+  --card: var(--color-night-panel);
+  --card-foreground: #f5efe6;
+  --popover: var(--color-night-panel);
+  --popover-foreground: #f5efe6;
+  --primary: #a81e46;
+  --primary-foreground: #fffdf9;
+  --secondary: #2e1a20;
+  --secondary-foreground: #f5efe6;
+  --muted: #2e1a20;
+  --muted-foreground: #c9bfb2;
+  --accent: #2e1a20;
+  --accent-foreground: #f5efe6;
+  --border: #2e1a20;
+  --input: #2e1a20;
+  --ring: var(--color-gold);
+
   --map-background: #1a1a1a;
   --map-border: #2a2a2a;
-  --dock-background: rgba(0, 0, 0, 0.3);
-  --dock-border: rgba(255, 255, 255, 0.1);
-  --dock-shadow: rgba(0, 0, 0, 0.3);
-  --button-background: rgba(0, 0, 0, 0.6);
-  --button-hover: rgba(0, 0, 0, 0.8);
-  --button-active: rgba(59, 130, 246, 0.3);
-  --button-disabled: rgba(75, 85, 99, 0.5);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --dock-background: rgba(34, 16, 22, 0.92);
+  --dock-border: rgba(201, 168, 106, 0.2);
+  --dock-shadow: rgba(0, 0, 0, 0.4);
+  --button-background: rgba(34, 16, 22, 0.85);
+  --button-hover: rgba(34, 16, 22, 1);
+  --button-active: rgba(138, 21, 56, 0.35);
+  --button-disabled: rgba(92, 85, 78, 0.5);
 }
 
-/* Blob animation for gradient background */
-@keyframes blob {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-}
-
-@keyframes blob-reverse {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(-30px, 50px) scale(1.1);
-  }
-  66% {
-    transform: translate(20px, -20px) scale(0.9);
-  }
-}
-
-.animate-blob {
-  animation: blob 7s ease-in-out infinite;
-}
-
-.animate-blob-reverse {
-  animation: blob-reverse 7s ease-in-out infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-/* Leaflet CSS import */
 @import "leaflet/dist/leaflet.css";
 @import "tw-animate-css";
 
@@ -237,44 +174,117 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-maroon);
+    color: #fffdf9;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 2px;
+  }
+  [dir="rtl"] .font-display {
+    font-family: var(--font-arabic-display);
   }
 }
 
-/* Custom thin scrollbar styles */
+/* Doha Pulse map pins (Leaflet divIcons) */
+.dp-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--color-maroon);
+  color: #fffdf9;
+  border: 2px solid #fffdf9;
+  box-shadow: 0 2px 8px rgba(26, 21, 18, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dp-pin--ac {
+  background: var(--color-slate-blue);
+}
+.dp-pin--broken {
+  background: var(--color-ember);
+}
+.dp-pin--tesla {
+  background: var(--color-ink);
+}
+.dp-pin--selected {
+  box-shadow:
+    0 0 0 3px var(--color-gold),
+    0 2px 8px rgba(26, 21, 18, 0.35);
+}
+.dp-pin svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Leaflet attribution + controls on sand */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--map-background);
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
+/* Blog article typography (rendered Markdown) */
+.dp-article {
+  line-height: 1.75;
+}
+.dp-article h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.dp-article p {
+  margin-bottom: 1rem;
+}
+.dp-article ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+  margin-bottom: 1rem;
+}
+.dp-article li {
+  margin-bottom: 0.375rem;
+}
+.dp-article strong {
+  font-weight: 600;
+}
+.dp-article a {
+  color: var(--color-maroon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dp-article hr {
+  margin: 2rem 0;
+  border-color: var(--color-sand-deep);
+}
+
+/* Thin scrollbars */
 @layer utilities {
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: rgb(209 213 219) transparent;
+    scrollbar-color: rgb(201 168 106) transparent;
   }
-
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
-
   .scrollbar-thin::-webkit-scrollbar-track {
     background: transparent;
   }
-
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgb(209 213 219);
+    background-color: rgb(201 168 106);
     border-radius: 3px;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(156 163 175);
-  }
-
-  /* Dark mode scrollbar */
-  .dark .scrollbar-thin {
-    scrollbar-color: rgb(75 85 99) transparent;
-  }
-
-  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgb(75 85 99);
-  }
-
-  .dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(107 114 128);
   }
 }
