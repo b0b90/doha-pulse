@@ -57,4 +57,160 @@ export const STATION_IMAGES: Record<string, StationImage> = {
     filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_Legtaifiya_metro_station_asv2024-10_img2.jpg',
     venue: { en: 'Legtaifiya Metro Station', ar: 'محطة مترو لقطيفية' },
   },
+  'qatar-university-metro-park-ride': {
+    src: '/images/stations/qatar-university-metro-park-ride.webp', artist: 'Sky2105',
+    licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_University.Campus.jpg',
+    venue: { en: 'Qatar University campus, near the metro station', ar: 'حرم جامعة قطر، قرب محطة المترو' },
+  },
+  'place-vendome-mall-lusail': {
+    src: '/images/stations/place-vendome-mall-lusail.webp', artist: 'Sonse @ Flickr',
+    licence: 'CC BY 2.0', licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Place_Vendome_shopping_mall_in_Lusail.jpg',
+    venue: { en: 'Place Vendôme Mall, Lusail', ar: 'بلاس فاندوم، لوسيل' },
+  },
+  'darb-al-andalus-monoprix-parking': {
+    src: '/images/stations/darb-al-andalus-monoprix-parking.webp', artist: 'km2bp @ Mapillary.com',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Monoprix_at_Medina_Centrale_in_The_Pearl_Qatar.jpg',
+    venue: { en: 'Monoprix, Medina Centrale, The Pearl', ar: 'مونوبري، ميدينا سنترال، اللؤلؤة' },
+  },
+  'tesla-supercharger-doha-festival-city': {
+    src: '/images/stations/doha-festival-city.webp', artist: 'Preacher lad',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Doha_Festival_City_(2).jpg',
+    venue: { en: 'Doha Festival City', ar: 'دوحة فيستيفال سيتي' },
+  },
+  'doha-festival-city-kahramaa': {
+    src: '/images/stations/doha-festival-city.webp', artist: 'Preacher lad',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Doha_Festival_City_(2).jpg',
+    venue: { en: 'Doha Festival City', ar: 'دوحة فيستيفال سيتي' },
+  },
 };
+
+/** Additional gallery photos per station (same licensing rules as above). */
+export const STATION_GALLERY_EXTRA: Record<string, StationImage[]> = {
+  'katara-cultural-village': [
+    {
+      src: '/images/stations/katara-cultural-village-2.webp', artist: 'Zairon',
+      licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Doha_Katara_Cultural_Village_Katara_Square_2.jpg',
+      venue: { en: 'Katara Cultural Village', ar: 'كتارا – القرية الثقافية' },
+    },
+    {
+      src: '/images/stations/katara-cultural-village-3.webp', artist: 'Zairon',
+      licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Doha_Katara_Cultural_Village_Katara_Square_4.jpg',
+      venue: { en: 'Katara Cultural Village', ar: 'كتارا – القرية الثقافية' },
+    },
+  ],
+  'the-pearl-medina-centrale': [
+    {
+      src: '/images/stations/the-pearl-medina-centrale-2.webp', artist: 'km2bp @ Mapillary.com',
+      licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Landscaping_near_Sevilla_Street_at_Medina_Centrale_in_The_Pearl-Qatar.jpg',
+      venue: { en: 'Medina Centrale, The Pearl', ar: 'ميدينا سنترال، اللؤلؤة' },
+    },
+    {
+      src: '/images/stations/the-pearl-medina-centrale-3.webp', artist: 'km2bp @ Mapillary.com',
+      licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Fountain_at_Alhambra_Plaza_of_Medina_Centrale_in_The_Pearl.jpg',
+      venue: { en: 'Medina Centrale, The Pearl', ar: 'ميدينا سنترال، اللؤلؤة' },
+    },
+  ],
+  'lusail-boulevard': [
+    {
+      src: '/images/stations/lusail-boulevard-2.webp', artist: 'Travel with Nibedit @ YouTube',
+      licence: 'CC BY 3.0', licenceUrl: 'https://creativecommons.org/licenses/by/3.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Lusail_Plaza_Towers_in_2022.png',
+      venue: { en: 'Lusail Plaza Towers, Lusail Boulevard area', ar: 'أبراج لوسيل بلازا، منطقة بوليفارد لوسيل' },
+    },
+  ],
+  'kahramaa-solar-pv-mesaimeer': [
+    {
+      src: '/images/stations/kahramaa-solar-pv-mesaimeer-2.webp', artist: 'bobbyqat @ Mapillary.com',
+      licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:View_of_Al_Maamoura_from_Mesaimeer_Road.jpg',
+      venue: { en: 'Mesaimeer area', ar: 'منطقة مسيمير' },
+    },
+  ],
+  'msheireb-downtown-doha': [
+    {
+      src: '/images/stations/msheireb-downtown-doha-2.webp', artist: 'A.Savin',
+      licence: 'FAL', licenceUrl: 'http://artlibre.org/licence/lal/en',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_View_from_The_Town_Msheireb_in_Doha_asv2024-10_img2.jpg',
+      venue: { en: 'Msheireb Downtown Doha', ar: 'مشيرب قلب الدوحة' },
+    },
+    {
+      src: '/images/stations/msheireb-downtown-doha-3.webp', artist: 'bobbyqat @ Mapillary.com',
+      licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Musheireb_downtown_on_Abdullah_Bin_Thani_Street_in_2021.jpg',
+      venue: { en: 'Msheireb Downtown Doha', ar: 'مشيرب قلب الدوحة' },
+    },
+  ],
+  'souq-waqif-car-park': [
+    {
+      src: '/images/stations/souq-waqif-car-park-2.webp', artist: 'Adam Jones from Kelowna, BC, Canada',
+      licence: 'CC BY-SA 2.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Architectural_Detail_-_Souq_Waqif_-_Doha_-_Qatar_-_01_(34452355192).jpg',
+      venue: { en: 'Souq Waqif', ar: 'سوق واقف' },
+    },
+    {
+      src: '/images/stations/souq-waqif-car-park-3.webp', artist: 'Michael Coghlan @ Flickr',
+      licence: 'CC BY-SA 2.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Crowd_waiting_for_the_Ramadan_cannon_at_Souq_Waqif_in_Doha.jpg',
+      venue: { en: 'Souq Waqif', ar: 'سوق واقف' },
+    },
+  ],
+  'hamad-international-airport-east-car-park': [
+    {
+      src: '/images/stations/hamad-international-airport-east-car-park-2.webp', artist: 'Davide Mauro',
+      licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Hamad_International_Airport.jpg',
+      venue: { en: 'Hamad International Airport', ar: 'مطار حمد الدولي' },
+    },
+    {
+      src: '/images/stations/hamad-international-airport-east-car-park-3.webp', artist: 'Slyronit',
+      licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Doha_Hamad_International_Airport_2.jpg',
+      venue: { en: 'Hamad International Airport', ar: 'مطار حمد الدولي' },
+    },
+  ],
+  'legtaifiya-metro-station': [
+    {
+      src: '/images/stations/legtaifiya-metro-station-2.webp', artist: 'A.Savin',
+      licence: 'FAL', licenceUrl: 'http://artlibre.org/licence/lal/en',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_Legtaifiya_metro_station_asv2024-10_img4.jpg',
+      venue: { en: 'Legtaifiya Metro Station', ar: 'محطة مترو لقطيفية' },
+    },
+    {
+      src: '/images/stations/legtaifiya-metro-station-3.webp', artist: 'A.Savin',
+      licence: 'FAL', licenceUrl: 'http://artlibre.org/licence/lal/en',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_Legtaifiya_metro_station_asv2024-10_img3.jpg',
+      venue: { en: 'Legtaifiya Metro Station', ar: 'محطة مترو لقطيفية' },
+    },
+  ],
+  'place-vendome-mall-lusail': [
+    {
+      src: '/images/stations/place-vendome-mall-lusail-2.webp', artist: 'Travel with Nibedit @ YouTube',
+      licence: 'CC BY 3.0', licenceUrl: 'https://creativecommons.org/licenses/by/3.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Lusail_and_Place_Vendome_Mall_in_2022.png',
+      venue: { en: 'Place Vendôme Mall, Lusail', ar: 'بلاس فاندوم، لوسيل' },
+    },
+  ],
+  'darb-al-andalus-monoprix-parking': [
+    {
+      src: '/images/stations/darb-al-andalus-monoprix-parking-2.webp', artist: 'km2bp @ Mapillary.com',
+      licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      filePage: 'https://commons.wikimedia.org/wiki/File:Souq_Al_Medina_at_Medina_Centrale_in_The_Pearl_Qatar.jpg',
+      venue: { en: 'Medina Centrale, The Pearl', ar: 'ميدينا سنترال، اللؤلؤة' },
+    },
+  ],
+};
+
+/** All venue photos for a station: card/header image first, then extras. */
+export const galleryFor = (slug: string): StationImage[] => [
+  ...(STATION_IMAGES[slug] ? [STATION_IMAGES[slug]] : []),
+  ...(STATION_GALLERY_EXTRA[slug] ?? []),
+];

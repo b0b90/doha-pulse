@@ -10,7 +10,8 @@
     "check": "astro check",
     "prebuild": "mkdir -p public/vendor && cp node_modules/maplibre-gl/dist/maplibre-gl.css node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/vendor/",
     "indexnow": "node scripts/indexnow.mjs --all",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "fetch-candidates": "node scripts/fetch-candidates.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

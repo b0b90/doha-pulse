@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import queue from '../../data/candidates.json';
+
+const candidates = queue.candidates as any[];
+const fetchedAt = queue.fetchedAt;
+---
+<Base lang="en" title="DohaPulse admin — candidate review" description="Internal review queue for candidate charging stations." noindex>
+  <section class="band intro"><div class="wrap">
+    <h1>Station candidate review</h1>
+    <p class="lead">Fetched {fetchedAt ? new Date(fetchedAt).toUTCString() : 'never'} · {candidates.length} candidate{candidates.length === 1 ? '' : 's'} awaiting review.</p>
+  </div></section>
+  <div class="wrap body">
+    <div class="how card">
+      <h2>How this works</h2>
+      <ol>
+        <li>Run <code>OCM_API_KEY=… npm run fetch-candidates</code> in the repo (pulls Open Charge Map + OpenStreetMap, diffs against our stations).</li>
+        <li>Review each candidate below and Approve or Reject. Decisions are stored in this browser only.</li>
+        <li>Export the approved JSON, merge it into <code>src/data/stations.json</code> by hand (fill Arabic name/notes, district, area tag), then commit and push.</li>
+      </ol>
+      <p><b>Honest limit:</b> this is a static site, so this page cannot write to the repository or publish anything by itself. Approval here only prepares the export file.</p>
+      <div class="row">
+        <button id="export" class="btn btn-primary" type="button">Export approved JSON</button>
+        <button id="reset" class="btn btn-ghost" type="button">Clear decisions</button>
+        <span id="tally" aria-live="polite"></span>
+      </div>
+    </div>
+
+    {candidates.length === 0 && <p class="empty">Queue is empty. Run the fetch script, rebuild, and new or changed stations will appear here.</p>}
+    <div class="cards">
+      {candidates.map((c) => (
+        <article class="card cand" data-id={c.id}>
+          <div class="chead">
+            <span class:list={['kind', c.kind]}>{c.kind}</span>
+            <span class="src">{c.source}</span>
+            <span class="decision" data-decision></span>
+          </div>
+          <h3>{c.name}</h3>
+          <dl>
+            {c.address && <><dt>Address</dt><dd>{c.address}</dd></>}
+            <dt>Coordinates</dt><dd>{c.lat}, {c.lng}</dd>
+            {c.operator && <><dt>Operator</dt><dd>{c.operator}</dd></>}
+            {c.maxKw && <><dt>Max power</dt><dd>{c.maxKw} kW</dd></>}
+            {c.connectors?.length > 0 && <><dt>Connectors</dt><dd>{c.connectors.map((x: any) => `${x.count ?? '?'} × ${x.type}${x.kw ? ` ${x.kw} kW` : ''}`).join(', ')}</dd></>}
+            {c.status && <><dt>Status</dt><dd>{c.status}</dd></>}
+            {c.usageCost && <><dt>Usage cost</dt><dd>{c.usageCost}</dd></>}
+            {c.lastVerified && <><dt>Last verified</dt><dd>{String(c.lastVerified).slice(0, 10)}</dd></>}
+            {c.matchedSlug && <><dt>Matches ours</dt><dd>{c.matchedSlug}</dd></>}
+            {c.changes?.length > 0 && <><dt>Changes</dt><dd>{c.changes.join('; ')}</dd></>}
+          </dl>
+          <p class="links">
+            <a href={c.sourceUrl} rel="noopener">Source listing</a>
+            {c.alsoIn?.map((u: string) => <> · <a href={u} rel="noopener">also listed here</a></>)}
+            {' · '}<a href={`https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lng}#map=16/${c.lat}/${c.lng}`} rel="noopener">View on OSM</a>
+          </p>
+          <div class="row">
+            <button type="button" class="btn approve" data-approve>Approve</button>
+            <button type="button" class="btn reject" data-reject>Reject</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+<script define:vars={{ candidates }}>
+  const KEY = 'dohapulse-admin-decisions';
+  const decisions = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const save = () => localStorage.setItem(KEY, JSON.stringify(decisions));
+  const tally = document.getElementById('tally');
+  function render() {
+    let a = 0, r = 0;
+    document.querySelectorAll('.cand').forEach((card) => {
+      const d = decisions[card.dataset.id];
+      card.classList.toggle('is-approved', d === 'approved');
+      card.classList.toggle('is-rejected', d === 'rejected');
+      card.querySelector('[data-decision]').textContent = d ? d : '';
+      if (d === 'approved') a++; if (d === 'rejected') r++;
+    });
+    tally.textContent = `${a} approved · ${r} rejected · ${candidates.length - a - r} undecided`;
+  }
+  document.querySelectorAll('.cand').forEach((card) => {
+    card.querySelector('[data-approve]').addEventListener('click', () => { decisions[card.dataset.id] = 'approved'; save(); render(); });
+    card.querySelector('[data-reject]').addEventListener('click', () => { decisions[card.dataset.id] = 'rejected'; save(); render(); });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    Object.keys(decisions).forEach((k) => delete decisions[k]); save(); render();
+  });
+  document.getElementById('export').addEventListener('click', () => {
+    const approved = candidates.filter((c) => decisions[c.id] === 'approved').map((c) => ({
+      id: '', slug: '',
+      name: { en: c.name, ar: '' },
+      district: '', districtAr: '', operator: c.operator || '',
+      address: c.address || '', lat: c.lat, lng: c.lng, coordsApproximate: true,
+      connectors: (c.connectors || []).map((x) => ({ type: 'CCS2', count: x.count ?? null, kw: x.kw ?? 0 })),
+      maxKw: c.maxKw ?? null, reportedKw: null, pricing: 'variable', status: 'unverified',
+      amenities: [], hours: null, notes: '', notesAr: '',
+      sourceUrl: c.sourceUrl, sourceName: { en: c.source, ar: c.source },
+      areaTag: 'public', fieldVisit: null,
+      sourceChecked: new Date().toISOString().slice(0, 10),
+      _candidate: { id: c.id, kind: c.kind, matchedSlug: c.matchedSlug, changes: c.changes || [] },
+    }));
+    const blob = new Blob([JSON.stringify({ approved }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dohapulse-approved-stations.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  render();
+</script>
+<style>
+  .intro { padding-block: 40px 48px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); color: #fff; }
+  .lead { color: var(--rose-2); margin-block-start: 10px; }
+  .body { padding-block: 32px 72px; display: flex; flex-direction: column; gap: 24px; }
+  .how { padding: 26px; }
+  .how ol { padding-inline-start: 1.3em; margin-block: 12px; display: grid; gap: 8px; }
+  code { background: var(--rose-bg); padding: 2px 7px; border-radius: 6px; font-size: .92em; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block-start: 16px; }
+  .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .cand { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .cand.is-approved { outline: 2px solid var(--ok); }
+  .cand.is-rejected { opacity: .55; }
+  .chead { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+  .kind { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; background: var(--warn-bg); color: #7a4b00; }
+  .kind.changed { background: var(--rose-bg); color: var(--maroon); }
+  .src { color: var(--muted); }
+  .decision { margin-inline-start: auto; font-weight: 700; text-transform: capitalize; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; font-size: 15px; }
+  dt { color: var(--muted); } dd { margin: 0; }
+  .links { font-size: 14px; }
+  .approve { background: var(--ok); color: #fff; }
+  .reject { background: #fff; border-color: var(--line-2); color: var(--ink); }
+  .empty { color: var(--muted); }
+</style>
+</Base>

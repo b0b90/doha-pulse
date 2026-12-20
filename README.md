@@ -47,6 +47,7 @@ person" badge); `coordsApproximate` marks pins on the venue, not the bay.
 | `/guides/` and `/guides/<slug>/` | Guides and news |
 | `/tools/charging-cost/` and `/ar/tools/charging-cost/` | Cost calculator |
 | `/about/` | About and how we verify |
+| `/admin/` | Candidate review queue (noindex, not in sitemap) |
 | `/sitemap-index.xml`, `/rss.xml`, `/llms.txt`, `/robots.txt` | For search engines and AI tools |
 
 SEO built in: per-page titles and descriptions, canonical URLs, hreflang
@@ -65,6 +66,26 @@ deployment at the `deploy` branch (directory: `public_html`) with auto-deploy on
 - Station field visits: fill `fieldVisit`, exact coordinates and plug counts
 - Station photos from visits (AVIF/WebP via Astro Image)
 - Arabic versions of the guides; named author on the About page
-- Admin dashboard (Payload CMS) for editing stations and guides
+- Richer station editing (facilities/photos are edited in `src/data/stations.json` and `src/lib/images.ts` for now)
+
+## Adding new stations (fetch + approve)
+
+1. `OCM_API_KEY=… npm run fetch-candidates` — pulls Qatar POIs from Open
+   Charge Map (free key from openchargemap.org/profile/applications; the key
+   is read from the environment only, never commit it) and OpenStreetMap
+   Overpass (`amenity=charging_station`), diffs them against
+   `src/data/stations.json`, and writes the review queue to
+   `src/data/candidates.json`.
+2. Open `/admin/` (local dev or live; noindex, excluded from the sitemap),
+   Approve or Reject each candidate. Decisions live in your browser's
+   localStorage.
+3. Export the approved JSON from `/admin/`, merge the entries into
+   `src/data/stations.json` by hand (Arabic name/notes, district, area tag,
+   facilities from official sources), then commit and push.
+
+Honest limit: DohaPulse is a static site, so `/admin/` cannot write to the
+repository or publish by itself. Approval only prepares the export file;
+the merge + commit is the publishing step. Nothing from OCM/OSM goes live
+without that human review.
 - IndexNow is wired: key file in `public/`, `scripts/indexnow.mjs` pings
   changed URLs after each deploy (`npm run indexnow` pings every sitemap URL)

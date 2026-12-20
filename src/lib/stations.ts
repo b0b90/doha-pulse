@@ -12,6 +12,24 @@ export type ConnectorType = 'CCS2' | 'Type 2' | 'CHAdeMO' | 'Type 1' | 'Tesla';
 export type Pricing = 'free-reported' | 'check-tarsheed-app' | 'variable';
 export type Status = 'listed' | 'unverified' | 'reported-broken';
 
+/** Venue facilities, populated only from citable official/public sources.
+ *  null / missing = not confirmed; never guess a phone, hours or feature. */
+export interface Facilities {
+  phone?: string | null;
+  email?: string | null;
+  website?: string | null;
+  hours?: string | null;
+  wheelchair?: boolean | null;
+  parking?: boolean | string | null;
+  covered?: boolean | null;
+  toilets?: boolean | null;
+  food?: boolean | null;
+  wifi?: boolean | null;
+  payment?: string | null;
+  accessNotes?: string | null;
+  accessNotesAr?: string | null;
+}
+
 export interface Station {
   id: string;
   slug: string;
@@ -35,6 +53,9 @@ export interface Station {
   sourceUrl?: string;
   sourceName?: { en: string; ar: string };
   areaTag: 'mall' | 'metro' | 'airport' | 'landmark' | 'public' | 'petrol' | 'parking';
+  facilities?: Facilities;
+  facilitiesSource?: string;
+  facilitiesSources?: string[];
   fieldVisit: string | null;
   sourceChecked: string;
 }

@@ -8,13 +8,14 @@ const { lang } = Astro.props;
 const ar = lang === 'ar';
 const p = (path: string) => localePath(lang, path);
 
-// Equirectangular projection of Qatar bounds into a 400x520 viewBox,
-// with longitude scaled by cos(lat) so the peninsula keeps its real shape.
+// Qatar outline as the background inside the original hero circle:
+// equirectangular projection (lng scaled by cos(lat)) fitted into a
+// 520x520 viewBox, clipped to the circle, grid + rings over the map.
 const pts = outline as [number, number][];
 const lngs = pts.map((c) => c[0]), lats = pts.map((c) => c[1]);
 const [minLng, maxLng, minLat, maxLat] = [Math.min(...lngs), Math.max(...lngs), Math.min(...lats), Math.max(...lats)];
 const kx = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
-const W = 400, H = 520, PAD = 18;
+const W = 520, H = 520, C = W / 2, R = 248, PAD = 46;
 const scale = Math.min((W - PAD * 2) / ((maxLng - minLng) * kx), (H - PAD * 2) / (maxLat - minLat));
 const ox = (W - (maxLng - minLng) * kx * scale) / 2;
 const oy = (H - (maxLat - minLat) * scale) / 2;
@@ -25,28 +26,58 @@ const dots = stations.map((s) => ({
   x: X(s.lng), y: Y(s.lat), fast: isFast(s), name: s.name[lang], slug: s.slug, kw: s.maxKw,
 }));
 const labels = [
-  { text: ar ? 'لوسيل' : 'Lusail', lng: 51.49, lat: 25.42, anchor: 'end' },
-  { text: ar ? 'الدوحة' : 'Doha', lng: 51.53, lat: 25.29, anchor: 'end' },
-  { text: ar ? 'الوكرة' : 'Al Wakrah', lng: 51.60, lat: 25.16, anchor: 'end' },
+  { text: ar ? 'لوسيل' : 'Lusail', lng: 51.49, lat: 25.42 },
+  { text: ar ? 'الدوحة' : 'Doha', lng: 51.53, lat: 25.29 },
+  { text: ar ? 'الوكرة' : 'Al Wakrah', lng: 51.60, lat: 25.16 },
 ];
+const rings = [R, R * 0.78, R * 0.56, R * 0.34];
 ---
 <figure class="qmap">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="qmap-t">
     <title id="qmap-t">{ar ? `خريطة قطر ومواقع ${stations.length} محطة شحن` : `Map of Qatar with ${stations.length} charging stations`}</title>
-    <path d={path} fill="#4a0828" stroke="#c9a3b6" stroke-width="1.6" stroke-linejoin="round" />
-    {labels.map((l) => (
-      <text x={X(l.lng) - 10} y={Y(l.lat)} text-anchor={l.anchor} fill="#ebd7e1" font-size="15" font-weight="600">{l.text}</text>
-    ))}
-    {dots.map((d) => (
-      <a href={p(`/stations/${d.slug}/`)} aria-label={`${d.name}, ${d.kw} kW`}>
-        <circle class="halo" cx={d.x} cy={d.y} r="13" fill="transparent" />
-        <circle class="pin" cx={d.x} cy={d.y} r={d.fast ? 6.5 : 5}
-          fill={d.fast ? '#ffffff' : '#c9a3b6'} stroke="#5c0931" stroke-width="1.6">
-          <title>{d.name} · {d.kw} kW</title>
-        </circle>
-      </a>
-    ))}
-    <text x={W - 22} y="30" text-anchor="middle" fill="#c9a3b6" font-size="13">{ar ? 'شمال' : 'N'}</text>
+    <defs>
+      <clipPath id="qmap-clip"><circle cx={C} cy={C} r={R} /></clipPath>
+      <radialGradient id="qmap-sea" cx="50%" cy="38%" r="75%">
+        <stop offset="0%" stop-color="#6d0e3a" />
+        <stop offset="70%" stop-color="#4a0828" />
+        <stop offset="100%" stop-color="#38061e" />
+      </radialGradient>
+      <linearGradient id="qmap-land" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8a1a4d" />
+        <stop offset="100%" stop-color="#5c0931" />
+      </linearGradient>
+      <pattern id="qmap-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+        <path d="M26 0H0V26" fill="none" stroke="#f2c9da" stroke-opacity="0.14" stroke-width="1" />
+      </pattern>
+      <filter id="qmap-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="10" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+
+    <circle cx={C} cy={C} r={R} fill="url(#qmap-sea)" />
+    <g clip-path="url(#qmap-clip)">
+      <path d={path} fill="url(#qmap-land)" stroke="#e8b7cb" stroke-width="2" stroke-linejoin="round" filter="url(#qmap-glow)" />
+      <rect x="0" y="0" width={W} height={H} fill="url(#qmap-grid)" />
+      {rings.slice(1).map((r) => (
+        <circle cx={C} cy={C} r={r} fill="none" stroke="#f2c9da" stroke-opacity="0.16" stroke-dasharray="3 7" />
+      ))}
+      {labels.map((l) => (
+        <text x={X(l.lng) - 26} y={Y(l.lat)} text-anchor="end" fill="#f6e3ec" font-size="16" font-weight="600">{l.text}</text>
+      ))}
+      {dots.map((d) => (
+        <a href={p(`/stations/${d.slug}/`)} aria-label={`${d.name}, ${d.kw} kW`}>
+          <circle class="halo" cx={d.x} cy={d.y} r="15" fill="transparent" />
+          <circle class="pin" cx={d.x} cy={d.y} r={d.fast ? 7 : 5.5}
+            fill={d.fast ? '#ffffff' : '#c9a3b6'} stroke="#5c0931" stroke-width="1.8">
+            <title>{d.name} · {d.kw} kW</title>
+          </circle>
+        </a>
+      ))}
+    </g>
+    <circle cx={C} cy={C} r={R} fill="none" stroke="#c9a3b6" stroke-opacity="0.55" stroke-width="1.6" />
+    <circle cx={C} cy={C} r={R + 9} fill="none" stroke="#f2c9da" stroke-opacity="0.18" stroke-width="1" />
+    <text x={C} y="34" text-anchor="middle" fill="#e8b7cb" font-size="14" font-weight="600">{ar ? 'شمال' : 'N ↑'}</text>
   </svg>
   <figcaption class="legend">
     <span><i class="dot fast"></i>{ar ? 'شحن سريع DC' : 'Fast DC'}</span>
@@ -55,12 +86,12 @@ const labels = [
   </figcaption>
 </figure>
 <style>
-  .qmap { flex: 1 1 320px; max-width: 430px; margin: 0 auto; }
+  .qmap { flex: 1 1 340px; max-width: 480px; margin: 0 auto; filter: drop-shadow(0 24px 60px rgba(20, 0, 10, 0.45)); }
   .qmap svg { width: 100%; height: auto; }
   .qmap a:hover .pin, .qmap a:focus-visible .pin { fill: #f2c9da; }
-  .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--rose-2); margin-block-start: 8px; }
+  .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--rose-2); margin-block-start: 10px; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
   .dot.fast { background: #fff; } .dot.ac { background: #c9a3b6; }
   .credit { color: #c9a3b6; }
-  @media (max-width: 760px) { .qmap { max-width: 340px; } }
+  @media (max-width: 760px) { .qmap { max-width: 320px; } }
 </style>

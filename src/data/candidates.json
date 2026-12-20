@@ -1,0 +1,128 @@
+{
+  "fetchedAt": "2026-12-20T14:41:28.517Z",
+  "candidates": [
+    {
+      "id": "osm-node-4145258089",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4145258089",
+      "name": "Unnamed charging station",
+      "address": "",
+      "lat": 25.1630181,
+      "lng": 51.4509523,
+      "operator": null,
+      "connectors": [],
+      "maxKw": null,
+      "status": null,
+      "usageCost": null,
+      "lastVerified": null,
+      "tags": {
+        "amenity": "charging_station"
+      },
+      "kind": "new",
+      "matchedSlug": null
+    },
+    {
+      "id": "osm-node-4269349089",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4269349089",
+      "name": "Quality Speciality Gases",
+      "address": "",
+      "lat": 25.2599713,
+      "lng": 51.4935243,
+      "operator": "Quality Speciality Gases",
+      "connectors": [],
+      "maxKw": null,
+      "status": null,
+      "usageCost": null,
+      "lastVerified": null,
+      "tags": {
+        "amenity": "charging_station",
+        "operator": "Quality Speciality Gases"
+      },
+      "kind": "new",
+      "matchedSlug": null
+    },
+    {
+      "id": "osm-node-4584076889",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4584076889",
+      "name": "Bul Hemmaid Super Substation",
+      "address": "",
+      "lat": 25.1167725,
+      "lng": 51.513937,
+      "operator": "Bul Hemmaid Super Substation",
+      "connectors": [],
+      "maxKw": null,
+      "status": null,
+      "usageCost": null,
+      "lastVerified": null,
+      "tags": {
+        "amenity": "charging_station",
+        "operator": "Bul Hemmaid Super Substation"
+      },
+      "kind": "new",
+      "matchedSlug": null
+    },
+    {
+      "id": "osm-node-7206528883",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/7206528883",
+      "name": "Unnamed charging station",
+      "address": "",
+      "lat": 25.375388,
+      "lng": 51.5508283,
+      "operator": null,
+      "connectors": [],
+      "maxKw": null,
+      "status": null,
+      "usageCost": null,
+      "lastVerified": null,
+      "tags": {
+        "amenity": "charging_station",
+        "image": "https://images.mapillary.com/ldkHd2Kefj8M1JuGPG9MWA/thumb-2048.jpg",
+        "mapillary": "491421412144917"
+      },
+      "kind": "new",
+      "matchedSlug": null
+    },
+    {
+      "id": "osm-node-13688383701",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/13688383701",
+      "name": "Doha Festival City Supercharger",
+      "address": "",
+      "lat": 25.3856459,
+      "lng": 51.440812,
+      "operator": "Tesla",
+      "connectors": [],
+      "maxKw": null,
+      "status": null,
+      "usageCost": "fee=yes",
+      "lastVerified": null,
+      "tags": {
+        "access": "yes",
+        "amenity": "charging_station",
+        "brand": "Tesla Supercharger",
+        "brand:website": "https://www.tesla.com/supercharger",
+        "brand:wikidata": "Q17089620",
+        "fee": "yes",
+        "frequency": "0",
+        "motorcar": "designated",
+        "name": "Doha Festival City Supercharger",
+        "network": "Supercharger",
+        "network:website": "https://www.tesla.com/supercharger",
+        "network:wikidata": "Q17089620",
+        "opening_hours": "24/7",
+        "operator": "Tesla",
+        "operator:wikidata": "Q478214",
+        "ref:tesla": "412160",
+        "website": "https://www.tesla.com/findus/location/supercharger/412160"
+      },
+      "kind": "new",
+      "matchedSlug": null,
+      "alsoIn": [
+        "https://www.openstreetmap.org/node/13688398102"
+      ]
+    }
+  ]
+}

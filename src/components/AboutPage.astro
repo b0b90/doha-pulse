@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { STATION_IMAGES } from '../lib/images';
+import { STATION_IMAGES, STATION_GALLERY_EXTRA } from '../lib/images';
 import { stations } from '../lib/stations';
 import { SITE, localePath, type Lang } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === 'ar';
-const credits = Object.entries(STATION_IMAGES).map(([slug, img]) => ({
+const credits = [
+  ...Object.entries(STATION_IMAGES).map(([slug, img]) => ({ slug, img })),
+  ...Object.entries(STATION_GALLERY_EXTRA).flatMap(([slug, imgs]) => imgs.map((img) => ({ slug, img }))),
+].map(({ slug, img }) => ({
   slug, img, name: stations.find((s) => s.slug === slug)?.name[lang] ?? slug,
 }));
 const T = ar ? {

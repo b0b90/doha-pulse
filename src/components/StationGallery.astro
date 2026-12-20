@@ -1,0 +1,74 @@
+---
+import type { StationImage } from '../lib/images';
+import type { Lang } from '../lib/site';
+
+interface Props { images: StationImage[]; lang: Lang; name: string }
+const { images, lang, name } = Astro.props;
+const ar = lang === 'ar';
+---
+{images.length > 0 && (
+  <section class="card pad gallery" aria-label={ar ? 'صور المكان' : 'Venue photos'}>
+    <h2>{ar ? 'صور المكان' : 'Venue photos'}</h2>
+    <div class="track" data-gallery-track tabindex="0">
+      {images.map((img, i) => (
+        <figure class="slide img-grid">
+          <img src={img.src} alt={`${img.venue[lang]} — ${name}`} loading={i === 0 ? 'eager' : 'lazy'} width="1200" height="800" />
+          <figcaption>
+            {ar ? `صورة المكان (${img.venue.ar})` : `Venue photo (${img.venue.en})`}: {img.artist},{' '}
+            <a href={img.licenceUrl} rel="noopener license">{img.licence}</a>,{' '}
+            <a href={img.filePage} rel="noopener">{ar ? 'عبر ويكيميديا كومنز' : 'via Wikimedia Commons'}</a>
+            {images.length > 1 && <span class="count">{i + 1} / {images.length}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    {images.length > 1 && (
+      <div class="controls">
+        <button type="button" class="arrow" data-gallery-prev aria-label={ar ? 'الصورة السابقة' : 'Previous photo'}>{ar ? '→' : '←'}</button>
+        <div class="dots">
+          {images.map((_, i) => (
+            <button type="button" class:list={['dotbtn', { on: i === 0 }]} data-gallery-dot={i} aria-label={`${ar ? 'صورة' : 'Photo'} ${i + 1}`}></button>
+          ))}
+        </div>
+        <button type="button" class="arrow" data-gallery-next aria-label={ar ? 'الصورة التالية' : 'Next photo'}>{ar ? '←' : '→'}</button>
+      </div>
+    )}
+  </section>
+)}
+<script>
+  document.querySelectorAll('.gallery').forEach((g) => {
+    const track = g.querySelector('[data-gallery-track]') as HTMLElement | null;
+    if (!track) return;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...g.querySelectorAll('[data-gallery-dot]')] as HTMLElement[];
+    const rtl = document.documentElement.dir === 'rtl';
+    const go = (i: number) => {
+      const idx = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: (rtl ? -1 : 1) * idx * track.clientWidth, behavior: 'smooth' });
+    };
+    const current = () => Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+    g.querySelector('[data-gallery-prev]')?.addEventListener('click', () => go(current() - 1));
+    g.querySelector('[data-gallery-next]')?.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    track.addEventListener('scroll', () => {
+      const i = current();
+      dots.forEach((d, j) => d.classList.toggle('on', i === j));
+    }, { passive: true });
+  });
+</script>
+<style>
+  .pad { padding: 26px; }
+  h2 { font-size: 24px; margin-block-end: 14px; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; position: relative; }
+  .slide img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .slide::before { z-index: 2; }
+  figcaption { position: relative; z-index: 3; font-size: 13px; color: var(--muted); padding: 10px 2px 0; }
+  .count { float: inline-end; font-weight: 600; }
+  .controls { display: flex; align-items: center; justify-content: space-between; margin-block-start: 10px; }
+  .arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff; color: var(--maroon); font-size: 20px; cursor: pointer; }
+  .dots { display: flex; gap: 8px; }
+  .dotbtn { width: 12px; height: 12px; border-radius: 50%; border: 0; background: var(--line-2); cursor: pointer; padding: 0; }
+  .dotbtn.on { background: var(--maroon); }
+</style>

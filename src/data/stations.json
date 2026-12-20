@@ -17,6 +17,30 @@
    ],
    "coordsApproximate": true,
    "district": "Doha Festival City",
+   "districtAr": "دوحة فيستيفال سيتي",
+   "facilities": {
+    "accessNotes": "Superchargers in the mall car park. OpenStreetMap lists the charging station as covered, fee applies, 24/7; mall hours differ.",
+    "covered": true,
+    "email": "info@dohafestivalcity.com",
+    "food": true,
+    "hours": "Mall: Sat-Wed 10:00-22:00, Thu-Fri 10:00-23:00 (closed during Friday prayers)",
+    "parking": "Multi-level and surface car parks; VIP valet parking",
+    "payment": null,
+    "phone": "+974 4035 4444",
+    "toilets": true,
+    "website": "https://www.dohafestivalcity.com",
+    "wheelchair": true,
+    "wifi": true
+   },
+   "facilitiesSource": "https://www.dohafestivalcity.com/home/leasing",
+   "facilitiesSources": [
+    "https://www.dohafestivalcity.com/home/leasing",
+    "https://www.dohafestivalcity.com/home/whats-inside/signature-service",
+    "https://www.openstreetmap.org/node/13688398102",
+    "https://www.openstreetmap.org/way/727490601",
+    "https://www.tesla.com/findus/location/supercharger/412160"
+   ],
+   "fieldVisit": null,
    "hours": "24/7",
    "id": "tesla-supercharger-doha-festival-city",
    "lat": 25.386,
@@ -27,20 +51,18 @@
     "en": "Tesla Supercharger — Doha Festival City"
    },
    "notes": "12 stalls, up to 250 kW, CCS2. Recent driver check-ins on PlugShare report 8 of 12 stalls not working (station score 6.9/10). Verify in the Tesla app before you go.",
+   "notesAr": "12 موقف شحن، بقدرة تصل إلى 250 كيلوواط، بموصل CCS2. تشير تسجيلات حديثة للسائقين على PlugShare إلى أن 8 من أصل 12 موقفًا لا تعمل (تقييم المحطة 6.9/10). تحقق من تطبيق Tesla قبل التوجه إليها.",
    "operator": "Tesla",
    "pricing": "variable",
    "reportedKw": null,
    "slug": "tesla-supercharger-doha-festival-city",
-   "status": "reported-broken",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "دوحة فيستيفال سيتي",
-   "notesAr": "12 موقف شحن، بقدرة تصل إلى 250 كيلوواط، بموصل CCS2. تشير تسجيلات حديثة للسائقين على PlugShare إلى أن 8 من أصل 12 موقفًا لا تعمل (تقييم المحطة 6.9/10). تحقق من تطبيق Tesla قبل التوجه إليها.",
-   "sourceUrl": "https://www.tesla.com/findus/location/supercharger/412160",
    "sourceName": {
-    "en": "Tesla Supercharger listing (site 412160), cross-checked on OpenStreetMap",
-    "ar": "قائمة محطة تسلا للشحن السريع (موقع 412160)، مدققة مع OpenStreetMap"
-   }
+    "ar": "قائمة محطة تسلا للشحن السريع (موقع 412160)، مدققة مع OpenStreetMap",
+    "en": "Tesla Supercharger listing (site 412160), cross-checked on OpenStreetMap"
+   },
+   "sourceUrl": "https://www.tesla.com/findus/location/supercharger/412160",
+   "status": "reported-broken"
   },
   {
    "address": "Katara Cultural Village, Doha, Qatar",
@@ -59,6 +81,29 @@
    ],
    "coordsApproximate": false,
    "district": "Katara",
+   "districtAr": "كتارا",
+   "facilities": {
+    "accessNotes": "Chargers in Katara Cultural Village; underground parking on site. No single official opening-hours listing found for the open-air village.",
+    "covered": true,
+    "email": "info@katara.net",
+    "food": true,
+    "hours": null,
+    "parking": "Underground and surface parking",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "+974 4408 0000",
+    "toilets": true,
+    "website": "https://www.katara.net/en",
+    "wheelchair": true,
+    "wifi": null
+   },
+   "facilitiesSource": "https://www.katara.net/en",
+   "facilitiesSources": [
+    "https://www.katara.net/en",
+    "https://yearsofculture.qa/posts/discover-the-magic-of-katara-opera-house",
+    "https://www.openstreetmap.org/relation/10668598",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "katara-cultural-village",
    "lat": 25.3609,
@@ -69,20 +114,18 @@
     "en": "Katara Cultural Village"
    },
    "notes": "180 kW DC fast charging. Connector count not yet verified — check the Tarsheed app.",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 180 كيلوواط. لم يتم التحقق بعد من عدد الموصلات — تحقق من تطبيق ترشيد.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "katara-cultural-village",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "كتارا",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 180 كيلوواط. لم يتم التحقق بعد من عدد الموصلات — تحقق من تطبيق ترشيد.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Medina Centrale, The Pearl, Doha, Qatar",
@@ -101,6 +144,28 @@
    ],
    "coordsApproximate": true,
    "district": "The Pearl",
+   "districtAr": "اللؤلؤة",
+   "facilities": {
+    "accessNotes": "Chargers inside the Medina Centrale area of The Pearl.",
+    "covered": true,
+    "email": null,
+    "food": true,
+    "hours": null,
+    "parking": "Multi-storey retail parking (3,580 retail spaces in Medina Centrale per UDC); valet parking in Medina Centrale",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "+97444095155",
+    "toilets": null,
+    "website": "https://www.thepearlqatar.com",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://www.thepearlqatar.com/sitecore/content/The-Pearl-Qatar/Home/Projects/Medina-Centrale",
+   "facilitiesSources": [
+    "https://www.thepearlqatar.com/sitecore/content/The-Pearl-Qatar/Home/Projects/Medina-Centrale",
+    "https://www.openstreetmap.org/way/362100252",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "the-pearl-medina-centrale",
    "lat": 25.3695,
@@ -111,20 +176,18 @@
     "en": "The Pearl — Medina Centrale"
    },
    "notes": "180 kW CCS2, operated by UDC at Medina Centrale. Pin is approximate — the station is inside the Medina Centrale area.",
+   "notesAr": "شحن بقدرة 180 كيلوواط بموصل CCS2، تشغّله الشركة المتحدة للتنمية (UDC) في ميدينا سنترال. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل منطقة ميدينا سنترال.",
    "operator": "UDC",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "the-pearl-medina-centrale",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "اللؤلؤة",
-   "notesAr": "شحن بقدرة 180 كيلوواط بموصل CCS2، تشغّله الشركة المتحدة للتنمية (UDC) في ميدينا سنترال. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل منطقة ميدينا سنترال.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Qatar University Metro Station, Doha, Qatar",
@@ -142,6 +205,29 @@
    ],
    "coordsApproximate": true,
    "district": "Qatar University",
+   "districtAr": "جامعة قطر",
+   "facilities": {
+    "accessNotes": "Chargers in the station park-and-ride car park.",
+    "covered": null,
+    "email": "metrotram@qr.com.qa",
+    "food": null,
+    "hours": "Metro: Sat-Thu 05:00-01:00, Fri 09:00-01:00",
+    "parking": "Park-and-ride surface parking at the station",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "105",
+    "toilets": null,
+    "website": "https://www.qr.com.qa",
+    "wheelchair": true,
+    "wifi": true
+   },
+   "facilitiesSource": "https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro",
+   "facilitiesSources": [
+    "https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro",
+    "https://play.google.com/store/apps/details?id=com.qatarrail.QRailCustomerApp",
+    "https://www.openstreetmap.org/way/321156888",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "qatar-university-metro-park-ride",
    "lat": 25.372,
@@ -152,20 +238,18 @@
     "en": "Qatar University Metro Park & Ride"
    },
    "notes": "150 kW DC fast charging at the metro park-and-ride. Pin is approximate — the chargers are in the station car park.",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 150 كيلوواط في مواقف السيارات التابعة لمحطة المترو. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المحطة.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "qatar-university-metro-park-ride",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "جامعة قطر",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 150 كيلوواط في مواقف السيارات التابعة لمحطة المترو. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المحطة.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Lusail Boulevard, Lusail, Qatar",
@@ -183,6 +267,28 @@
    ],
    "coordsApproximate": false,
    "district": "Lusail",
+   "districtAr": "لوسيل",
+   "facilities": {
+    "accessNotes": "Chargers on Lusail Boulevard, Downtown Lusail. Phone is Lusail City customer service.",
+    "covered": true,
+    "email": null,
+    "food": true,
+    "hours": "Public street; no gate or closing time reported",
+    "parking": "Underground parking beneath the boulevard (about 2,000 spaces reported)",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "800 8088",
+    "toilets": null,
+    "website": "https://www.lusail.com",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://www.lusail.com/attraction2/crescent-park/",
+   "facilitiesSources": [
+    "https://www.lusail.com/attraction2/crescent-park/",
+    "https://qatarvia.com/lusail-boulevard/",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "lusail-boulevard",
    "lat": 25.4157,
@@ -193,20 +299,18 @@
     "en": "Lusail Boulevard"
    },
    "notes": "100 kW DC fast charging on Lusail Boulevard.",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في بوليفارد لوسيل.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "lusail-boulevard",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "لوسيل",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في بوليفارد لوسيل.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "General Directorate of Traffic, Madinat Khalifa, Doha, Qatar",
@@ -224,6 +328,28 @@
    ],
    "coordsApproximate": false,
    "district": "Madinat Khalifa",
+   "districtAr": "مدينة خليفة",
+   "facilities": {
+    "accessNotes": "Chargers at the General Directorate of Traffic HQ, Madinat Khalifa. Public building, check gate access before relying on it.",
+    "covered": null,
+    "email": "traffic@moi.gov.qa",
+    "food": null,
+    "hours": "Traffic HQ: 06:30-13:00 and 13:00-18:00 (MOI working-hours update, Mar 2026); traffic investigation stations 24/7",
+    "parking": true,
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "2344444",
+    "toilets": null,
+    "website": "https://www.moi.gov.qa",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://portal.moi.gov.qa/wps/portal/MOIInternet/departmentcommittees/gatraffic/!ut/p/z0/fY7BqsIwEEW_psswqbZqlkVEUNCF-tRsZJpMZLRJtQ4-P9_wPuDtzoHL4YKFE9iEb76icJ-wy362k8vG6KY0W73e7puMi-XPYV7NRtqMYAcrsP9PcoNvz6dtwLo-CX0ETr8udtwqzjokEkWp0C9Unh44SKQkro-RRYgKfaVEA3boIyd-yfD3rQ8ZQmBXaFNPvSt9rUo_rlRVe1LGl9NMocUafcDQwuO-PH4BpmHVoQ!!/",
+   "facilitiesSources": [
+    "https://portal.moi.gov.qa/wps/portal/MOIInternet/departmentcommittees/gatraffic/!ut/p/z0/fY7BqsIwEEW_psswqbZqlkVEUNCF-tRsZJpMZLRJtQ4-P9_wPuDtzoHL4YKFE9iEb76icJ-wy362k8vG6KY0W73e7puMi-XPYV7NRtqMYAcrsP9PcoNvz6dtwLo-CX0ETr8udtwqzjokEkWp0C9Unh44SKQkro-RRYgKfaVEA3boIyd-yfD3rQ8ZQmBXaFNPvSt9rUo_rlRVe1LGl9NMocUafcDQwuO-PH4BpmHVoQ!!/",
+    "https://qataralive.com/qatar-traffic-police-contact-numbers/",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "general-directorate-traffic-madinat-khalifa",
    "lat": 25.3216,
@@ -234,20 +360,18 @@
     "en": "General Directorate of Traffic — Madinat Khalifa"
    },
    "notes": "100 kW DC fast charging at the Traffic Department.",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في الإدارة العامة للمرور.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "general-directorate-traffic-madinat-khalifa",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "مدينة خليفة",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في الإدارة العامة للمرور.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Mesaimeer, Doha, Qatar",
@@ -264,6 +388,28 @@
    ],
    "coordsApproximate": true,
    "district": "Mesaimeer",
+   "districtAr": "مسيمير",
+   "facilities": {
+    "accessNotes": "Solar PV charging station inside the Kahramaa Mesaimeer complex; check public access before going. Phone is the Kahramaa call centre.",
+    "covered": null,
+    "email": "asktarsheed@km.qa",
+    "food": null,
+    "hours": null,
+    "parking": "Parking at the Kahramaa Mesaimeer complex (solar PV area covers a row of 24 car spaces)",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "991",
+    "toilets": null,
+    "website": "https://km.qa/Tarsheed/Pages/TarsheedDetails.aspx?ItemID=7",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://km.qa/Tarsheed/Pages/TarsheedDetails.aspx?ItemID=7",
+   "facilitiesSources": [
+    "https://km.qa/Tarsheed/Pages/TarsheedDetails.aspx?ItemID=7",
+    "https://www.km.qa/MediaCenter/Pages/NewsDetails.aspx?ItemID=428",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "kahramaa-solar-pv-mesaimeer",
    "lat": 25.2429,
@@ -274,20 +420,18 @@
     "en": "Kahramaa Solar PV Station — Mesaimeer"
    },
    "notes": "60–100 kW DC charging from a solar station: 216 PV panels (72 kW peak) with 170 kWh battery storage. Pin is approximate — the station is in the Mesaimeer complex.",
+   "notesAr": "شحن بالتيار المستمر بقدرة تتراوح بين 60 و100 كيلوواط من محطة تعمل بالطاقة الشمسية: 216 لوحًا كهروضوئيًا (بقدرة قصوى 72 كيلوواط) مع بطارية تخزين بسعة 170 كيلوواط/ساعة. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل مجمع مسيمير.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "kahramaa-solar-pv-mesaimeer",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "مسيمير",
-   "notesAr": "شحن بالتيار المستمر بقدرة تتراوح بين 60 و100 كيلوواط من محطة تعمل بالطاقة الشمسية: 216 لوحًا كهروضوئيًا (بقدرة قصوى 72 كيلوواط) مع بطارية تخزين بسعة 170 كيلوواط/ساعة. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل مجمع مسيمير.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Msheireb Downtown Doha, Doha, Qatar",
@@ -306,6 +450,29 @@
    ],
    "coordsApproximate": false,
    "district": "Msheireb",
+   "districtAr": "مشيرب",
+   "facilities": {
+    "accessNotes": "EV charging stations are spread across the district, including basement and hotel parking areas and Al Khail Street. District streets are open; individual venue hours vary.",
+    "covered": true,
+    "email": "customerservice@msheireb.com",
+    "food": true,
+    "hours": null,
+    "parking": "Underground car park with 10,017 spaces over six levels; valet parking available",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "+974-4000-4000",
+    "toilets": true,
+    "website": "https://www.msheireb.com",
+    "wheelchair": null,
+    "wifi": true
+   },
+   "facilitiesSource": "https://www.msheireb.com/mdd_events/baraha-cinema-2/",
+   "facilitiesSources": [
+    "https://www.msheireb.com/mdd_events/baraha-cinema-2/",
+    "https://www.msheirebproperties.com/",
+    "https://www.openstreetmap.org/node/10629534518",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "msheireb-downtown-doha",
    "lat": 25.2828,
@@ -316,20 +483,18 @@
     "en": "Msheireb Downtown Doha"
    },
    "notes": "60 kW DC fast charging in Msheireb Downtown Doha.",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في مشيرب قلب الدوحة.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "msheireb-downtown-doha",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "مشيرب",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في مشيرب قلب الدوحة.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Place Vendôme Mall, Lusail, Qatar",
@@ -347,6 +512,28 @@
    ],
    "coordsApproximate": true,
    "district": "Lusail",
+   "districtAr": "لوسيل",
+   "facilities": {
+    "accessNotes": "Chargers in the mall car park.",
+    "covered": null,
+    "email": null,
+    "food": true,
+    "hours": "Retail: Sun-Wed 10:00-23:00, Thu-Sat 10:00-00:00 (Friday prayer break reported 11:30-13:00)",
+    "parking": "Mall car park",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "+974 4144 0000",
+    "toilets": true,
+    "website": "https://placevendomeqatar.com/en",
+    "wheelchair": true,
+    "wifi": null
+   },
+   "facilitiesSource": "https://visitqatar.com/intl-en/things-to-do/shopping/malls/place-vendome",
+   "facilitiesSources": [
+    "https://visitqatar.com/intl-en/things-to-do/shopping/malls/place-vendome",
+    "https://www.openstreetmap.org/way/684110547",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "place-vendome-mall-lusail",
    "lat": 25.42,
@@ -357,20 +544,18 @@
     "en": "Place Vendôme Mall — Lusail"
    },
    "notes": "60 kW DC fast charging at Place Vendôme Mall. Pin is approximate — the chargers are in the mall car park.",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في بلاس فاندوم. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "place-vendome-mall-lusail",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "لوسيل",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في بلاس فاندوم. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Souq Waqif Car Park, Doha, Qatar",
@@ -388,6 +573,29 @@
    ],
    "coordsApproximate": false,
    "district": "Souq Waqif",
+   "districtAr": "سوق واقف",
+   "facilities": {
+    "accessNotes": "Chargers at the Souq Waqif car park. No official single opening-hours listing; many shops close mid-afternoon and reopen in the evening. Conflicting phone numbers found, so none listed.",
+    "covered": true,
+    "email": null,
+    "food": true,
+    "hours": null,
+    "parking": "Underground car park (paid) plus surface lots",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": null,
+    "toilets": true,
+    "website": "https://souqwaqif.qa/",
+    "wheelchair": true,
+    "wifi": true
+   },
+   "facilitiesSource": "https://souqwaqif.qa/",
+   "facilitiesSources": [
+    "https://souqwaqif.qa/",
+    "https://www.openstreetmap.org/node/3424940793",
+    "https://www.openstreetmap.org/way/43688087",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "souq-waqif-car-park",
    "lat": 25.2882,
@@ -398,20 +606,18 @@
     "en": "Souq Waqif Car Park"
    },
    "notes": "50 kW DC fast charging at the Souq Waqif car park.",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في مواقف سيارات سوق واقف.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "souq-waqif-car-park",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "سوق واقف",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في مواقف سيارات سوق واقف.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Hamad International Airport East Car Park, Doha, Qatar",
@@ -429,6 +635,29 @@
    ],
    "coordsApproximate": true,
    "district": "Hamad International Airport",
+   "districtAr": "مطار حمد الدولي",
+   "facilities": {
+    "accessNotes": "EV charging stations on the ground floor of the East Car Park, more convenient for Qatar Airways passengers.",
+    "covered": true,
+    "email": "contact-us@hamadairport.com.qa",
+    "food": true,
+    "hours": "24/7",
+    "parking": "East Car Park with shaded spaces; hourly and daily rates, pre-booking online",
+    "payment": "Parking by cash or card at kiosks/exit; charging via Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "+974 4010 6666",
+    "toilets": true,
+    "website": "https://dohahamadairport.com",
+    "wheelchair": true,
+    "wifi": null
+   },
+   "facilitiesSource": "https://visitqatar.com/intl-en/plan-your-trip/hamad-international-airport",
+   "facilitiesSources": [
+    "https://visitqatar.com/intl-en/plan-your-trip/hamad-international-airport",
+    "https://marhaba.qa/hamad-international-airport-hia/",
+    "https://www.openstreetmap.org/relation/18055231",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": "24/7",
    "id": "hamad-international-airport-east-car-park",
    "lat": 25.2749,
@@ -439,20 +668,18 @@
     "en": "Hamad International Airport — East Car Park"
    },
    "notes": "50 kW DC, serves 2 cars at a time — about 125 km of range in 30 minutes. Opened January 2026. Pin is approximate — the chargers are in the East Car Park.",
+   "notesAr": "شحن بالتيار المستمر بقدرة 50 كيلوواط، يخدم سيارتين في الوقت نفسه — ويمنح مدى قيادة يقارب 125 كيلومترًا في 30 دقيقة. افتُتحت المحطة في يناير 2026. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف السيارات الشرقية.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "hamad-international-airport-east-car-park",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "مطار حمد الدولي",
-   "notesAr": "شحن بالتيار المستمر بقدرة 50 كيلوواط، يخدم سيارتين في الوقت نفسه — ويمنح مدى قيادة يقارب 125 كيلومترًا في 30 دقيقة. افتُتحت المحطة في يناير 2026. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف السيارات الشرقية.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Legtaifiya Metro Station, Doha, Qatar",
@@ -469,6 +696,29 @@
    ],
    "coordsApproximate": false,
    "district": "Legtaifiya",
+   "districtAr": "لقطيفية",
+   "facilities": {
+    "accessNotes": "Chargers at Legtaifiya station, interchange for the Lusail Tram and Metrolink feeders to The Pearl.",
+    "covered": null,
+    "email": "metrotram@qr.com.qa",
+    "food": true,
+    "hours": "Metro: Sat-Thu 05:00-01:00, Fri 09:00-01:00",
+    "parking": "Surface parking near the station; Lagoona Mall next door",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "105",
+    "toilets": null,
+    "website": "https://www.qr.com.qa",
+    "wheelchair": true,
+    "wifi": true
+   },
+   "facilitiesSource": "https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro",
+   "facilitiesSources": [
+    "https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro",
+    "https://play.google.com/store/apps/details?id=com.qatarrail.QRailCustomerApp",
+    "https://www.openstreetmap.org/way/684480139",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "legtaifiya-metro-station",
    "lat": 25.3706,
@@ -479,20 +729,18 @@
     "en": "Legtaifiya Metro Station"
    },
    "notes": "50 kW DC fast charging at Legtaifiya Metro Station. Drivers on PlugShare rate this one 10/10 (19 check-ins).",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في محطة مترو لقطيفية. يمنحها السائقون على PlugShare تقييم 10/10 (19 تسجيل وصول).",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "legtaifiya-metro-station",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "لقطيفية",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في محطة مترو لقطيفية. يمنحها السائقون على PlugShare تقييم 10/10 (19 تسجيل وصول).",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Doha Festival City, Doha, Qatar",
@@ -511,6 +759,29 @@
    ],
    "coordsApproximate": true,
    "district": "Doha Festival City",
+   "districtAr": "دوحة فيستيفال سيتي",
+   "facilities": {
+    "accessNotes": "Kahramaa chargers in the mall car park; first phase had 23 stations across 46 parking positions.",
+    "covered": true,
+    "email": "info@dohafestivalcity.com",
+    "food": true,
+    "hours": "Mall: Sat-Wed 10:00-22:00, Thu-Fri 10:00-23:00 (closed during Friday prayers)",
+    "parking": "Multi-level and surface car parks; VIP valet parking",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "+974 4035 4444",
+    "toilets": true,
+    "website": "https://www.dohafestivalcity.com",
+    "wheelchair": true,
+    "wifi": true
+   },
+   "facilitiesSource": "https://www.dohafestivalcity.com/home/leasing",
+   "facilitiesSources": [
+    "https://www.dohafestivalcity.com/home/leasing",
+    "https://www.dohafestivalcity.com/home/whats-inside/signature-service",
+    "https://www.openstreetmap.org/way/1214550025",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "doha-festival-city-kahramaa",
    "lat": 25.385,
@@ -521,20 +792,18 @@
     "en": "Doha Festival City — Kahramaa Chargers"
    },
    "notes": "22 kW Type 2 AC charging. The mall's first phase (December 2022) had 23 stations across 46 parking positions. Pin is approximate — the chargers are in the mall car park.",
+   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2. ضمت المرحلة الأولى في المجمع التجاري (ديسمبر 2022) 23 محطة موزعة على 46 موقفًا للسيارات. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "doha-festival-city-kahramaa",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "دوحة فيستيفال سيتي",
-   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2. ضمت المرحلة الأولى في المجمع التجاري (ديسمبر 2022) 23 محطة موزعة على 46 موقفًا للسيارات. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "Crescent Park, Lusail, Qatar",
@@ -551,6 +820,29 @@
    ],
    "coordsApproximate": false,
    "district": "Lusail",
+   "districtAr": "لوسيل",
+   "facilities": {
+    "accessNotes": "Chargers at Crescent Park, Lusail. Phone is Lusail City customer service.",
+    "covered": false,
+    "email": null,
+    "food": true,
+    "hours": "24/7 per Marhaba parks guide; other listings show Sun-Wed 07:00-23:00, Thu-Sat 07:00-00:00, check park signs",
+    "parking": "530 parking spaces around the park",
+    "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
+    "phone": "800 8088",
+    "toilets": true,
+    "website": "https://www.lusail.com",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://www.lusail.com/attraction2/crescent-park/",
+   "facilitiesSources": [
+    "https://www.lusail.com/attraction2/crescent-park/",
+    "https://marhaba.qa/sightseeing-parks-and-recreation-areas/",
+    "https://www.openstreetmap.org/way/1033196599",
+    "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "crescent-park-lusail",
    "lat": 25.4108,
@@ -561,20 +853,18 @@
     "en": "Crescent Park — Lusail"
    },
    "notes": "22 kW Type 2 AC charging at Crescent Park, Lusail.",
+   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2 في حديقة الهلال بلوسيل.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "crescent-park-lusail",
-   "status": "listed",
-   "fieldVisit": null,
    "sourceChecked": "2026-11-28",
-   "districtAr": "لوسيل",
-   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2 في حديقة الهلال بلوسيل.",
-   "sourceUrl": "/about/#data",
    "sourceName": {
-    "en": "Public sources — see how we verify",
-    "ar": "مصادر عامة — انظر كيف نتحقق"
-   }
+    "ar": "مصادر عامة — انظر كيف نتحقق",
+    "en": "Public sources — see how we verify"
+   },
+   "sourceUrl": "/about/#data",
+   "status": "listed"
   },
   {
    "address": "WOQOD Bu Samra, Salwa Road, Qatar",
@@ -592,6 +882,27 @@
    ],
    "coordsApproximate": false,
    "district": "Salwa Road",
+   "districtAr": "طريق سلوى",
+   "facilities": {
+    "accessNotes": "WOQOD petrol station near Bu Samra on the Salwa Road toward the Saudi border. Station-specific hours and shop/toilet facilities not confirmed; check the WOQOD app. Phone/email are WOQOD customer service (24/7).",
+    "covered": null,
+    "email": "customerservice@woqod.com.qa",
+    "food": null,
+    "hours": null,
+    "parking": true,
+    "payment": "Cash, debit/credit card and WOQODe tag at the station; EV charging payment to confirm on site or in the WOQOD app",
+    "phone": "40217777/8003835",
+    "toilets": null,
+    "website": "https://www.woqod.com/",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://www.woqod.com/website/en/woqode-tag",
+   "facilitiesSources": [
+    "https://www.woqod.com/website/en/woqode-tag",
+    "https://www.openstreetmap.org/way/1301449578"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "woqod-bu-samra-salwa-road",
    "lat": 24.752111,
@@ -602,20 +913,18 @@
     "en": "WOQOD Bu Samra — Salwa Road"
    },
    "notes": "150 kW CCS2 fast charging, 2 plugs, at the WOQOD station near Bu Samra on the Salwa Road corridor toward the Saudi border, well outside Doha. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
+   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود قرب بو سمرة على طريق سلوى باتجاه الحدود السعودية، بعيدًا عن الدوحة. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
    "operator": "WOQOD",
    "pricing": "variable",
    "reportedKw": null,
    "slug": "woqod-bu-samra-salwa-road",
-   "status": "unverified",
-   "fieldVisit": null,
    "sourceChecked": "2026-12-20",
-   "districtAr": "طريق سلوى",
-   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود قرب بو سمرة على طريق سلوى باتجاه الحدود السعودية، بعيدًا عن الدوحة. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
-   "sourceUrl": "https://openchargemap.org/site/poi/details/274345",
    "sourceName": {
-    "en": "Open Charge Map POI 274345 (last verified Sep 2023)",
-    "ar": "Open Charge Map، نقطة 274345 (آخر تحقق سبتمبر 2023)"
-   }
+    "ar": "Open Charge Map، نقطة 274345 (آخر تحقق سبتمبر 2023)",
+    "en": "Open Charge Map POI 274345 (last verified Sep 2023)"
+   },
+   "sourceUrl": "https://openchargemap.org/site/poi/details/274345",
+   "status": "unverified"
   },
   {
    "address": "WOQOD Sawda Natheel, Salwa Road, Qatar",
@@ -633,6 +942,27 @@
    ],
    "coordsApproximate": false,
    "district": "Salwa Road",
+   "districtAr": "طريق سلوى",
+   "facilities": {
+    "accessNotes": "WOQOD petrol station at Sawda Natheel on the Salwa Road between Doha and the Saudi border; fast food mapped at the site. Station-specific hours not confirmed; check the WOQOD app. Phone/email are WOQOD customer service (24/7).",
+    "covered": null,
+    "email": "customerservice@woqod.com.qa",
+    "food": true,
+    "hours": null,
+    "parking": true,
+    "payment": "Cash, debit/credit card and WOQODe tag at the station; EV charging payment to confirm on site or in the WOQOD app",
+    "phone": "40217777/8003835",
+    "toilets": null,
+    "website": "https://www.woqod.com/",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://www.woqod.com/website/en/woqode-tag",
+   "facilitiesSources": [
+    "https://www.woqod.com/website/en/woqode-tag",
+    "https://www.openstreetmap.org/way/1122887917"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "woqod-sawda-natheel-salwa-road",
    "lat": 24.961125,
@@ -643,20 +973,18 @@
     "en": "WOQOD Sawda Natheel — Salwa Road"
    },
    "notes": "150 kW CCS2 fast charging, 2 plugs, at the WOQOD Sawda Natheel station on the Salwa Road corridor between Doha and the Saudi border. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
+   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود سودا نثيل على طريق سلوى بين الدوحة والحدود السعودية. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
    "operator": "WOQOD",
    "pricing": "variable",
    "reportedKw": null,
    "slug": "woqod-sawda-natheel-salwa-road",
-   "status": "unverified",
-   "fieldVisit": null,
    "sourceChecked": "2026-12-20",
-   "districtAr": "طريق سلوى",
-   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود سودا نثيل على طريق سلوى بين الدوحة والحدود السعودية. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
-   "sourceUrl": "https://openchargemap.org/site/poi/details/274344",
    "sourceName": {
-    "en": "Open Charge Map POI 274344 (last verified Sep 2023)",
-    "ar": "Open Charge Map، نقطة 274344 (آخر تحقق سبتمبر 2023)"
-   }
+    "ar": "Open Charge Map، نقطة 274344 (آخر تحقق سبتمبر 2023)",
+    "en": "Open Charge Map POI 274344 (last verified Sep 2023)"
+   },
+   "sourceUrl": "https://openchargemap.org/site/poi/details/274344",
+   "status": "unverified"
   },
   {
    "address": "Darb Al Andalus, Monoprix P3 parking, The Pearl, Doha, Qatar",
@@ -684,6 +1012,28 @@
    ],
    "coordsApproximate": false,
    "district": "The Pearl",
+   "districtAr": "اللؤلؤة",
+   "facilities": {
+    "accessNotes": "Chargers in the Monoprix P3 car park at Darb Al Andalus, Medina Centrale, The Pearl. Charger operator not confirmed, so charging payment is not listed.",
+    "covered": true,
+    "email": "monoprix.thepearl@alibinali.com",
+    "food": true,
+    "hours": "Monoprix Medina Centrale: open 24/7, closed for Friday prayers 11:00-12:30",
+    "parking": "Multi-storey parking at Medina Centrale; chargers in the Monoprix P3 car park",
+    "payment": null,
+    "phone": null,
+    "toilets": null,
+    "website": "https://www.monoprix.qa/locations/",
+    "wheelchair": null,
+    "wifi": null
+   },
+   "facilitiesSource": "https://www.monoprix.qa/locations/",
+   "facilitiesSources": [
+    "https://www.monoprix.qa/locations/",
+    "https://www.monoprix.qa/monoprix-me/mrestaurants-2/",
+    "https://www.openstreetmap.org/node/4424671995"
+   ],
+   "fieldVisit": null,
    "hours": null,
    "id": "darb-al-andalus-monoprix-parking",
    "lat": 25.367426,
@@ -694,20 +1044,18 @@
     "en": "Darb Al Andalus — Monoprix P3 Parking"
    },
    "notes": "50 kW CCS2, 50 kW CHAdeMO and 22 kW Type 2, one plug each, in the Monoprix P3 car park at Darb Al Andalus. One of the few CHAdeMO plugs we track in Qatar. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
+   "notesAr": "شحن بقدرة 50 كيلوواط بموصل CCS2 و50 كيلوواط بموصل CHAdeMO و22 كيلوواط بموصل Type 2، منفذ واحد لكل منها، في مواقف مونوبري P3 في درب الأندلس. من منافذ CHAdeMO القليلة التي نتابعها في قطر. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
    "operator": "Operator not confirmed",
    "pricing": "variable",
    "reportedKw": null,
    "slug": "darb-al-andalus-monoprix-parking",
-   "status": "unverified",
-   "fieldVisit": null,
    "sourceChecked": "2026-12-20",
-   "districtAr": "اللؤلؤة",
-   "notesAr": "شحن بقدرة 50 كيلوواط بموصل CCS2 و50 كيلوواط بموصل CHAdeMO و22 كيلوواط بموصل Type 2، منفذ واحد لكل منها، في مواقف مونوبري P3 في درب الأندلس. من منافذ CHAdeMO القليلة التي نتابعها في قطر. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
-   "sourceUrl": "https://openchargemap.org/site/poi/details/274343",
    "sourceName": {
-    "en": "Open Charge Map POI 274343 (last verified Sep 2023)",
-    "ar": "Open Charge Map، نقطة 274343 (آخر تحقق سبتمبر 2023)"
-   }
+    "ar": "Open Charge Map، نقطة 274343 (آخر تحقق سبتمبر 2023)",
+    "en": "Open Charge Map POI 274343 (last verified Sep 2023)"
+   },
+   "sourceUrl": "https://openchargemap.org/site/poi/details/274343",
+   "status": "unverified"
   }
  ]
 }

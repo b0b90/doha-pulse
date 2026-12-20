@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { STATUS, PRICING, AREA, nearest, navigateUrl, fmtDate, isFast, amenityLabel, districtLabel, notesLabel, type Station } from '../lib/stations';
-import { STATION_IMAGES } from '../lib/images';
+import { STATION_IMAGES, galleryFor } from '../lib/images';
+import StationGallery from './StationGallery.astro';
 import { SITE, localePath, type Lang } from '../lib/site';
 
 interface Props { station: Station; lang: Lang }
@@ -15,6 +16,24 @@ const p = (path: string) => localePath(lang, path);
 const other = ar ? `/stations/${s.slug}/` : `/ar/stations/${s.slug}/`;
 const speed = s.maxKw ? `${s.maxKw} kW` : ar ? 'غير مؤكدة' : 'not confirmed';
 const img = STATION_IMAGES[s.slug];
+const gallery = galleryFor(s.slug);
+const f = s.facilities ?? {};
+const NC = ar ? 'غير مؤكد' : 'Not confirmed';
+const yesNo = (v: boolean | null | undefined) => v == null ? NC : v ? (ar ? 'نعم' : 'Yes') : (ar ? 'لا' : 'No');
+const facilityRows: { label: string; value: string; href?: string }[] = [
+  { label: ar ? 'الهاتف' : 'Phone', value: f.phone ?? NC, href: f.phone ? `tel:${f.phone.replace(/[^+0-9]/g, '')}` : undefined },
+  { label: ar ? 'البريد الإلكتروني' : 'Email', value: f.email ?? NC, href: f.email ? `mailto:${f.email}` : undefined },
+  { label: ar ? 'الموقع الإلكتروني' : 'Website', value: f.website ? f.website.replace(/^https?:\/\//, '').replace(/\/$/, '') : NC, href: f.website ?? undefined },
+  { label: ar ? 'ساعات عمل المكان' : 'Venue hours', value: f.hours ?? s.hours ?? NC },
+  { label: ar ? 'مناسب لذوي الإعاقة' : 'Wheelchair accessible', value: yesNo(f.wheelchair) },
+  { label: ar ? 'مواقف سيارات' : 'Parking', value: typeof f.parking === 'string' ? f.parking : yesNo(f.parking) },
+  { label: ar ? 'مغطى' : 'Covered', value: yesNo(f.covered) },
+  { label: ar ? 'دورات مياه' : 'Toilets', value: yesNo(f.toilets) },
+  { label: ar ? 'مقهى / طعام' : 'Café / food', value: yesNo(f.food) },
+  { label: ar ? 'واي فاي' : 'Wi-Fi', value: yesNo(f.wifi) },
+  { label: ar ? 'طرق الدفع' : 'Payment', value: f.payment ?? NC },
+  { label: ar ? 'ملاحظات الوصول' : 'Access notes', value: (ar ? f.accessNotesAr : f.accessNotes) ?? f.accessNotes ?? NC },
+];
 const district = districtLabel(s, lang);
 const connectorNames = [...new Set(s.connectors.map((c) => c.type))].join(ar ? ' و' : ' and ');
 
@@ -66,7 +85,7 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={title} description={description} alternate={other} jsonLd={ld}>
-  <section class="band top" style={img ? `background-image: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)), url('${img.src}'); background-size: cover; background-position: center;` : undefined}>
+  <section class:list={['band', 'top', { 'img-grid': img }]} style={img ? `background-image: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)), url('${img.src}'); background-size: cover; background-position: center;` : undefined}>
     <div class="wrap">
       <nav class="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <a href={p('/')}>{ar ? 'الرئيسية' : 'Home'}</a><span aria-hidden="true">/</span>
@@ -120,6 +139,26 @@ const ld = [
           </table>
         </div>
         {s.reportedKw && <p class="muted note">{ar ? `أبلغ السائقون عن تسليم فعلي بنحو ${s.reportedKw} kW.` : `Drivers report about ${s.reportedKw} kW actually delivered.`}</p>}
+      </section>
+
+      <StationGallery images={gallery} lang={lang} name={name} />
+
+      <section class="card pad">
+        <h2>{ar ? 'المرافق ومعلومات التواصل' : 'Facilities and contact'}</h2>
+        <div class="tablebox">
+          <table class="fac">
+            <tbody>
+              {facilityRows.map((r) => (
+                <tr><th scope="row">{r.label}</th><td>{r.href ? <a href={r.href} rel="noopener">{r.value}</a> : r.value}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted note">{ar
+          ? 'معلومات المكان من مصادره الرسمية؛ «غير مؤكد» يعني أننا لم نتحقق بعد، لا أنه غير موجود.'
+          : 'Venue facts from official sources. “Not confirmed” means we have not verified it yet, not that it does not exist.'}
+          {s.facilitiesSource && <> <a href={s.facilitiesSource} rel="noopener">{ar ? 'المصدر' : 'Source'}</a></>}
+        </p>
       </section>
 
       <section class="card pad">
@@ -211,6 +250,8 @@ const ld = [
   th { text-align: start; font-size: 13px; font-weight: 500; color: var(--muted); padding: 8px 12px 8px 0; }
   td { padding: 14px 12px 14px 0; border-top: 1px solid #eef0f1; }
   .note { font-size: 15px; margin-block-start: 12px; }
+  table.fac th { width: 42%; font-size: 15px; color: var(--muted); font-weight: 500; padding: 12px 12px 12px 0; border-top: 1px solid #eef0f1; vertical-align: top; }
+  table.fac tr:first-child th, table.fac tr:first-child td { border-top: 0; }
   .notes { color: var(--ink-2); }
   .alert { padding: 16px 20px; border-radius: 16px; background: var(--down-bg); color: #7d0f26; }
   .am { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 16px 0 0; }

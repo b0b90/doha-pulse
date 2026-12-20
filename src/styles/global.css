@@ -125,6 +125,21 @@ main > .band:first-child:not(.hero) { padding-block-start: calc(var(--hdr) + 32p
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+/* 75% translucent grid faded over station photos (card tops, detail header).
+   Parent must be position:relative; content above needs position:relative. */
+.img-grid { position: relative; isolation: isolate; }
+.img-grid::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(rgba(242, 201, 218, .75) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 201, 218, .75) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: .38;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 100%);
+}
+.img-grid > * { position: relative; z-index: 1; }
+
 /* Room for the mobile emergency action bar */
 @media (max-width: 760px) {
   body { padding-block-end: calc(76px + env(safe-area-inset-bottom)); }
