@@ -1,5 +1,8 @@
 # DohaPulse on Hostinger (Apache / LiteSpeed)
 Options -Indexes
+AddType text/javascript .mjs
+AddType application/manifest+json .webmanifest
+AddType image/avif .avif
 ErrorDocument 404 /404.html
 
 RewriteEngine On
@@ -20,7 +23,7 @@ RewriteRule ^(.*)$ /$1/ [L,R=301]
   Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; font-src 'self' https://tiles.openfreemap.org; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
-  <FilesMatch "\.(js|css|woff2|png|svg|webp|avif|ico)$">
+  <FilesMatch "\.(js|mjs|css|woff2|png|svg|webp|avif|ico)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt)$">
