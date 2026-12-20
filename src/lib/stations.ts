@@ -34,7 +34,7 @@ export interface Station {
   notesAr?: string;
   sourceUrl?: string;
   sourceName?: { en: string; ar: string };
-  areaTag: 'mall' | 'metro' | 'airport' | 'landmark' | 'public';
+  areaTag: 'mall' | 'metro' | 'airport' | 'landmark' | 'public' | 'petrol' | 'parking';
   fieldVisit: string | null;
   sourceChecked: string;
 }
@@ -63,6 +63,8 @@ export const AREA: Record<Station['areaTag'], { en: string; ar: string }> = {
   airport: { en: 'Airport', ar: 'المطار' },
   landmark: { en: 'Landmark', ar: 'معلم' },
   public: { en: 'Public building', ar: 'مبنى حكومي' },
+  petrol: { en: 'Petrol station', ar: 'محطة وقود' },
+  parking: { en: 'Car park', ar: 'موقف سيارات' },
 };
 
 export const speedLabel = (s: Station, lang: Lang) => {
@@ -102,7 +104,7 @@ export const AMENITY: Record<string, string> = {
   Airport: 'المطار', 'Cultural venues': 'مرافق ثقافية', Dining: 'مطاعم', Marina: 'مرسى',
   'Metro nearby': 'مترو قريب', 'Metro station': 'محطة مترو', Park: 'حديقة', 'Park and ride': 'اركن واركب',
   Parking: 'مواقف', 'Public building': 'مبنى حكومي', Restrooms: 'دورات مياه', Shopping: 'تسوق',
-  'Solar powered': 'طاقة شمسية', Souq: 'سوق',
+  'Solar powered': 'طاقة شمسية', Souq: 'سوق', 'Petrol station': 'محطة وقود',
 };
 export const amenityLabel = (a: string, lang: Lang) => (lang === 'ar' ? AMENITY[a] ?? a : a);
 

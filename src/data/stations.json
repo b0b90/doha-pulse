@@ -575,6 +575,139 @@
     "en": "Public sources — see how we verify",
     "ar": "مصادر عامة — انظر كيف نتحقق"
    }
+  },
+  {
+   "address": "WOQOD Bu Samra, Salwa Road, Qatar",
+   "amenities": [
+    "Petrol station",
+    "Parking"
+   ],
+   "areaTag": "petrol",
+   "connectors": [
+    {
+     "count": 2,
+     "kw": 150,
+     "type": "CCS2"
+    }
+   ],
+   "coordsApproximate": false,
+   "district": "Salwa Road",
+   "hours": null,
+   "id": "woqod-bu-samra-salwa-road",
+   "lat": 24.752111,
+   "lng": 50.851821,
+   "maxKw": 150,
+   "name": {
+    "ar": "وقود بو سمرة – طريق سلوى",
+    "en": "WOQOD Bu Samra — Salwa Road"
+   },
+   "notes": "150 kW CCS2 fast charging, 2 plugs, at the WOQOD station near Bu Samra on the Salwa Road corridor toward the Saudi border, well outside Doha. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
+   "operator": "WOQOD",
+   "pricing": "variable",
+   "reportedKw": null,
+   "slug": "woqod-bu-samra-salwa-road",
+   "status": "unverified",
+   "fieldVisit": null,
+   "sourceChecked": "2026-12-20",
+   "districtAr": "طريق سلوى",
+   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود قرب بو سمرة على طريق سلوى باتجاه الحدود السعودية، بعيدًا عن الدوحة. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
+   "sourceUrl": "https://openchargemap.org/site/poi/details/274345",
+   "sourceName": {
+    "en": "Open Charge Map POI 274345 (last verified Sep 2023)",
+    "ar": "Open Charge Map، نقطة 274345 (آخر تحقق سبتمبر 2023)"
+   }
+  },
+  {
+   "address": "WOQOD Sawda Natheel, Salwa Road, Qatar",
+   "amenities": [
+    "Petrol station",
+    "Parking"
+   ],
+   "areaTag": "petrol",
+   "connectors": [
+    {
+     "count": 2,
+     "kw": 150,
+     "type": "CCS2"
+    }
+   ],
+   "coordsApproximate": false,
+   "district": "Salwa Road",
+   "hours": null,
+   "id": "woqod-sawda-natheel-salwa-road",
+   "lat": 24.961125,
+   "lng": 51.006093,
+   "maxKw": 150,
+   "name": {
+    "ar": "وقود سودا نثيل – طريق سلوى",
+    "en": "WOQOD Sawda Natheel — Salwa Road"
+   },
+   "notes": "150 kW CCS2 fast charging, 2 plugs, at the WOQOD Sawda Natheel station on the Salwa Road corridor between Doha and the Saudi border. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
+   "operator": "WOQOD",
+   "pricing": "variable",
+   "reportedKw": null,
+   "slug": "woqod-sawda-natheel-salwa-road",
+   "status": "unverified",
+   "fieldVisit": null,
+   "sourceChecked": "2026-12-20",
+   "districtAr": "طريق سلوى",
+   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود سودا نثيل على طريق سلوى بين الدوحة والحدود السعودية. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
+   "sourceUrl": "https://openchargemap.org/site/poi/details/274344",
+   "sourceName": {
+    "en": "Open Charge Map POI 274344 (last verified Sep 2023)",
+    "ar": "Open Charge Map، نقطة 274344 (آخر تحقق سبتمبر 2023)"
+   }
+  },
+  {
+   "address": "Darb Al Andalus, Monoprix P3 parking, The Pearl, Doha, Qatar",
+   "amenities": [
+    "Parking",
+    "Shopping"
+   ],
+   "areaTag": "parking",
+   "connectors": [
+    {
+     "count": 1,
+     "kw": 50,
+     "type": "CCS2"
+    },
+    {
+     "count": 1,
+     "kw": 22,
+     "type": "Type 2"
+    },
+    {
+     "count": 1,
+     "kw": 50,
+     "type": "CHAdeMO"
+    }
+   ],
+   "coordsApproximate": false,
+   "district": "The Pearl",
+   "hours": null,
+   "id": "darb-al-andalus-monoprix-parking",
+   "lat": 25.367426,
+   "lng": 51.549815,
+   "maxKw": 50,
+   "name": {
+    "ar": "درب الأندلس – مواقف مونوبري P3",
+    "en": "Darb Al Andalus — Monoprix P3 Parking"
+   },
+   "notes": "50 kW CCS2, 50 kW CHAdeMO and 22 kW Type 2, one plug each, in the Monoprix P3 car park at Darb Al Andalus. One of the few CHAdeMO plugs we track in Qatar. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
+   "operator": "Operator not confirmed",
+   "pricing": "variable",
+   "reportedKw": null,
+   "slug": "darb-al-andalus-monoprix-parking",
+   "status": "unverified",
+   "fieldVisit": null,
+   "sourceChecked": "2026-12-20",
+   "districtAr": "اللؤلؤة",
+   "notesAr": "شحن بقدرة 50 كيلوواط بموصل CCS2 و50 كيلوواط بموصل CHAdeMO و22 كيلوواط بموصل Type 2، منفذ واحد لكل منها، في مواقف مونوبري P3 في درب الأندلس. من منافذ CHAdeMO القليلة التي نتابعها في قطر. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
+   "sourceUrl": "https://openchargemap.org/site/poi/details/274343",
+   "sourceName": {
+    "en": "Open Charge Map POI 274343 (last verified Sep 2023)",
+    "ar": "Open Charge Map، نقطة 274343 (آخر تحقق سبتمبر 2023)"
+   }
   }
  ]
 }

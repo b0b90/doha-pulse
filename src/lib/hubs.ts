@@ -50,17 +50,17 @@ export const HUBS: Hub[] = [
     match: (s) => isFast(s),
     title: { en: 'Fast DC EV chargers in Doha and Qatar (50 kW+)', ar: 'شواحن سريعة DC في الدوحة وقطر (50 كيلوواط فأكثر)' },
     description: {
-      en: 'Every fast DC charger we track in Doha and Lusail, 50 kW and up, ranked by rated speed with connectors, location and directions.',
-      ar: 'كل الشواحن السريعة DC التي نتابعها في الدوحة ولوسيل بقدرة 50 كيلوواط فأكثر، مرتبة حسب القدرة المعلنة مع الموصلات والموقع والاتجاهات.',
+      en: 'Every fast DC charger we track in Doha, Lusail and on the Salwa Road, 50 kW and up, ranked by rated speed with connectors, location and directions.',
+      ar: 'كل الشواحن السريعة DC التي نتابعها في الدوحة ولوسيل وطريق سلوى بقدرة 50 كيلوواط فأكثر، مرتبة حسب القدرة المعلنة مع الموصلات والموقع والاتجاهات.',
     },
     h1: { en: 'Fast DC chargers in Doha', ar: 'الشواحن السريعة DC في الدوحة' },
     intro: {
       en: [
-        'Twelve of the fourteen public sites we track are fast DC, rated from 50 kW to the 250 kW Tesla Supercharger at Doha Festival City. On a compatible car, DC charging is the difference between a coffee stop and an afternoon: roughly 20 to 40 minutes to 80 percent at these ratings, if the charger delivers close to its nameplate.',
+        'Fifteen of the seventeen public sites we track are fast DC, rated from 50 kW to the 250 kW Tesla Supercharger at Doha Festival City, including two 150 kW WOQOD sites on the Salwa Road toward the Saudi border. On a compatible car, DC charging is the difference between a coffee stop and an afternoon: roughly 20 to 40 minutes to 80 percent at these ratings, if the charger delivers close to its nameplate.',
         'That last part matters. Drivers regularly report delivery well below the rated number, and one site below currently carries fault reports. Check the Tarsheed or Tesla app for live status before you drive across town, and treat the kW figure here as the ceiling, not the guarantee.',
       ],
       ar: [
-        'اثنتا عشرة من المحطات العامة الأربع عشرة التي نتابعها هي شحن سريع DC، بقدرات من 50 كيلوواط إلى محطة تسلا للشحن السريع بقدرة 250 كيلوواط في دوحة فيستيفال سيتي. في سيارة متوافقة، الشحن السريع هو الفرق بين توقف لقهوة وبين عصر كامل: نحو 20 إلى 40 دقيقة للوصول إلى 80 بالمئة بهذه القدرات، إذا سلّم الشاحن قريبًا من قدرته المعلنة.',
+        'خمس عشرة من المحطات العامة السبع عشرة التي نتابعها هي شحن سريع DC، بقدرات من 50 كيلوواط إلى محطة تسلا للشحن السريع بقدرة 250 كيلوواط في دوحة فيستيفال سيتي، منها محطتا وقود بقدرة 150 كيلوواط على طريق سلوى باتجاه الحدود السعودية. في سيارة متوافقة، الشحن السريع هو الفرق بين توقف لقهوة وبين عصر كامل: نحو 20 إلى 40 دقيقة للوصول إلى 80 بالمئة بهذه القدرات، إذا سلّم الشاحن قريبًا من قدرته المعلنة.',
         'وهذه النقطة مهمة. يبلغ السائقون بانتظام عن سرعات فعلية أقل بكثير من الرقم المعلن، وإحدى المحطات بالأسفل عليها بلاغات أعطال حاليًا. تحقق من تطبيق ترشيد أو Tesla للحالة المباشرة قبل القيادة عبر المدينة، وعامل رقم الكيلوواط هنا كحد أقصى لا كضمان.',
       ],
     },
@@ -142,11 +142,11 @@ export const HUBS: Hub[] = [
     h1: { en: '24-hour EV charging in Doha', ar: 'شحن على مدار الساعة في الدوحة' },
     intro: {
       en: [
-        'Only two sites in our directory are confirmed open around the clock: the Tesla Supercharger at Doha Festival City and the chargers at Hamad International Airport East Car Park. For the other twelve, opening hours are not yet confirmed, which is not the same as closed; mall and venue hours usually govern access.',
+        'Only two sites in our directory are confirmed open around the clock: the Tesla Supercharger at Doha Festival City and the chargers at Hamad International Airport East Car Park. For the other fifteen, opening hours are not yet confirmed, which is not the same as closed; mall and venue hours usually govern access.',
         'At 2 a.m. with a low battery, that distinction is everything. Start with the two confirmed sites below, check live status in the Tesla or Tarsheed app, and if you learn the hours of another station, tell us and we will date-stamp it here.',
       ],
       ar: [
-        'محطتان فقط في دليلنا مؤكد أنهما تعملان على مدار الساعة: محطة تسلا للشحن السريع في دوحة فيستيفال سيتي وشواحن مواقف مطار حمد الدولي الشرقية. أما الاثنتا عشرة الأخرى فلم تُؤكَّد ساعات عملها بعد، وهذا لا يعني أنها مغلقة؛ ساعات المول أو المكان تحكم الدخول عادة.',
+        'محطتان فقط في دليلنا مؤكد أنهما تعملان على مدار الساعة: محطة تسلا للشحن السريع في دوحة فيستيفال سيتي وشواحن مواقف مطار حمد الدولي الشرقية. أما الخمس عشرة الأخرى فلم تُؤكَّد ساعات عملها بعد، وهذا لا يعني أنها مغلقة؛ ساعات المول أو المكان تحكم الدخول عادة.',
         'عند الثانية فجرًا وبطارية منخفضة، هذا الفرق هو كل شيء. ابدأ بالمحطتين المؤكدتين بالأسفل، تحقق من الحالة المباشرة في تطبيق Tesla أو ترشيد، وإذا عرفت ساعات محطة أخرى أخبرنا وسنوثقها هنا بتاريخها.',
       ],
     },
@@ -164,17 +164,17 @@ export const HUBS: Hub[] = [
     match: (s) => s.connectors.some((c) => c.type === 'CCS2'),
     title: { en: 'CCS2 EV charging stations in Qatar', ar: 'محطات شحن CCS2 في قطر' },
     description: {
-      en: 'CCS2 fast charging in Doha and Lusail: every CCS2 site we track, rated speeds, and what US-import NACS or CCS1 cars need.',
-      ar: 'الشحن السريع بموصل CCS2 في الدوحة ولوسيل: كل محطات CCS2 التي نتابعها وقدراتها المعلنة، وما تحتاجه السيارات المستوردة من أمريكا.',
+      en: 'CCS2 fast charging in Doha, Lusail and on the Salwa Road: every CCS2 site we track, rated speeds, and what US-import NACS or CCS1 cars need.',
+      ar: 'الشحن السريع بموصل CCS2 في الدوحة ولوسيل وطريق سلوى: كل محطات CCS2 التي نتابعها وقدراتها المعلنة، وما تحتاجه السيارات المستوردة من أمريكا.',
     },
     h1: { en: 'CCS2 charging in Qatar', ar: 'الشحن بموصل CCS2 في قطر' },
     intro: {
       en: [
-        'CCS2 is the DC fast-charging standard in Qatar. Twelve of the fourteen sites we track offer it, from 50 kW metro chargers to the 250 kW Tesla Supercharger, and every Kahramaa/Tarsheed fast charger in the directory is CCS2.',
+        'CCS2 is the DC fast-charging standard in Qatar. Fifteen of the seventeen sites we track offer it, from 50 kW metro chargers to the 250 kW Tesla Supercharger, and every Kahramaa/Tarsheed fast charger in the directory is CCS2. One site, Darb Al Andalus at The Pearl, also carries a 50 kW CHAdeMO plug.',
         'If your car came from the US with NACS or CCS1, you need a quality adapter rated for the charger power, and some cars also need the charge port unlocked in settings. Type 2 is the AC standard here; the two AC sites in the directory use it.',
       ],
       ar: [
-        'موصل CCS2 هو معيار الشحن السريع DC في قطر. اثنتا عشرة من المحطات الأربع عشرة التي نتابعها توفره، من شواحن المترو بقدرة 50 كيلوواط إلى محطة تسلا بقدرة 250 كيلوواط، وكل شاحن سريع لكهرماء وترشيد في الدليل بموصل CCS2.',
+        'موصل CCS2 هو معيار الشحن السريع DC في قطر. خمس عشرة من المحطات السبع عشرة التي نتابعها توفره، من شواحن المترو بقدرة 50 كيلوواط إلى محطة تسلا بقدرة 250 كيلوواط، وكل شاحن سريع لكهرماء وترشيد في الدليل بموصل CCS2. ومحطة واحدة، درب الأندلس في اللؤلؤة، فيها أيضًا منفذ CHAdeMO بقدرة 50 كيلوواط.',
         'إذا جاءت سيارتك من أمريكا بموصل NACS أو CCS1 فستحتاج محولًا جيدًا مصنفًا لقدرة الشاحن، وبعض السيارات تحتاج أيضًا فتح منفذ الشحن من الإعدادات. موصل Type 2 هو معيار التيار المتردد هنا، وتستخدمه المحطتان البطيئتان في الدليل.',
       ],
     },
@@ -198,11 +198,11 @@ export const HUBS: Hub[] = [
     h1: { en: 'Kahramaa / Tarsheed chargers', ar: 'شواحن كهرماء / ترشيد' },
     intro: {
       en: [
-        'Almost all public charging in Qatar runs through one operator: Kahramaa, under its Tarsheed programme. Twelve of the fourteen sites in our directory are Kahramaa/Tarsheed chargers, at malls, metro car parks, landmarks and public buildings.',
+        'Almost all public charging in Qatar runs through one operator: Kahramaa, under its Tarsheed programme. Twelve of the seventeen sites in our directory are Kahramaa/Tarsheed chargers, at malls, metro car parks, landmarks and public buildings.',
         'Live availability and the price for a specific station live in the Tarsheed Smart EV Charging app; there is no single published per-kWh tariff we can honestly print. What this page gives you is the map, the rated speeds and the connectors, checked against public sources on the date shown on each station page.',
       ],
       ar: [
-        'معظم الشحن العام في قطر يديره مشغل واحد: كهرماء، ضمن برنامج ترشيد. اثنتا عشرة من المحطات الأربع عشرة في دليلنا هي شواحن كهرماء وترشيد، في مولات ومواقف مترو ومعالم ومبانٍ عامة.',
+        'معظم الشحن العام في قطر يديره مشغل واحد: كهرماء، ضمن برنامج ترشيد. اثنتا عشرة من المحطات السبع عشرة في دليلنا هي شواحن كهرماء وترشيد، في مولات ومواقف مترو ومعالم ومبانٍ عامة.',
         'الحالة المباشرة وسعر كل محطة موجودان في تطبيق ترشيد للشحن الذكي؛ لا توجد تعرفة موحدة منشورة لكل كيلوواط/ساعة يمكننا طباعتها بصدق. ما تقدمه هذه الصفحة هو الخريطة والقدرات المعلنة والموصلات، مدققة من المصادر العامة في التاريخ الموضح في صفحة كل محطة.',
       ],
     },
