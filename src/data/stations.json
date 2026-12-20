@@ -1556,7 +1556,7 @@
    "facilities": {
     "accessNotes": "Museum car park; exact charger bay not confirmed.",
     "food": true,
-    "hours": "Museum: Sat-Thu 09:00-19:00, Fri 13:30-19:00, closed Wed",
+    "hours": "Museum: Sat-Tue 09:00-19:00, Thu 09:00-21:00, Fri 13:30-19:00, closed Wed",
     "parking": true,
     "phone": "+974 4422 4444",
     "website": "https://mia.org.qa/en/",
@@ -1646,7 +1646,7 @@
    "district": "Al Thumama",
    "districtAr": "الثمامة",
    "facilities": {
-    "accessNotes": "Park premises in Al Thumama; check park hours before going.",
+    "accessNotes": "Park premises in Al Thumama; visits may need registration, check before going. Driver reports describe slow Type 2 charging.",
     "parking": true,
     "website": "https://www.km.qa/"
    },
@@ -1691,7 +1691,7 @@
    "district": "West Bay",
    "districtAr": "الخليج الغربي",
    "facilities": {
-    "accessNotes": "Headquarters building; visitor charger access not confirmed.",
+    "accessNotes": "Headquarters building; driver listings say employee-only access.",
     "email": "contactus@km.qa",
     "parking": true,
     "phone": "+974 4484 5555",
@@ -1700,7 +1700,8 @@
    "facilitiesSource": "https://www.km.qa/",
    "facilitiesSources": [
     "https://www.km.qa/",
-    "https://www.gulf-times.com/story/648481/qatar-to-bet-on-solar-for-a-greener-drive/amp"
+    "https://www.gulf-times.com/story/648481/qatar-to-bet-on-solar-for-a-greener-drive/amp",
+    "https://www.plugshare.com/location/173472"
    ],
    "fieldVisit": null,
    "hours": null,
@@ -1712,8 +1713,8 @@
     "ar": "المبنى الرئيسي لكهرماء",
     "en": "Kahramaa Main Building"
    },
-   "notes": "Phase 1 Kahramaa/Tarsheed station at headquarters, reported functional in 2019 and still listed by Marhaba in Dec 2026. Visitor access is not confirmed.",
-   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى عند المقر الرئيسي، أُبلغ أنها تعمل عام 2019 وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. وصول الزوار غير مؤكد.",
+   "notes": "Phase 1 Kahramaa/Tarsheed station at headquarters, reported functional in 2019 and still listed by Marhaba in Dec 2026. Driver listings say employee-only access, so do not rely on it as a public charger.",
+   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى عند المقر الرئيسي، أُبلغ أنها تعمل عام 2019 وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. تقول قوائم السائقين إن الوصول للموظفين فقط، فلا تعتمد عليها كشاحن عام.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
