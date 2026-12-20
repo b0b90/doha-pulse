@@ -87,6 +87,36 @@ export const STATION_IMAGES: Record<string, StationImage> = {
     filePage: 'https://commons.wikimedia.org/wiki/File:Doha_Festival_City_(2).jpg',
     venue: { en: 'Doha Festival City', ar: 'دوحة فيستيفال سيتي' },
   },
+  'mall-of-qatar': {
+    src: '/images/stations/mall-of-qatar.webp', artist: 'Preacher lad',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Mall_of_Qatar_(3).jpg',
+    venue: { en: 'Mall of Qatar', ar: 'قطر مول' },
+  },
+  'qatar-national-library': {
+    src: '/images/stations/qatar-national-library.webp', artist: 'Abdulmutallib1111',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_National_Library-03.jpg',
+    venue: { en: 'Qatar National Library', ar: 'مكتبة قطر الوطنية' },
+  },
+  'doha-corniche-mia-park': {
+    src: '/images/hero/doha-2.webp', artist: 'A.Savin',
+    licence: 'FAL', licenceUrl: 'http://artlibre.org/licence/lal/en',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_Doha_Corniche_asv2024-10_img7.jpg',
+    venue: { en: 'Doha Corniche', ar: 'كورنيش الدوحة' },
+  },
+  'museum-of-islamic-art': {
+    src: '/images/hero/doha-5.webp', artist: 'LBM1948',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Doha,_Museo_de_Arte_Isl%C3%A1mico_05.jpg',
+    venue: { en: 'Museum of Islamic Art', ar: 'متحف الفن الإسلامي' },
+  },
+  'lusail-marina-promenade': {
+    src: '/images/hero/doha-6.webp', artist: 'km2bp @ Mapillary.com',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Lusail_skyline_with_the_Lusail_Marina_Iconic_Development_in_the_center.jpg',
+    venue: { en: 'Lusail skyline', ar: 'أفق لوسيل' },
+  },
 };
 
 /** Additional gallery photos per station (same licensing rules as above). */

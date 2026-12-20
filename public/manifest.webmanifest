@@ -1,7 +1,7 @@
 {
   "name": "DohaPulse — EV charging in Qatar",
   "short_name": "DohaPulse",
-  "description": "Find the nearest EV charging station in Doha, Lusail and on the Salwa Road, fast.",
+  "description": "Find the nearest EV charging station in Doha, Lusail, Al Rayyan, Al Wakrah and on the Salwa Road, fast.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/stations/?near=1",

@@ -35,12 +35,12 @@ const facilityRows: { label: string; value: string; href?: string }[] = [
   { label: ar ? 'ملاحظات الوصول' : 'Access notes', value: (ar ? f.accessNotesAr : f.accessNotes) ?? f.accessNotes ?? NC },
 ];
 const district = districtLabel(s, lang);
-const connectorNames = [...new Set(s.connectors.map((c) => c.type))].join(ar ? ' و' : ' and ');
+const connectorNames = [...new Set(s.connectors.map((c) => c.type))].join(ar ? ' و' : ' and ') || (ar ? 'غير مؤكد بعد' : 'not yet confirmed');
 
 const title = ar ? `${name}: شحن ${speed}` : `${name}: EV charging, ${speed}`;
 const description = ar
-  ? `${name} في ${district}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed}، موصل ${connectorNames}. الموقع، والسعر، والمحطات القريبة.`
-  : `${name} in ${district}: ${fast ? 'fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}. Location, price notes and nearby stations.`;
+  ? s.maxKw ? `${name} في ${district}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed}، موصل ${connectorNames}. الموقع، والسعر، والمحطات القريبة.` : `${name} في ${district}: شحن سيارات كهربائية مدرج، القدرة والموصلات غير مؤكدة بعد. الموقع والسعر والمحطات القريبة.`
+  : s.maxKw ? `${name} in ${district}: ${fast ? 'fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}. Location, price notes and nearby stations.` : `${name} in ${district}: EV charging listed, power and connectors not yet confirmed. Location, price notes and nearby stations.`;
 
 const faq = ar
   ? [
@@ -104,8 +104,8 @@ const ld = [
           <p class="alt" lang={ar ? 'en' : 'ar'} dir={ar ? 'ltr' : 'rtl'} style={`text-align: ${ar ? 'right' : 'left'}`}>{ar ? s.name.en : s.name.ar}</p>
           <p class="answer">
             {ar
-              ? `شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed} بموصل ${connectorNames}، في ${s.address}.`
-              : `${fast ? 'Fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}, at ${s.address}.`}
+              ? (s.maxKw ? `شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed} بموصل ${connectorNames}، في ${s.address}.` : `شحن سيارات كهربائية مدرج هنا، والقدرة والموصلات غير مؤكدة بعد، في ${s.address}.`)
+              : (s.maxKw ? `${fast ? 'Fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}, at ${s.address}.` : `EV charging listed here; power and connectors not yet confirmed, at ${s.address}.`)}
           </p>
         </div>
         <div class="actions">
@@ -132,9 +132,11 @@ const ld = [
           <table>
             <thead><tr><th>{ar ? 'الموصل' : 'Connector'}</th><th>{ar ? 'القدرة' : 'Power'}</th><th>{ar ? 'العدد' : 'Plugs'}</th></tr></thead>
             <tbody>
-              {s.connectors.map((c) => (
+              {s.connectors.length ? s.connectors.map((c) => (
                 <tr><td><b>{c.type}</b> {c.kw >= 50 ? '(DC)' : '(AC)'}</td><td>{c.kw} kW</td><td>{c.count ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
-              ))}
+              )) : (
+                <tr><td>{ar ? 'غير مؤكد بعد' : 'Not yet confirmed'}</td><td>{s.maxKw ? `${s.maxKw} kW` : (ar ? 'غير مؤكدة' : 'Not confirmed')}</td><td>{ar ? 'غير مؤكد' : 'Not confirmed'}</td></tr>
+              )}
             </tbody>
           </table>
         </div>

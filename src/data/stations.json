@@ -1056,6 +1056,721 @@
    },
    "sourceUrl": "https://openchargemap.org/site/poi/details/274343",
    "status": "unverified"
+  },
+  {
+   "address": "Mall of Qatar, Al Jahhaniya Interchange, Al Rayyan, Qatar",
+   "amenities": [
+    "Shopping",
+    "Dining",
+    "Restrooms",
+    "Parking"
+   ],
+   "areaTag": "mall",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Al Rayyan",
+   "districtAr": "الريان",
+   "facilities": {
+    "accessNotes": "Charger in B1 parking, Red Zone.",
+    "email": "info@mallofqatar.com",
+    "food": true,
+    "hours": "Mall: Sun-Wed 10:00-22:00, Thu-Fri 10:00-00:00, Sat 10:00-23:00",
+    "parking": "7,000 spaces including underground",
+    "phone": "+974 4034 6000",
+    "toilets": true,
+    "website": "https://www.mallofqatar.com.qa/en/services",
+    "wheelchair": true,
+    "wifi": true
+   },
+   "facilitiesSource": "https://www.mallofqatar.com.qa/en/services",
+   "facilitiesSources": [
+    "https://www.mallofqatar.com.qa/en/services",
+    "https://mallofqatar.com.qa/en/contact-us"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "mall-of-qatar",
+   "lat": 25.3265,
+   "lng": 51.35,
+   "maxKw": null,
+   "name": {
+    "ar": "قطر مول",
+    "en": "Mall of Qatar"
+   },
+   "notes": "EV charging in B1 parking, Red Zone, in partnership with Kahramaa, per the mall's official services page. Power, connectors and plug count are not published, so check the Tarsheed app before you go.",
+   "notesAr": "شحن السيارات الكهربائية في مواقف الطابق B1، المنطقة الحمراء، بالشراكة مع كهرماء، حسب صفحة خدمات المول الرسمية. القدرة والموصلات وعدد المنافذ غير منشورة، فتحقق من تطبيق ترشيد قبل الذهاب.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "mall-of-qatar",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026) والموقع الرسمي لقطر مول",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026) and Mall of Qatar official site"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "listed"
+  },
+  {
+   "address": "Ezdan Mall, Al Juthay Street, Al Wakrah, Qatar",
+   "amenities": [
+    "Shopping",
+    "Dining",
+    "Parking"
+   ],
+   "areaTag": "mall",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Al Wakrah",
+   "districtAr": "الوكرة",
+   "facilities": {
+    "accessNotes": "Mall car park; exact charger bay not confirmed.",
+    "food": true,
+    "parking": true,
+    "phone": "+974 4433 4545",
+    "website": "https://wakra.ezdanmall.qa/"
+   },
+   "facilitiesSource": "https://wakra.ezdanmall.qa/",
+   "facilitiesSources": [
+    "https://wakra.ezdanmall.qa/",
+    "https://qna.org.qa/en/news-bulletins-details?id=kahramaa-launches-phase-1-of-electric-car-charging-station-project--1&date=27/02/2018"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "ezdan-mall-al-wakra",
+   "lat": 25.1707,
+   "lng": 51.5882,
+   "maxKw": null,
+   "name": {
+    "ar": "إزدان مول الوكرة",
+    "en": "Ezdan Mall Al Wakra"
+   },
+   "notes": "Phase 1 Kahramaa/Tarsheed station announced in 2018 and still listed by Marhaba in Dec 2026. Power, connectors and current status are not confirmed; check the Tarsheed app first.",
+   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى أُعلنت عام 2018 وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. القدرة والموصلات والحالة الحالية غير مؤكدة؛ تحقق من تطبيق ترشيد أولًا.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "ezdan-mall-al-wakra",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ إعلان وكالة الأنباء القطرية عن المرحلة الأولى 2018",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); QNA Phase 1 announcement 2018"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Qatar National Library, Education City, Al Rayyan, Qatar",
+   "amenities": [
+    "Public building",
+    "Parking"
+   ],
+   "areaTag": "public",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Education City",
+   "districtAr": "المدينة التعليمية",
+   "facilities": {
+    "accessNotes": "Education City campus parking; follow campus signs.",
+    "email": "qnlinfo@qnl.qa",
+    "food": true,
+    "hours": "Library: Sat-Thu 08:00-20:00, Fri 16:00-20:00",
+    "parking": true,
+    "phone": "+974 4454 0100",
+    "website": "https://www.qnl.qa/",
+    "wifi": true
+   },
+   "facilitiesSource": "https://www.qnl.qa/",
+   "facilitiesSources": [
+    "https://www.qnl.qa/",
+    "https://km.qa/MediaCenter/Pages/NewsDetails.aspx?ItemID=404"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "qatar-national-library",
+   "lat": 25.3178,
+   "lng": 51.4415,
+   "maxKw": 50,
+   "name": {
+    "ar": "مكتبة قطر الوطنية",
+    "en": "Qatar National Library"
+   },
+   "notes": "Tarsheed rapid charging station installed by Kahramaa in September 2021, rated 50 kW DC. Connector type and plug count are not published.",
+   "notesAr": "محطة شحن سريع من ترشيد ركّبتها كهرماء في سبتمبر 2021 بقدرة معلنة 50 كيلوواط DC. نوع الموصل وعدد المنافذ غير منشورين.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "qatar-national-library",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "إعلان كهرماء، سبتمبر 2021؛ مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
+    "en": "Kahramaa announcement, Sep 2021; Listed in Marhaba's EV guide (updated 16 Dec 2026)"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "listed"
+  },
+  {
+   "address": "Qatar Science and Technology Park, Education City north campus, Al Rayyan, Qatar",
+   "amenities": [
+    "Public building",
+    "Parking"
+   ],
+   "areaTag": "public",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Education City",
+   "districtAr": "المدينة التعليمية",
+   "facilities": {
+    "accessNotes": "Research park campus; public charger access not confirmed.",
+    "email": "info@qstp.org.qa",
+    "parking": true,
+    "phone": "+974 4454 7070",
+    "website": "https://qstp.qa/who-we-are/"
+   },
+   "facilitiesSource": "https://qstp.qa/who-we-are/",
+   "facilitiesSources": [
+    "https://qstp.qa/who-we-are/",
+    "https://qna.org.qa/en/news-bulletins-details?id=kahramaa-launches-phase-1-of-electric-car-charging-station-project--1&date=27/02/2018"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "qatar-science-technology-park",
+   "lat": 25.3254,
+   "lng": 51.4374,
+   "maxKw": null,
+   "name": {
+    "ar": "واحة العلوم والتكنولوجيا في قطر",
+    "en": "Qatar Science and Technology Park"
+   },
+   "notes": "Phase 1 Kahramaa/Tarsheed station (2018) at the research park, still listed by Marhaba in Dec 2026. Public access is not confirmed; this is a tenant campus, so check before relying on it.",
+   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى (2018) في واحة العلوم، وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. الوصول العام غير مؤكد؛ هذا حرم للمستأجرين، فتحقق قبل الاعتماد عليها.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "qatar-science-technology-park",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ إعلان وكالة الأنباء القطرية عن المرحلة الأولى 2018",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); QNA Phase 1 announcement 2018"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Qatar Scientific Club, Wholesale Market Street, Mesaimeer, Qatar",
+   "amenities": [
+    "Public building",
+    "Parking"
+   ],
+   "areaTag": "public",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Mesaimeer",
+   "districtAr": "مسيمير",
+   "facilities": {
+    "accessNotes": "Club premises; public access not confirmed.",
+    "parking": true,
+    "website": "https://qsc.org.qa/"
+   },
+   "facilitiesSource": "https://qsc.org.qa/",
+   "facilitiesSources": [
+    "https://qsc.org.qa/",
+    "https://www.gulf-times.com/story/619444/8th-electric-car-charging-station-in-qatar-opened/amp"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "qatar-scientific-club",
+   "lat": 25.2313,
+   "lng": 51.4849,
+   "maxKw": null,
+   "name": {
+    "ar": "النادي العلمي القطري",
+    "en": "Qatar Scientific Club"
+   },
+   "notes": "Kahramaa/Tarsheed station inaugurated January 2019, still listed by Marhaba in Dec 2026. A 2019 student report called it inactive, so current status and public access need checking in the Tarsheed app.",
+   "notesAr": "محطة كهرماء وترشيد افتُتحت في يناير 2019، وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. تقرير طلابي عام 2019 وصفها بغير النشطة، لذا تحتاج الحالة الحالية والوصول العام إلى التحقق في تطبيق ترشيد.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "qatar-scientific-club",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقرير غلف تايمز عن الافتتاح 2019",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times inauguration report 2019"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Al-Mujadilah, Zone 52, Street 2748, Education City, Al Rayyan, Qatar",
+   "amenities": [
+    "Cultural venues",
+    "Parking",
+    "Restrooms"
+   ],
+   "areaTag": "landmark",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Education City",
+   "districtAr": "المدينة التعليمية",
+   "facilities": {
+    "accessNotes": "Women-only space; men and boys welcome for Jummah and by special permission.",
+    "email": "letsconnect@qf.org.qa",
+    "food": true,
+    "hours": "Centre: Sat-Thu 08:00-21:00, Fri 10:30-13:30",
+    "parking": "Accessible parking spaces on site",
+    "phone": "+974 4454 6685",
+    "toilets": true,
+    "website": "https://almujadilah.qa/visit/",
+    "wheelchair": true
+   },
+   "facilitiesSource": "https://almujadilah.qa/visit/",
+   "facilitiesSources": [
+    "https://almujadilah.qa/visit/"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "al-mujadilah-center-mosque",
+   "lat": 25.3091,
+   "lng": 51.4113,
+   "maxKw": null,
+   "name": {
+    "ar": "المجادلة: مركز ومسجد للمرأة",
+    "en": "Al-Mujadilah Center and Mosque for Women"
+   },
+   "notes": "Listed by Marhaba's Dec 2026 EV guide; no second source confirming the charger was found, so power, connectors and operator are not confirmed. The centre is a women-only space.",
+   "notesAr": "مدرجة في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026؛ لم نجد مصدرًا ثانيًا يؤكد الشاحن، لذا القدرة والموصلات والمشغل غير مؤكدة. المركز مخصص للنساء.",
+   "operator": "Operator not confirmed",
+   "pricing": "variable",
+   "reportedKw": null,
+   "slug": "al-mujadilah-center-mosque",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Qatar Foundation Headquarters, Education City, Al Rayyan, Qatar",
+   "amenities": [
+    "Public building",
+    "Parking"
+   ],
+   "areaTag": "public",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Education City",
+   "districtAr": "المدينة التعليمية",
+   "facilities": {
+    "accessNotes": "Headquarters building; visitor charger access not confirmed.",
+    "email": "info@qf.org.qa",
+    "parking": true,
+    "phone": "+974 4454 0000",
+    "website": "https://www.qf.org.qa/"
+   },
+   "facilitiesSource": "https://www.qf.org.qa/",
+   "facilitiesSources": [
+    "https://www.qf.org.qa/",
+    "https://qna.org.qa/en/news-bulletins-details?id=kahramaa-launches-phase-1-of-electric-car-charging-station-project--1&date=27/02/2018"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "qatar-foundation-headquarters",
+   "lat": 25.3179,
+   "lng": 51.4364,
+   "maxKw": null,
+   "name": {
+    "ar": "مقر مؤسسة قطر",
+    "en": "Qatar Foundation Headquarters"
+   },
+   "notes": "Phase 1 Kahramaa/Tarsheed station (2018) at the headquarters building, still listed by Marhaba in Dec 2026. Visitor access to the charger is not confirmed.",
+   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى (2018) عند مبنى المقر، وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. وصول الزوار إلى الشاحن غير مؤكد.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "qatar-foundation-headquarters",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ إعلان وكالة الأنباء القطرية عن المرحلة الأولى 2018",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); QNA Phase 1 announcement 2018"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "MIA Park area, Doha Corniche, Doha, Qatar",
+   "amenities": [
+    "Park",
+    "Parking",
+    "Dining"
+   ],
+   "areaTag": "landmark",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Doha Corniche",
+   "districtAr": "كورنيش الدوحة",
+   "facilities": {
+    "accessNotes": "Approximate area pin, not an exact charger bay.",
+    "food": true,
+    "parking": true
+   },
+   "facilitiesSource": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "facilitiesSources": [
+    "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "doha-corniche-mia-park",
+   "lat": 25.2917,
+   "lng": 51.5317,
+   "maxKw": null,
+   "name": {
+    "ar": "كورنيش الدوحة — منطقة حديقة متحف الفن الإسلامي",
+    "en": "Doha Corniche — MIA Park area"
+   },
+   "notes": "Marhaba lists Doha Corniche charging; the exact spot is not pinned in any source we found, so this pin marks the MIA Park end of the Corniche approximately. Check the Tarsheed app for the live charger location.",
+   "notesAr": "يذكر دليل مرحبا وجود شحن على كورنيش الدوحة؛ الموقع الدقيق غير محدد في أي مصدر وجدناه، لذا تشير هذه العلامة تقريبًا إلى طرف حديقة متحف الفن الإسلامي من الكورنيش. تحقق من تطبيق ترشيد لموقع الشاحن المباشر.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "doha-corniche-mia-park",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Fire Station Museum, Mohammed Bin Thani Street, Doha, Qatar",
+   "amenities": [
+    "Cultural venues",
+    "Parking",
+    "Dining"
+   ],
+   "areaTag": "landmark",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Al Bidda",
+   "districtAr": "البدعة",
+   "facilities": {
+    "accessNotes": "Visitor car park at the museum.",
+    "email": "firestation@qm.org.qa",
+    "food": true,
+    "hours": "Galleries: Sat-Thu 09:00-19:00, Fri 13:30-19:00",
+    "parking": "Free visitor parking",
+    "phone": "+974 4424 4444",
+    "website": "https://firestation.org.qa/en/about-us/visiting-information/"
+   },
+   "facilitiesSource": "https://firestation.org.qa/en/about-us/visiting-information/",
+   "facilitiesSources": [
+    "https://firestation.org.qa/en/about-us/visiting-information/",
+    "https://km.qa/MediaCenter/Pages/NewsDetails.aspx?ItemID=404"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "fire-station-museum",
+   "lat": 25.3024,
+   "lng": 51.5076,
+   "maxKw": 50,
+   "name": {
+    "ar": "مطافئ: مقر الفنانين",
+    "en": "Fire Station Museum"
+   },
+   "notes": "Tarsheed rapid charging station installed by Kahramaa in September 2021, rated 50 kW DC. Connector type and plug count are not published by the operator.",
+   "notesAr": "محطة شحن سريع من ترشيد ركّبتها كهرماء في سبتمبر 2021 بقدرة معلنة 50 كيلوواط DC. نوع الموصل وعدد المنافذ غير منشورين من المشغل.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "fire-station-museum",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "إعلان كهرماء، سبتمبر 2021؛ مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
+    "en": "Kahramaa announcement, Sep 2021; Listed in Marhaba's EV guide (updated 16 Dec 2026)"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "listed"
+  },
+  {
+   "address": "Lusail Marina Promenade, Lusail, Qatar",
+   "amenities": [
+    "Marina",
+    "Dining",
+    "Parking"
+   ],
+   "areaTag": "landmark",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Lusail",
+   "districtAr": "لوسيل",
+   "facilities": {
+    "accessNotes": "Promenade area pin; exact charger bay not confirmed.",
+    "food": true,
+    "parking": true,
+    "phone": "+974 4497 7770",
+    "website": "https://www.lusail.com/attraction2/lusail-marina-promenade/"
+   },
+   "facilitiesSource": "https://www.lusail.com/attraction2/lusail-marina-promenade/",
+   "facilitiesSources": [
+    "https://www.lusail.com/attraction2/lusail-marina-promenade/"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "lusail-marina-promenade",
+   "lat": 25.3907,
+   "lng": 51.5304,
+   "maxKw": null,
+   "name": {
+    "ar": "ممشى مرسى لوسيل",
+    "en": "Lusail Marina Promenade"
+   },
+   "notes": "Listed by Marhaba's Dec 2026 EV guide among Lusail charging hotspots. Power, connectors and exact bay are not confirmed; check the Tarsheed app.",
+   "notesAr": "مدرجة في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026 ضمن نقاط الشحن في لوسيل. القدرة والموصلات والموقف الدقيق غير مؤكدة؛ تحقق من تطبيق ترشيد.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "lusail-marina-promenade",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Museum of Islamic Art, MIA Park, Doha Corniche, Qatar",
+   "amenities": [
+    "Cultural venues",
+    "Parking",
+    "Dining"
+   ],
+   "areaTag": "landmark",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Doha Corniche",
+   "districtAr": "كورنيش الدوحة",
+   "facilities": {
+    "accessNotes": "Museum car park; exact charger bay not confirmed.",
+    "food": true,
+    "hours": "Museum: Sat-Thu 09:00-19:00, Fri 13:30-19:00, closed Wed",
+    "parking": true,
+    "phone": "+974 4422 4444",
+    "website": "https://mia.org.qa/en/",
+    "wheelchair": true
+   },
+   "facilitiesSource": "https://mia.org.qa/en/",
+   "facilitiesSources": [
+    "https://mia.org.qa/en/"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "museum-of-islamic-art",
+   "lat": 25.295,
+   "lng": 51.5393,
+   "maxKw": null,
+   "name": {
+    "ar": "متحف الفن الإسلامي",
+    "en": "Museum of Islamic Art"
+   },
+   "notes": "Listed by Marhaba's Dec 2026 EV guide. Operator, power and connectors are not confirmed; the pin marks the museum, not an exact charger bay.",
+   "notesAr": "مدرج في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026. المشغل والقدرة والموصلات غير مؤكدة؛ تشير العلامة إلى المتحف لا إلى موقف شاحن دقيق.",
+   "operator": "Operator not confirmed",
+   "pricing": "variable",
+   "reportedKw": null,
+   "slug": "museum-of-islamic-art",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Alfardan Towers, 61 Al Funduq Street, West Bay, Doha, Qatar",
+   "amenities": [
+    "Parking"
+   ],
+   "areaTag": "parking",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Al Dafna",
+   "districtAr": "الدفنة",
+   "facilities": {
+    "accessNotes": "Tower car park; public charger access not confirmed.",
+    "parking": true,
+    "website": "https://www.alfardanproperties.com/properties/alfardan-towers/"
+   },
+   "facilitiesSource": "https://www.alfardanproperties.com/properties/alfardan-towers/",
+   "facilitiesSources": [
+    "https://www.alfardanproperties.com/properties/alfardan-towers/",
+    "https://www.gulf-times.com/story/648481/qatar-to-bet-on-solar-for-a-greener-drive/amp"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "alfardan-towers-al-dafna",
+   "lat": 25.3204,
+   "lng": 51.529,
+   "maxKw": null,
+   "name": {
+    "ar": "أبراج الفردان — الدفنة",
+    "en": "Alfardan Towers — Al Dafna"
+   },
+   "notes": "Phase 1 Kahramaa/Tarsheed station, reported functional in 2019 and still listed by Marhaba in Dec 2026. Office and residential towers, so public access is not confirmed.",
+   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى، أُبلغ أنها تعمل عام 2019 وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. أبراج مكاتب وسكن، لذا الوصول العام غير مؤكد.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "alfardan-towers-al-dafna",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقارير غلف تايمز عن المرحلة الأولى",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times Phase 1 reports"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Kahramaa Awareness Park, Al Thumama, Doha, Qatar",
+   "amenities": [
+    "Park",
+    "Parking"
+   ],
+   "areaTag": "landmark",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "Al Thumama",
+   "districtAr": "الثمامة",
+   "facilities": {
+    "accessNotes": "Park premises in Al Thumama; check park hours before going.",
+    "parking": true,
+    "website": "https://www.km.qa/"
+   },
+   "facilitiesSource": "https://www.km.qa/",
+   "facilitiesSources": [
+    "https://www.km.qa/",
+    "https://www.gulf-times.com/story/583246/qatar-launches-first-electric-car-charging-station-project/amp"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "kahramaa-awareness-park",
+   "lat": 25.2378,
+   "lng": 51.5469,
+   "maxKw": null,
+   "name": {
+    "ar": "حديقة كهرماء للتوعية",
+    "en": "Kahramaa Awareness Park"
+   },
+   "notes": "Qatar's first public EV charging station, launched February 2018, still listed by Marhaba in Dec 2026. Driver reports describe slow AC charging; power and connectors are not officially confirmed.",
+   "notesAr": "أول محطة شحن عامة للسيارات الكهربائية في قطر، أُطلقت في فبراير 2018، وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. تصف تقارير السائقين شحنًا بطيئًا بالتيار المتردد؛ القدرة والموصلات غير مؤكدة رسميًا.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "kahramaa-awareness-park",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقرير غلف تايمز عن الإطلاق 2018",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times launch report 2018"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Kahramaa Main Building, Corniche Street 61, Sheraton Roundabout, Doha, Qatar",
+   "amenities": [
+    "Public building",
+    "Parking"
+   ],
+   "areaTag": "public",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "West Bay",
+   "districtAr": "الخليج الغربي",
+   "facilities": {
+    "accessNotes": "Headquarters building; visitor charger access not confirmed.",
+    "email": "contactus@km.qa",
+    "parking": true,
+    "phone": "+974 4484 5555",
+    "website": "https://www.km.qa/"
+   },
+   "facilitiesSource": "https://www.km.qa/",
+   "facilitiesSources": [
+    "https://www.km.qa/",
+    "https://www.gulf-times.com/story/648481/qatar-to-bet-on-solar-for-a-greener-drive/amp"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "kahramaa-main-building",
+   "lat": 25.3165,
+   "lng": 51.5295,
+   "maxKw": null,
+   "name": {
+    "ar": "المبنى الرئيسي لكهرماء",
+    "en": "Kahramaa Main Building"
+   },
+   "notes": "Phase 1 Kahramaa/Tarsheed station at headquarters, reported functional in 2019 and still listed by Marhaba in Dec 2026. Visitor access is not confirmed.",
+   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى عند المقر الرئيسي، أُبلغ أنها تعمل عام 2019 وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. وصول الزوار غير مؤكد.",
+   "operator": "Kahramaa / Tarsheed",
+   "pricing": "check-tarsheed-app",
+   "reportedKw": null,
+   "slug": "kahramaa-main-building",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقارير غلف تايمز عن المرحلة الأولى",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times Phase 1 reports"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
+  },
+  {
+   "address": "Ministry of Transport, Conference Center Street, West Bay, Doha, Qatar",
+   "amenities": [
+    "Public building",
+    "Parking"
+   ],
+   "areaTag": "public",
+   "connectors": [],
+   "coordsApproximate": true,
+   "district": "West Bay",
+   "districtAr": "الخليج الغربي",
+   "facilities": {
+    "accessNotes": "Ministry headquarters; visitor charger access not confirmed.",
+    "email": "info@mot.gov.qa",
+    "parking": true,
+    "phone": "+974 4045 1111",
+    "website": "https://www.mot.gov.qa/en/contact-us"
+   },
+   "facilitiesSource": "https://www.mot.gov.qa/en/contact-us",
+   "facilitiesSources": [
+    "https://www.mot.gov.qa/en/contact-us"
+   ],
+   "fieldVisit": null,
+   "hours": null,
+   "id": "ministry-of-transport",
+   "lat": 25.3271,
+   "lng": 51.53,
+   "maxKw": null,
+   "name": {
+    "ar": "وزارة المواصلات",
+    "en": "Ministry of Transport"
+   },
+   "notes": "Listed by Marhaba's Dec 2026 EV guide; no second source confirming the charger was found, so operator, power and public access are not confirmed.",
+   "notesAr": "مدرجة في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026؛ لم نجد مصدرًا ثانيًا يؤكد الشاحن، لذا المشغل والقدرة والوصول العام غير مؤكدة.",
+   "operator": "Operator not confirmed",
+   "pricing": "variable",
+   "reportedKw": null,
+   "slug": "ministry-of-transport",
+   "sourceChecked": "2026-12-20",
+   "sourceName": {
+    "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
+    "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
+   },
+   "sourceUrl": "https://marhaba.qa/getting-around-qatar-electric-vehicles-ev-and-electric-charging-stations/",
+   "status": "unverified"
   }
  ]
 }

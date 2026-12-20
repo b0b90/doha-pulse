@@ -12,7 +12,7 @@
   --surface: #ffffff;
   --ink: #1a1a1a;
   --ink-2: #3d474d;
-  --muted: #5e6a71;
+  --muted: #4f5a61;
   --line: #e4e6e7;
   --line-2: #d5d9db;
   --maroon: #5c0931;
@@ -96,6 +96,16 @@ main > .band:first-child:not(.hero) { padding-block-start: calc(var(--hdr) + 32p
 .btn-ghost { background: transparent; border-color: var(--line-2); color: var(--ink); }
 .band .btn-ghost { border-color: var(--edge); color: #fff; }
 .btn-ghost:hover { border-color: var(--maroon); }
+.btn:active { filter: brightness(.92); }
+.btn[aria-pressed='true'], .btn.selected { background: var(--maroon); color: #fff; border-color: var(--maroon); font-weight: 600; }
+.btn:disabled, .btn[disabled], .btn[aria-disabled='true'] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.chip[aria-pressed='true'], .chip.selected { background: var(--maroon); color: #fff; border-color: var(--maroon); font-weight: 600; }
+.chip:disabled { opacity: .45; cursor: not-allowed; }
+/* Installed PWA: no install prompts anywhere */
+@media (display-mode: standalone) {
+  #install-app, [data-install], .install-help { display: none !important; }
+}
+html.standalone #install-app, html.standalone [data-install], html.standalone .install-help { display: none !important; }
 
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 44px; border-radius: 999px; font-size: 14px; text-decoration: none; }
 .chip-glass { background: rgba(255,255,255,.08); border: 1px solid var(--edge); color: #fff; }
@@ -125,18 +135,16 @@ main > .band:first-child:not(.hero) { padding-block-start: calc(var(--hdr) + 32p
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* 75% translucent grid faded over station photos (card tops, detail header).
-   Parent must be position:relative; content above needs position:relative. */
+/* Geometric pattern (same pattern.svg motif as no-image bands) at 75%
+   translucency, faded over photos: card tops, detail headers, gallery,
+   blog/news covers. Parent relative; content above needs position:relative. */
 .img-grid { position: relative; isolation: isolate; }
 .img-grid::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    linear-gradient(rgba(242, 201, 218, .75) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(242, 201, 218, .75) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: .38;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 100%);
+  background: url('/pattern.svg') 0 0 / 56px 56px;
+  opacity: .75;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 55%, transparent 100%);
 }
 .img-grid > * { position: relative; z-index: 1; }
 

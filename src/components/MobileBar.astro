@@ -4,21 +4,23 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === 'ar';
 const p = (path: string) => localePath(lang, path);
+const path = Astro.url.pathname.replace(/^\/ar/, '');
+const active = path.startsWith('/stations/fast-dc') ? 'fast' : path.startsWith('/stations') ? 'nearest' : '';
 ---
 <nav class="mobile-bar" aria-label={ar ? 'إجراءات سريعة' : 'Quick actions'}>
-  <a href={`${p('/stations/')}?near=1`}>
+  <a href={`${p('/stations/')}?near=1`} data-nav="nearest" class:list={[{ active: active === 'nearest' }]} aria-current={active === 'nearest' ? 'page' : undefined}>
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
     <span>{ar ? 'الأقرب' : 'Nearest'}</span>
   </a>
-  <a href={`${p('/stations/')}#mapbox`}>
+  <a href={`${p('/stations/')}#mapbox`} data-nav="map">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
     <span>{ar ? 'الخريطة' : 'Map'}</span>
   </a>
-  <a href={p('/stations/fast-dc/')}>
+  <a href={p('/stations/fast-dc/')} data-nav="fast" class:list={[{ active: active === 'fast' }]} aria-current={active === 'fast' ? 'page' : undefined}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
     <span>{ar ? 'شحن سريع' : 'Fast DC'}</span>
   </a>
-  <button type="button" id="install-app">
+  <button type="button" id="install-app" data-install>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
     <span>{ar ? 'ثبّت التطبيق' : 'Install app'}</span>
   </button>
@@ -30,6 +32,18 @@ const p = (path: string) => localePath(lang, path);
   <button type="button" id="install-help-close">{ar ? 'إغلاق' : 'Close'}</button>
 </div>
 <script>
+  if (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone) {
+    document.documentElement.classList.add('standalone');
+  }
+  window.addEventListener('appinstalled', () => document.documentElement.classList.add('standalone'));
+  const navKey = location.hash === '#mapbox' ? 'map' : new URLSearchParams(location.search).has('near') ? 'nearest' : null;
+  if (navKey) {
+    document.querySelectorAll('.mobile-bar [data-nav]').forEach((el) => {
+      const on = el.getAttribute('data-nav') === navKey;
+      el.classList.toggle('active', on);
+      if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
+  }
   let deferred: any = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
   const btn = document.getElementById('install-app');
@@ -74,7 +88,14 @@ const p = (path: string) => localePath(lang, path);
       min-height: 60px; border: 0; border-radius: 14px; background: transparent;
       color: #fff; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
     }
-    .mobile-bar a:first-child { background: #fff; color: var(--maroon); }
+    .mobile-bar a { color: var(--rose-2); }
+    .mobile-bar a.active { background: #fff; color: var(--maroon); font-weight: 700; box-shadow: inset 0 0 0 2px var(--rose); }
+    .mobile-bar a.active svg { stroke-width: 2.6; }
+    .mobile-bar a:active, .mobile-bar button:active { background: rgba(255,255,255,.22); }
+    @media (display-mode: standalone) {
+      .mobile-bar { grid-template-columns: repeat(3, 1fr); }
+    }
+    :global(html.standalone) .mobile-bar { grid-template-columns: repeat(3, 1fr); }
     .mobile-bar svg { width: 24px; height: 24px; }
   }
 </style>
