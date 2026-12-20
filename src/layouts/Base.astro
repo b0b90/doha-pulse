@@ -27,7 +27,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 // Google Analytics 4 (property DohaPulse, created 20 Dec 2026).
 // PUBLIC_GA_MEASUREMENT_ID in the build environment overrides the default;
 // set it to an empty string to disable the tag.
-const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-FW8C4LYNDZ';
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-4W59EXLMY5';
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
@@ -42,6 +42,7 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-FW8C4LYNDZ';
   {en && <link rel="alternate" hreflang="x-default" href={en} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#5c0931" />
+  <meta name="msvalidate.01" content="4EC8D7195D8F49AAC5BC8EA79756722B" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
