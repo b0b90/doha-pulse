@@ -1,11 +1,40 @@
 ---
 import { SITE, localePath, type Lang } from '../lib/site';
+import { stations, isFast } from '../lib/stations';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === 'ar';
 const year = new Date().getFullYear();
+const p = (path: string) => localePath(lang, path);
+
+// Real site stats only — no invented visitor numbers.
+const stats = [
+  { n: stations.length, label: ar ? 'محطة نتابعها' : 'stations tracked' },
+  { n: stations.filter(isFast).length, label: ar ? 'محطة شحن سريع DC' : 'fast DC sites' },
+  { n: new Set(stations.map((s) => s.district)).size, label: ar ? 'منطقة مغطاة' : 'areas covered' },
+  { n: Object.keys(import.meta.glob('../content/guides/*.md')).length, label: ar ? 'دليل منشور' : 'guides published' },
+];
+const policies = [
+  { path: '/about/', en: 'About', ar: 'من نحن' },
+  { path: '/contact/', en: 'Contact', ar: 'تواصل معنا' },
+  { path: '/privacy/', en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
+  { path: '/terms/', en: 'Terms of Use', ar: 'شروط الاستخدام' },
+  { path: '/cookies/', en: 'Cookie Policy', ar: 'ملفات تعريف الارتباط' },
+  { path: '/disclaimer/', en: 'Disclaimer', ar: 'إخلاء المسؤولية' },
+  { path: '/editorial-policy/', en: 'Editorial Policy', ar: 'السياسة التحريرية' },
+];
 ---
 <footer class="band foot">
+  <div class="wrap">
+    <div class="hud" data-hud aria-label={ar ? 'أرقام الموقع الحقيقية' : 'Real site numbers'}>
+      {stats.map((s) => (
+        <div class="hud-cell">
+          <span class="hud-num" data-count={s.n}>0</span>
+          <span class="hud-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
   <div class="wrap cols">
     <div class="about">
       <p class="name">DohaPulse <span lang="ar" class="kufi">{SITE.nameAr}</span></p>
@@ -16,26 +45,81 @@ const year = new Date().getFullYear();
       </p>
     </div>
     <nav aria-label={ar ? 'روابط التذييل' : 'Footer'}>
-      <a href={localePath(lang, '/stations/')}>{ar ? 'كل المحطات' : 'All stations'}</a>
-      <a href={localePath(lang, '/guides/')}>{ar ? 'الأدلة' : 'Guides'}</a>
-      <a href={localePath(lang, '/about/')}>{ar ? 'من نحن وكيف نتحقق' : 'About and how we verify'}</a>
-      <a href={`mailto:${SITE.email}?subject=Station%20report`}>{ar ? 'أبلغ عن محطة' : 'Report a station'}</a>
-      <a href={localePath(lang, '/stations/fast-dc/')}>{ar ? 'شحن سريع' : 'Fast DC'}</a>
-      <a href={localePath(lang, '/stations/lusail/')}>{ar ? 'لوسيل' : 'Lusail'}</a>
-      <a href={localePath(lang, '/stations/24-hours/')}>{ar ? 'على مدار الساعة' : '24 hours'}</a>
+      <a href={p('/stations/')}>{ar ? 'كل المحطات' : 'All stations'}</a>
+      <a href={p('/guides/')}>{ar ? 'الأدلة' : 'Guides'}</a>
+      <a href={p('/stations/fast-dc/')}>{ar ? 'شحن سريع' : 'Fast DC'}</a>
+      <a href={p('/stations/lusail/')}>{ar ? 'لوسيل' : 'Lusail'}</a>
+      <a href={p('/stations/24-hours/')}>{ar ? 'على مدار الساعة' : '24 hours'}</a>
       <a href="/rss.xml">RSS</a>
     </nav>
   </div>
-  <div class="wrap small">© {year} DohaPulse</div>
+  <div class="wrap policy-links">
+    {policies.map((l) => <a href={p(l.path)}>{ar ? l.ar : l.en}</a>)}
+  </div>
+  <div class="wrap small">
+    <span>© {year} DohaPulse</span>
+    <span class="credit">{ar ? 'بدعم' : 'Powered by'} <a href="https://cubbbix.com">cubbbix.com</a></span>
+  </div>
 </footer>
+<script>
+  const hud = document.querySelector('[data-hud]');
+  if (hud) {
+    const nums = hud.querySelectorAll('[data-count]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const run = () => nums.forEach((el) => {
+      const target = Number(el.getAttribute('data-count'));
+      if (reduced) { el.textContent = String(target); return; }
+      const t0 = performance.now(), dur = 1400;
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some((e) => e.isIntersecting)) { run(); obs.disconnect(); }
+    }, { threshold: 0.35 }).observe(hud);
+  }
+</script>
 
 <style>
   .foot { margin-block-start: 96px; color: #e6d3dc; }
-  .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-block: 56px 24px; }
+  .hud {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 1px; margin-block-start: 48px; border: 1px solid rgba(242, 201, 218, .35);
+    border-radius: 18px; overflow: hidden; position: relative;
+    background:
+      linear-gradient(rgba(242, 201, 218, .75) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242, 201, 218, .75) 1px, transparent 1px),
+      linear-gradient(160deg, rgba(138, 26, 77, .55), rgba(42, 5, 22, .9));
+    background-size: 28px 28px, 28px 28px, cover;
+    box-shadow: 0 0 32px rgba(242, 201, 218, .14), inset 0 0 42px rgba(242, 201, 218, .07);
+  }
+  .hud-cell {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 22px 12px; background: rgba(42, 5, 22, .45);
+  }
+  .hud-num {
+    font-size: clamp(34px, 5vw, 48px); font-weight: 700; line-height: 1; color: #fff;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 14px rgba(242, 201, 218, .85), 0 0 34px rgba(242, 201, 218, .4);
+  }
+  .hud-label { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--rose); text-align: center; }
+  .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-block: 44px 20px; }
   .about { flex: 1 1 320px; max-width: 480px; font-size: 14px; line-height: 1.65; }
   .name { font-size: 22px; font-weight: 600; color: #fff; margin-block-end: 12px; }
   .kufi { font-family: var(--kufi); color: var(--rose); }
   nav { display: flex; flex-wrap: wrap; gap: 4px 28px; align-content: flex-start; font-size: 15px; }
   nav a { color: #e6d3dc; padding: 8px 0; }
-  .small { padding-block: 0 28px; font-size: 13px; color: #c9a3b6; }
+  .policy-links {
+    display: flex; flex-wrap: wrap; gap: 6px 24px; padding-block: 16px;
+    border-top: 1px solid rgba(242, 201, 218, .22); font-size: 14px;
+  }
+  .policy-links a { color: #e6d3dc; padding: 6px 0; }
+  .small {
+    display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+    padding-block: 0 28px; font-size: 13px; color: #c9a3b6;
+  }
+  .credit a { color: var(--rose); font-weight: 600; }
 </style>

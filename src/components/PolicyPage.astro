@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { POLICIES, type PolicySlug } from '../lib/policies';
+import { SITE, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; slug: PolicySlug }
+const { lang, slug } = Astro.props;
+const ar = lang === 'ar';
+const page = POLICIES[slug][lang];
+const alternate = ar ? `/${slug}/` : `/ar/${slug}/`;
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'WebPage',
+  name: page.h1, description: page.desc,
+  url: new URL(ar ? `/ar/${slug}/` : `/${slug}/`, SITE.url).href,
+  inLanguage: ar ? 'ar' : 'en', dateModified: '2026-12-20',
+}];
+---
+<Base lang={lang} title={page.title} description={page.desc} alternate={alternate} jsonLd={ld}>
+  <section class="band intro"><div class="wrap">
+    <h1>{page.h1}</h1>
+    <p class="lead">{page.updated}</p>
+  </div></section>
+  <div class="wrap"><article class="prose">
+    {page.sections.map((sec) => (
+      <>
+        <h2>{sec.h}</h2>
+        {sec.p.map((para) => <p set:html={para} />)}
+      </>
+    ))}
+    {slug === 'contact' && (
+      <form class="report" id="report-form">
+        <label>{ar ? 'اسم المحطة' : 'Station name'}
+          <input name="station" required placeholder={ar ? 'مثال: كتارا' : 'e.g. Katara Cultural Village'} />
+        </label>
+        <label>{ar ? 'نوع المشكلة' : 'Problem type'}
+          <select name="type">
+            <option>{ar ? 'بيانات خاطئة' : 'Wrong data'}</option>
+            <option>{ar ? 'شاحن معطّل' : 'Broken charger'}</option>
+            <option>{ar ? 'محطة تنقصكم' : 'Missing station'}</option>
+            <option>{ar ? 'أخرى' : 'Other'}</option>
+          </select>
+        </label>
+        <label>{ar ? 'التفاصيل' : 'Details'}
+          <textarea name="details" rows="5" required placeholder={ar ? 'ما الخطأ وكيف عرفت؟' : 'What is wrong, and how do you know?'}></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">{ar ? 'إرسال عبر البريد' : 'Send by email'}</button>
+        <p class="hint">{ar ? 'يفتح تطبيق بريدك مع البلاغ جاهزًا. لا يُرسل شيء من هذا الموقع.' : 'Opens your email app with the report ready. Nothing is sent from this website.'}</p>
+      </form>
+    )}
+  </article></div>
+</Base>
+<script>
+  document.getElementById('report-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target as HTMLFormElement);
+    const subject = `Station report: ${f.get('station')} (${f.get('type')})`;
+    const body = `Station: ${f.get('station')}\nProblem: ${f.get('type')}\n\n${f.get('details')}`;
+    location.href = `mailto:hello@dohapulse.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+<style>
+  .intro { padding-block: 40px 48px; }
+  h1 { font-size: clamp(32px, 5vw, 50px); color: #fff; }
+  .lead { color: var(--rose-2); margin-block-start: 10px; }
+  .prose { padding-block: 24px 24px; }
+  .report { display: grid; gap: 16px; margin-block-start: 28px; max-width: 560px; }
+  .report label { display: grid; gap: 8px; font-size: 16px; font-weight: 500; }
+  .report input, .report select, .report textarea {
+    font: inherit; font-size: 16px; padding: 14px; border: 1px solid var(--line-2);
+    border-radius: 14px; background: #fff; color: var(--ink); width: 100%;
+  }
+  .report .btn { justify-self: start; }
+  .hint { font-size: 14px; color: var(--muted); }
+</style>
