@@ -17,8 +17,8 @@ const img = STATION_IMAGES[s.slug];
   <a class="sc-main" href={localePath(lang, `/stations/${s.slug}/`)}>
     <div class:list={['top', { 'has-img img-grid': img }]}
       style={img ? `background-image: linear-gradient(160deg, rgba(58,6,32,.84), rgba(92,9,49,.52)), url('${img.src}')` : undefined}>
-      <span class="kw"><b>{s.maxKw ?? '?'}</b> kW</span>
-      <span class="type">{fast ? (ar ? 'شحن سريع DC' : 'Fast DC') : 'AC'}</span>
+      {s.maxKw ? <span class="kw"><b>{s.maxKw}</b> kW</span> : <span class="kw unknown">{ar ? 'القدرة غير مؤكدة' : 'Power not confirmed'}</span>}
+      <span class="type">{s.maxKw == null ? (ar ? 'غير مؤكد' : 'Unconfirmed') : fast ? (ar ? 'شحن سريع DC' : 'Fast DC') : 'AC'}</span>
       <span class="dist" data-dist-live>{km != null ? `${km.toFixed(1)} ${ar ? 'كم' : 'km'}` : ''}</span>
     </div>
     <div class="body">
@@ -47,6 +47,7 @@ const img = STATION_IMAGES[s.slug];
     background: url('/pattern.svg') 0 0 / 56px 56px, var(--rose-bg); }
   .top.has-img { background-size: cover; background-position: center; color: #fff; }
   .kw { font-size: 18px; } .kw b { font-size: 48px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .kw.unknown { font-size: 20px; font-weight: 600; line-height: 1.2; }
   .type { font-size: 13px; font-weight: 500; background: #fff; color: var(--maroon); padding: 6px 10px; border-radius: 999px; }
   .dist { position: absolute; top: 14px; inset-inline-end: 14px; font-size: 14px; font-weight: 600;
     background: #fff; color: var(--maroon); padding: 5px 12px; border-radius: 999px; }
