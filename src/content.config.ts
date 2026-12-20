@@ -7,9 +7,12 @@ const guideSchema = z.object({
   excerpt: z.string(),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
-  author: z.string().default('DohaPulse'),
+  author: z.string().default('Ayesha Hussain'),
   tags: z.array(z.string()).default([]),
   coverAlt: z.string().optional(),
+  cover: z.string().optional(),
+  sourceName: z.string().optional(),
+  sourceUrl: z.string().optional(),
   faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
 });
 
@@ -23,4 +26,13 @@ const guidesAr = defineCollection({
   schema: guideSchema,
 });
 
-export const collections = { guides, guidesAr };
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: guideSchema,
+});
+const newsAr = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news-ar' }),
+  schema: guideSchema,
+});
+
+export const collections = { guides, guidesAr, news, newsAr };

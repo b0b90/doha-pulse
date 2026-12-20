@@ -2,7 +2,7 @@
 title: "Qatar's new traffic law: e-scooters now need registration, plates and a helmet"
 excerpt: "Traffic Law No. 19 of 2026 brings e-scooters and e-bikes into Qatar's traffic law for the first time. From 19 December 2026 they must be registered, plated and ridden with a helmet."
 date: "2026-11-28"
-author: "Doha Pulse"
+author: "Ayesha Hussain"
 tags: ["e-scooters", "law", "micromobility"]
 coverAlt: "An e-scooter rider on the Doha Corniche"
 faq:

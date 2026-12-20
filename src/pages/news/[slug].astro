@@ -1,0 +1,10 @@
+---
+import GuideDetail from '../../components/GuideDetail.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+export async function getStaticPaths() {
+  const news = await getCollection('news');
+  return news.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+const { g } = Astro.props as { g: CollectionEntry<'news'> };
+---
+<GuideDetail g={g} lang="en" kind="news" />

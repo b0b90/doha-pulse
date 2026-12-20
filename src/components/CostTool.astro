@@ -44,7 +44,7 @@ const ld = {
       <label>{T.home}<input name="home" type="number" inputmode="decimal" min="0" step="0.001" value="0.11" /></label>
       <div class="tiers" role="group" aria-label={ar ? 'شرائح تعرفة كهرماء السكنية' : 'Kahramaa residential tariff tiers'}>
         {[['0.11', ar ? 'حتى 2,000' : 'up to 2,000'], ['0.13', '2,001–4,000'], ['0.18', '4,001–15,000'], ['0.26', ar ? 'أكثر من 15,000' : 'above 15,000']].map(([v, label]) => (
-          <button type="button" class="chip tier" data-rate={v}>{v} · {label} kWh</button>
+          <button type="button" class="chip tier" data-rate={v} aria-pressed={v === '0.11' ? 'true' : 'false'}>{v} · {label} kWh</button>
         ))}
       </div>
       <p class="muted note">{ar
@@ -73,12 +73,15 @@ const ld = {
       const kwh = Math.max(0, ((to - from) / 100) * bat);
       document.getElementById('o-kwh').textContent = kwh.toFixed(1) + ' kWh';
       document.getElementById('o-home').textContent = q('home').value || exempt ? fmt(kwh * 1.1 * home) : '–';
-      document.getElementById('o-pub').textContent = q('pub').value ? fmt(kwh * pub) : '–';
+      document.getElementById('o-pub').textContent = q('pub').value ? fmt(kwh * pub) : (ar ? 'أدخل السعر من التطبيق' : 'Enter the app price');
       document.getElementById('o-100').textContent = (q('home').value || exempt) && eff ? fmt(eff * 1.1 * home) + ' ' + per100 : '';
     };
+    const syncTiers = () => document.querySelectorAll('.tier').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.rate === q('home').value)));
     document.querySelectorAll('.tier').forEach((b) => b.addEventListener('click', () => {
-      q('home').value = b.dataset.rate; run();
+      q('home').value = b.dataset.rate; syncTiers(); run();
     }));
+    q('home').addEventListener('input', syncTiers);
     f.addEventListener('input', run);
     run();
   </script>
@@ -94,7 +97,7 @@ const ld = {
   input:disabled { background: var(--bg); color: var(--muted); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .check { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; }
-  .check input { width: 22px; height: 22px; accent-color: var(--maroon); }
+  .check input { width: 26px; height: 26px; flex: none; accent-color: var(--maroon); }
   .out { flex: 2 1 300px; display: flex; flex-direction: column; gap: 12px; }
   .res { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
   .res span { font-size: 14px; color: var(--muted); }
@@ -103,4 +106,6 @@ const ld = {
   .note { font-size: 14px; }
   .tiers { display: flex; flex-wrap: wrap; gap: 8px; }
   .tier { border: 1px solid var(--line-2); background: #fff; color: var(--ink); font: inherit; cursor: pointer; min-height: 44px; }
+  .tier:hover { border-color: var(--maroon); color: var(--maroon); }
+  .tier[aria-pressed='true'] { background: var(--maroon); border-color: var(--maroon); color: #fff; font-weight: 600; }
 </style>

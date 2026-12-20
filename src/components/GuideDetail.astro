@@ -4,31 +4,41 @@ import { render, type CollectionEntry } from 'astro:content';
 import { fmtDate } from '../lib/stations';
 import { SITE, localePath, type Lang } from '../lib/site';
 
-interface Props { g: CollectionEntry<'guides'> | CollectionEntry<'guidesAr'>; lang: Lang }
-const { g, lang } = Astro.props;
+interface Props { g: CollectionEntry<'guides'> | CollectionEntry<'guidesAr'> | CollectionEntry<'news'> | CollectionEntry<'newsAr'>; lang: Lang; kind?: 'guides' | 'news' }
+const { g, lang, kind = 'guides' } = Astro.props;
 const ar = lang === 'ar';
+const sectionLabel = kind === 'news' ? (ar ? 'الأخبار' : 'News') : (ar ? 'الأدلة' : 'Guides');
 const { Content, headings } = await render(g);
 const d = g.data;
 const p = (path: string) => localePath(lang, path);
-const url = new URL(p(`/guides/${g.id}/`), SITE.url).href;
+const url = new URL(p(`/${kind}/${g.id}/`), SITE.url).href;
 const words = (g.body ?? '').split(/\s+/).length;
 const minutes = Math.max(1, Math.round(words / 220));
 const toc = headings.filter((h) => h.depth === 2);
+const author = 'Ayesha Hussain';
+const category = d.tags[0] ?? (ar ? 'أدلة' : 'Guides');
+const share = {
+  x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(d.title)}&url=${encodeURIComponent(url)}`,
+  wa: `https://wa.me/?text=${encodeURIComponent(`${d.title} ${url}`)}`,
+  mail: `mailto:?subject=${encodeURIComponent(d.title)}&body=${encodeURIComponent(url)}`,
+};
 const ld = [
   {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: d.title, description: d.excerpt,
     datePublished: d.date.toISOString(),
     dateModified: (d.updated ?? d.date).toISOString(),
-    author: { '@type': 'Organization', name: d.author, url: `${SITE.url}${p('/about/')}` },
+    author: { '@type': 'Person', name: author, url: `${SITE.url}${p('/about/')}` },
     publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png` } },
     mainEntityOfPage: url, image: `${SITE.url}/og.png`, inLanguage: lang,
+    articleSection: category, keywords: d.tags.join(', '),
   },
   {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: ar ? 'الرئيسية' : 'Home', item: new URL(p('/'), SITE.url).href },
-      { '@type': 'ListItem', position: 2, name: ar ? 'الأدلة' : 'Guides', item: new URL(p('/guides/'), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: sectionLabel, item: new URL(p(`/${kind}/`), SITE.url).href },
       { '@type': 'ListItem', position: 3, name: d.title, item: url },
     ],
   },
@@ -41,21 +51,66 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={d.title} description={d.excerpt} ogType="article" jsonLd={ld}
-  alternate={ar ? `/guides/${g.id}/` : `/ar/guides/${g.id}/`}>
+  alternate={ar ? `/${kind}/${g.id}/` : `/ar/${kind}/${g.id}/`}>
   <section class="band top">
     <div class="wrap">
       <nav class="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <a href={p('/')}>{ar ? 'الرئيسية' : 'Home'}</a><span aria-hidden="true">/</span>
-        <a href={p('/guides/')}>{ar ? 'الأدلة' : 'Guides'}</a>
+        <a href={p(`/${kind}/`)}>{sectionLabel}</a>
       </nav>
+      <p class="cat">{category}</p>
       <h1>{d.title}</h1>
       <p class="ex">{d.excerpt}</p>
-      <p class="by">{ar ? 'بقلم' : 'By'} {d.author} · <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>{d.updated && <> · {ar ? 'حُدّث' : 'updated'} <time datetime={d.updated.toISOString()}>{fmtDate(d.updated, lang)}</time></>} · {minutes} {ar ? 'دقائق قراءة' : 'min read'}</p>
     </div>
   </section>
-  <div class="wrap body">
-    <article class="prose"><Content /></article>
-    <aside class="aside">
+
+  <div class="wrap blog">
+    <aside class="meta" aria-label={ar ? 'بيانات المقال' : 'Article details'}>
+      <div class="meta-box card">
+        <p class="avatar" aria-hidden="true">AH</p>
+        <p class="meta-author">{author}</p>
+        <dl>
+          <dt>{ar ? 'نُشر' : 'Published'}</dt>
+          <dd><time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time></dd>
+          {d.updated && <><dt>{ar ? 'حُدّث' : 'Updated'}</dt><dd><time datetime={d.updated.toISOString()}>{fmtDate(d.updated, lang)}</time></dd></>}
+          <dt>{ar ? 'وقت القراءة' : 'Reading time'}</dt>
+          <dd>{minutes} {ar ? 'دقائق' : 'min'}</dd>
+          <dt>{ar ? 'التصنيف' : 'Category'}</dt>
+          <dd>{category}</dd>
+        </dl>
+        {d.tags.length > 0 && (
+          <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>
+        )}
+        <p class="share-label">{ar ? 'شارك' : 'Share'}</p>
+        <div class="share">
+          <a href={share.x} rel="noopener" target="_blank" aria-label={ar ? 'شارك على X' : 'Share on X'}>X</a>
+          <a href={share.wa} rel="noopener" target="_blank" aria-label={ar ? 'شارك على واتساب' : 'Share on WhatsApp'}>WhatsApp</a>
+          <a href={share.mail} aria-label={ar ? 'شارك بالبريد' : 'Share by email'}>{ar ? 'بريد' : 'Email'}</a>
+          <button type="button" id="copy-link" data-label={ar ? 'نسخ الرابط' : 'Copy link'}>{ar ? 'نسخ الرابط' : 'Copy link'}</button>
+        </div>
+      </div>
+    </aside>
+
+    <article class="prose">
+      <Content />
+      {d.sourceUrl && (
+        <p class="source-box">
+          {ar ? 'المصدر: ' : 'Source: '}
+          <a href={d.sourceUrl} rel="noopener">{d.sourceName ?? d.sourceUrl}</a>
+        </p>
+      )}
+    </article>
+
+    <aside class="side">
+      <div class="card author-box">
+        <p class="avatar big" aria-hidden="true">AH</p>
+        <p class="ab-name">{author}</p>
+        <p class="ab-role">{ar ? 'كاتبة في نبض الدوحة' : 'Writer, DohaPulse'}</p>
+        <p class="ab-bio">{ar
+          ? 'تكتب عائشة أدلة عملية عن القيادة الكهربائية في قطر: الشحن والتكاليف والقوانين، من مصادر رسمية وموثقة بالتاريخ.'
+          : 'Ayesha writes practical guides to driving electric in Qatar: charging, costs and the rules, from official sources with dates shown.'}</p>
+        <a class="btn btn-ghost" href={p(`/${kind}/`)}>{kind === 'news' ? (ar ? 'كل الأخبار' : 'All news') : (ar ? 'كل الأدلة' : 'All guides')}</a>
+      </div>
       {toc.length > 1 && (
         <nav class="card toc" aria-label={ar ? 'في هذه الصفحة' : 'On this page'}>
           <p class="muted">{ar ? 'في هذه الصفحة' : 'On this page'}</p>
@@ -64,10 +119,11 @@ const ld = [
       )}
       <a class="card cta" href={`${p('/stations/')}?near=1`}>
         <b>{ar ? 'اشحن الآن بالقرب مني' : 'Charge now near me'}</b>
-        <span>{ar ? 'أقرب محطة شحن إليك ←' : 'Your nearest charging station →'}</span>
+        <span>{ar ? 'أقرب محطة شحن إليك' : 'Your nearest charging station'} {ar ? '←' : '→'}</span>
       </a>
     </aside>
   </div>
+
   {d.faq.length > 0 && (
     <section class="wrap faq">
       <h2>{ar ? 'إجابات سريعة' : 'Quick answers'}</h2>
@@ -75,23 +131,58 @@ const ld = [
     </section>
   )}
 </Base>
+<script>
+  document.getElementById('copy-link')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(location.href); btn.textContent = '✓'; }
+    catch { btn.textContent = location.href; }
+    setTimeout(() => { btn.textContent = btn.dataset.label || btn.textContent; }, 2000);
+  });
+</script>
 <style>
   .top { padding-block: 24px 56px; }
-  .crumbs { display: flex; gap: 8px; font-size: 14px; color: #c9a3b6; margin-block-end: 18px; }
-  .crumbs a { color: #e6d3dc; }
-  h1 { font-size: clamp(32px, 5vw, 50px); max-width: 22ch; }
+  .crumbs { display: flex; gap: 8px; font-size: 14px; color: #e8c3d2; margin-block-end: 18px; }
+  .crumbs a { color: #fff; padding-block: 6px; }
+  .cat { display: inline-block; background: #fff; color: var(--maroon); font-weight: 700; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-block-end: 16px; }
+  h1 { font-size: clamp(32px, 5vw, 50px); max-width: 24ch; }
   .ex { color: var(--rose-2); font-size: 19px; max-width: 62ch; margin-block-start: 16px; }
-  .by { color: #c9a3b6; font-size: 14px; margin-block-start: 18px; }
-  .body { display: flex; flex-wrap: wrap; gap: 48px; padding-block-start: 48px; align-items: flex-start; }
-  .prose { flex: 999 1 560px; min-width: 0; }
-  .aside { flex: 1 1 260px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; }
-  .toc { padding: 22px; font-size: 15px; } .toc ol { margin: 10px 0 0; padding-inline-start: 18px; } .toc li + li { margin-block-start: 8px; }
+  .blog { display: grid; grid-template-columns: 230px minmax(0, 1fr) 290px; gap: 36px; padding-block-start: 44px; align-items: start; }
+  .meta, .side { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .meta-box { padding: 22px; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--maroon); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+  .avatar.big { width: 68px; height: 68px; font-size: 23px; }
+  .meta-author { font-weight: 700; font-size: 18px; margin-block: 12px 14px; }
+  dl { display: grid; gap: 4px; margin: 0; font-size: 15px; }
+  dt { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin-block-start: 10px; }
+  dd { margin: 0; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
+  .tags li { background: var(--rose-bg); color: var(--maroon); font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+  .share-label { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-block: 18px 8px; }
+  .share { display: flex; flex-wrap: wrap; gap: 8px; }
+  .share a, .share button { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; color: var(--maroon); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .share a:hover, .share button:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+  .prose { min-width: 0; }
+  .source-box { margin-block-start: 32px; padding: 16px 20px; background: var(--rose-bg); border-radius: 14px; font-size: 15px; }
+  .author-box { padding: 24px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .ab-name { font-size: 21px; font-weight: 700; }
+  .ab-role { color: var(--maroon); font-weight: 600; font-size: 14px; }
+  .ab-bio { color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+  .toc { padding: 22px; font-size: 15px; } .toc ol { margin: 10px 0 0; padding-inline-start: 18px; }
+  .toc li + li { margin-block-start: 8px; } .toc a { display: inline-block; padding-block: 4px; }
   .cta { display: flex; flex-direction: column; gap: 6px; padding: 22px; background: var(--maroon); color: #fff; border: 0; text-decoration: none; }
   .cta:hover { color: #fff; background: var(--maroon-2); } .cta span { color: var(--rose-2); font-size: 15px; }
-  .faq { padding-block-start: 56px; max-width: calc(70ch + 48px); }
+  .faq { padding-block-start: 56px; max-width: 860px; }
   .faq h2 { font-size: 28px; margin-block-end: 12px; }
   details { border-top: 1px solid var(--line); padding: 16px 0; }
-  summary { font-weight: 500; font-size: 18px; cursor: pointer; min-height: 44px; }
+  summary { font-weight: 500; font-size: 18px; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
   details p { margin-block-start: 8px; color: var(--ink-2); }
-  @media (max-width: 900px) { .aside { position: static; } }
+  @media (max-width: 1080px) {
+    .blog { grid-template-columns: 210px minmax(0, 1fr); }
+    .side { grid-column: 2; position: static; }
+  }
+  @media (max-width: 760px) {
+    .blog { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .meta, .side { position: static; grid-column: auto; }
+    .meta-box dl { grid-template-columns: 1fr 1fr; }
+  }
 </style>

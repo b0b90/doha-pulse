@@ -67,8 +67,9 @@ const ar = lang === 'ar';
   figcaption { position: relative; z-index: 3; font-size: 13px; color: var(--muted); padding: 10px 2px 0; }
   .count { float: inline-end; font-weight: 600; }
   .controls { display: flex; align-items: center; justify-content: space-between; margin-block-start: 10px; }
-  .arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff; color: var(--maroon); font-size: 20px; cursor: pointer; }
+  .arrow { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff; color: var(--maroon); font-size: 20px; cursor: pointer; }
   .dots { display: flex; gap: 8px; }
-  .dotbtn { width: 12px; height: 12px; border-radius: 50%; border: 0; background: var(--line-2); cursor: pointer; padding: 0; }
-  .dotbtn.on { background: var(--maroon); }
+  .dotbtn { width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; position: relative; }
+  .dotbtn::after { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: var(--line-2); }
+  .dotbtn.on::after { background: var(--maroon); }
 </style>

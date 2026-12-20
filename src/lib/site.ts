@@ -17,7 +17,7 @@ export const localePath = (lang: Lang, path: string) => (lang === 'ar' ? `/ar${p
 
 export const t = {
   en: {
-    nav: { stations: 'Stations', guides: 'Guides', cost: 'Cost calculator', about: 'How we verify' },
+    nav: { stations: 'Stations', guides: 'Guides', news: 'News', cost: 'Cost calculator', about: 'How we verify' },
     langSwitch: 'العربية',
     skip: 'Skip to content',
     search: 'Area, mall or station name',
@@ -27,7 +27,7 @@ export const t = {
     km: 'km',
   },
   ar: {
-    nav: { stations: 'المحطات', guides: 'الأدلة', cost: 'حاسبة التكلفة', about: 'كيف نتحقق' },
+    nav: { stations: 'المحطات', guides: 'الأدلة', news: 'الأخبار', cost: 'حاسبة التكلفة', about: 'كيف نتحقق' },
     langSwitch: 'English',
     skip: 'انتقل إلى المحتوى',
     search: 'المنطقة أو المول أو اسم المحطة',

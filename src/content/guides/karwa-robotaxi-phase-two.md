@@ -2,7 +2,7 @@
 title: "Doha's robotaxis enter phase two: what the trial actually is"
 excerpt: "Two Level-4 electric robotaxis are now running supervised trial routes along the Corniche, Souq Waqif and West Bay. Here is what phase two of Qatar's robotaxi trial really means — and what it is not."
 date: "2026-11-28"
-author: "Doha Pulse"
+author: "Ayesha Hussain"
 tags: ["robotaxi", "self-driving", "karwa"]
 coverAlt: "A self-driving electric taxi on the Doha Corniche"
 faq:

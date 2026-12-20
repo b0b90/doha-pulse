@@ -29,6 +29,12 @@ const ld = [{
     ))}
     {slug === 'contact' && (
       <form class="report" id="report-form">
+        <label>{ar ? 'اسمك' : 'Your name'}
+          <input name="name" autocomplete="name" placeholder={ar ? 'اختياري' : 'Optional'} />
+        </label>
+        <label>{ar ? 'بريدك الإلكتروني' : 'Your email'}
+          <input name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+        </label>
         <label>{ar ? 'اسم المحطة' : 'Station name'}
           <input name="station" required placeholder={ar ? 'مثال: كتارا' : 'e.g. Katara Cultural Village'} />
         </label>
@@ -54,7 +60,7 @@ const ld = [{
     e.preventDefault();
     const f = new FormData(e.target as HTMLFormElement);
     const subject = `Station report: ${f.get('station')} (${f.get('type')})`;
-    const body = `Station: ${f.get('station')}\nProblem: ${f.get('type')}\n\n${f.get('details')}`;
+    const body = `Name: ${f.get('name') || '-'}\nEmail: ${f.get('email') || '-'}\nStation: ${f.get('station')}\nProblem: ${f.get('type')}\n\n${f.get('details')}`;
     location.href = `mailto:hello@dohapulse.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 </script>

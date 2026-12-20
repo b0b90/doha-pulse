@@ -2,7 +2,7 @@
 title: "How to charge an electric car in Doha"
 excerpt: "One operator, one app, and no single published price. A practical guide to charging an EV in Doha: the Tarsheed app, charger speeds, connectors, and what it actually costs."
 date: "2026-11-28"
-author: "Doha Pulse"
+author: "Ayesha Hussain"
 tags: ["charging", "guide", "kahramaa", "tarsheed"]
 coverAlt: "An EV plugged into a DC fast charger in Doha"
 faq:

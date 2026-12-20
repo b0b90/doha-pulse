@@ -69,6 +69,7 @@ const ld = {
         {ar ? 'افتح الخريطة التفاعلية' : 'Open the interactive map'}
       </button>
       <div id="map" class="map" hidden></div>
+      <p class="map-loading" id="map-loading" hidden role="status">{ar ? 'جارٍ تحميل الخريطة…' : 'Loading map…'}</p>
     </div>
 
     <div class="controls">
@@ -97,7 +98,7 @@ const ld = {
   import { mountMap } from '../scripts/map';
   initList();
   const btn = document.getElementById('loadmap');
-  const openMap = () => { btn?.remove(); mountMap(); };
+  const openMap = () => { btn?.remove(); const l = document.getElementById('map-loading'); if (l) l.hidden = false; mountMap(); setTimeout(() => { if (l) l.hidden = true; }, 4000); };
   btn?.addEventListener('click', openMap, { once: true });
   // Desktop: map loads itself when scrolled into view. Mobile keeps tap-to-load.
   if (window.matchMedia('(min-width: 761px)').matches) {
@@ -125,5 +126,8 @@ const ld = {
   .fbtn[aria-pressed='true'] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
   .count { width: 100%; font-size: 15px; }
   .empty { padding: 40px 0; text-align: center; }
+  .map-loading { position: absolute; inset-inline: 0; bottom: 16px; text-align: center; font-weight: 600; color: var(--maroon); }
+  .fbtn:hover { border-color: var(--maroon); color: var(--maroon); }
+  .fbtn[aria-pressed='true']:hover { color: #fff; }
   @media (max-width: 640px) { .mapbox { height: 300px; } }
 </style>

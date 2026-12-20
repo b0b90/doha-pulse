@@ -214,3 +214,51 @@ export const galleryFor = (slug: string): StationImage[] => [
   ...(STATION_IMAGES[slug] ? [STATION_IMAGES[slug]] : []),
   ...(STATION_GALLERY_EXTRA[slug] ?? []),
 ];
+
+/** Licensed Doha hero panorama photos (Wikimedia Commons). */
+export const HERO_IMAGES: StationImage[] = [
+  {
+    src: '/images/hero/doha-1.webp', artist: 'Nmnogueira',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Doha_West_Bay_skyline_by_night_(cropped).jpg',
+    venue: { en: 'West Bay skyline', ar: 'أفق الخليج الغربي' },
+  },
+  {
+    src: '/images/hero/doha-2.webp', artist: 'A.Savin',
+    licence: 'FAL', licenceUrl: 'http://artlibre.org/licence/lal/en',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Qatar_Doha_Corniche_asv2024-10_img7.jpg',
+    venue: { en: 'Doha Corniche', ar: 'كورنيش الدوحة' },
+  },
+  {
+    src: '/images/hero/doha-3.webp', artist: 'Zairon',
+    licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Doha_Katara_Cultural_Village_Golden_Mosque_Exterior_02.jpg',
+    venue: { en: 'Katara Cultural Village', ar: 'الحي الثقافي كتارا' },
+  },
+  {
+    src: '/images/hero/doha-4.webp', artist: 'Diego Delso',
+    licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Souq_Waqif,_Doha,_Catar,_2013-08-05,_DD_84.JPG',
+    venue: { en: 'Souq Waqif', ar: 'سوق واقف' },
+  },
+  {
+    src: '/images/hero/doha-5.webp', artist: 'LBM1948',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Doha,_Museo_de_Arte_Isl%C3%A1mico_05.jpg',
+    venue: { en: 'Museum of Islamic Art', ar: 'متحف الفن الإسلامي' },
+  },
+  {
+    src: '/images/hero/doha-6.webp', artist: 'km2bp @ Mapillary.com',
+    licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    filePage: 'https://commons.wikimedia.org/wiki/File:Lusail_skyline_with_the_Lusail_Marina_Iconic_Development_in_the_center.jpg',
+    venue: { en: 'Lusail skyline', ar: 'أفق لوسيل' },
+  },
+];
+
+/** Resolve a guide/news cover: station slug, or a direct /images/... path. */
+export const coverImage = (cover?: string): StationImage | undefined => {
+  if (!cover) return undefined;
+  if (STATION_IMAGES[cover]) return STATION_IMAGES[cover];
+  return [...Object.values(STATION_IMAGES), ...HERO_IMAGES].find((i) => i.src === cover)
+    ?? { src: cover, artist: '', licence: '', licenceUrl: '', filePage: '', venue: { en: 'Doha', ar: 'الدوحة' } };
+};
