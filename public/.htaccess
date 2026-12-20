@@ -30,7 +30,10 @@ RewriteRule ^(.*)$ /$1/ [L,R=301]
   <FilesMatch "\.(js|mjs|css|woff2|png|svg|webp|avif|ico)$">
     Header set Cache-Control "public, max-age=604800" env=!HASHED_ASSET
   </FilesMatch>
-  <FilesMatch "\.(html|xml|txt)$">
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "public, max-age=600"
   </FilesMatch>
 </IfModule>

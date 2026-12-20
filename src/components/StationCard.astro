@@ -1,53 +1,63 @@
 ---
-import { STATUS, AREA, amenityLabel, type Station } from '../lib/stations';
+import { STATUS, AREA, amenityLabel, navigateUrl, districtLabel, type Station } from '../lib/stations';
+import { STATION_IMAGES } from '../lib/images';
 import { localePath, type Lang } from '../lib/site';
 interface Props { station: Station; lang: Lang; km?: number }
 const { station: s, lang, km } = Astro.props;
+const ar = lang === 'ar';
 const st = STATUS[s.status];
 const fast = (s.maxKw ?? 0) >= 50;
 const connectors = [...new Set(s.connectors.map((c) => c.type))].join(' · ');
+const img = STATION_IMAGES[s.slug];
 ---
-<a
-  class="sc card"
-  href={localePath(lang, `/stations/${s.slug}/`)}
-  data-station
-  data-slug={s.slug}
-  data-lat={s.lat}
-  data-lng={s.lng}
-  data-fast={fast ? '1' : '0'}
-  data-kw={s.maxKw ?? 0}
-  data-area={s.areaTag}
+<article class="sc card" data-station data-slug={s.slug} data-lat={s.lat} data-lng={s.lng}
+  data-fast={fast ? '1' : '0'} data-kw={s.maxKw ?? 0} data-area={s.areaTag}
   data-h24={s.hours === '24/7' ? '1' : '0'}
-  data-search={`${s.name.en} ${s.name.ar} ${s.district} ${s.operator} ${s.address}`.toLowerCase()}
->
-  <div class="top">
-    <span class="kw"><b>{s.maxKw ?? '?'}</b> kW</span>
-    <span class="type">{fast ? (lang === 'ar' ? 'شحن سريع DC' : 'Fast DC') : 'AC'}</span>
-  </div>
-  <div class="body">
-    <div class="meta">
-      <span class="muted">{AREA[s.areaTag][lang]} · {s.district}</span>
-      <span class:list={['pill', `tone-${st.tone}`]}>{st[lang]}</span>
+  data-search={`${s.name.en} ${s.name.ar} ${s.district} ${s.districtAr ?? ''} ${s.operator} ${s.address}`.toLowerCase()}>
+  <a class="sc-main" href={localePath(lang, `/stations/${s.slug}/`)}>
+    <div class:list={['top', { 'has-img': img }]}
+      style={img ? `background-image: linear-gradient(160deg, rgba(58,6,32,.84), rgba(92,9,49,.52)), url('${img.src}')` : undefined}>
+      <span class="kw"><b>{s.maxKw ?? '?'}</b> kW</span>
+      <span class="type">{fast ? (ar ? 'شحن سريع DC' : 'Fast DC') : 'AC'}</span>
+      <span class="dist" data-dist-live>{km != null ? `${km.toFixed(1)} ${ar ? 'كم' : 'km'}` : ''}</span>
     </div>
-    <h3>{s.name[lang]}</h3>
-    {s.amenities.length > 0 && <p class="am">{s.amenities.slice(0, 4).map((a) => amenityLabel(a, lang)).join(' · ')}</p>}
-    <p class="muted small">{connectors} · {s.operator}{km != null && <> · <span data-dist>{km.toFixed(1)} km</span></>}<span data-dist-live></span></p>
-  </div>
-</a>
-
+    <div class="body">
+      <div class="meta">
+        <span class="muted">{AREA[s.areaTag][lang]} · {districtLabel(s, lang)}</span>
+        <span class:list={['pill', `tone-${st.tone}`]}>{st[lang]}</span>
+      </div>
+      <h3>{s.name[lang]}</h3>
+      {s.amenities.length > 0 && <p class="am">{s.amenities.slice(0, 4).map((a) => amenityLabel(a, lang)).join(' · ')}</p>}
+      <p class="muted small">{connectors} · {s.operator}</p>
+    </div>
+  </a>
+  <a class="sc-nav" href={navigateUrl(s)} target="_blank" rel="noopener"
+    aria-label={`${ar ? 'الاتجاهات إلى' : 'Navigate to'} ${s.name[lang]}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+    {ar ? 'الاتجاهات' : 'Navigate'}
+  </a>
+</article>
 <style>
-  .sc { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .2s ease, box-shadow .2s ease; }
-  .sc:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(58,6,32,.12); color: var(--ink); }
-  .top {
-    display: flex; align-items: end; justify-content: space-between; gap: 12px;
-    padding: 22px 22px 18px; min-height: 120px; color: var(--maroon);
-    background: url('/pattern.svg') 0 0 / 56px 56px, var(--rose-bg);
-  }
+  .sc { display: flex; flex-direction: column; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+  .sc:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(58,6,32,.12); }
+  .sc-main { display: flex; flex-direction: column; flex: 1; text-decoration: none; color: var(--ink); }
+  .sc-main:hover { color: var(--ink); }
+  .top { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 12px;
+    padding: 22px 22px 18px; min-height: 132px; color: var(--maroon);
+    background: url('/pattern.svg') 0 0 / 56px 56px, var(--rose-bg); }
+  .top.has-img { background-size: cover; background-position: center; color: #fff; }
   .kw { font-size: 18px; } .kw b { font-size: 48px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
-  .type { font-size: 13px; font-weight: 500; background: #fff; padding: 6px 10px; border-radius: 999px; }
-  .body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .type { font-size: 13px; font-weight: 500; background: #fff; color: var(--maroon); padding: 6px 10px; border-radius: 999px; }
+  .dist { position: absolute; top: 14px; inset-inline-end: 14px; font-size: 14px; font-weight: 600;
+    background: #fff; color: var(--maroon); padding: 5px 12px; border-radius: 999px; }
+  .dist:empty { display: none; }
+  .body { padding: 18px 22px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
   h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
-  .small { font-size: 14px; }
   .am { font-size: 15px; color: var(--ink-2); }
+  .small { font-size: 14px; }
+  .sc-nav { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px;
+    margin: 0 14px 14px; border-radius: 14px; background: var(--maroon); color: #fff;
+    font-size: 17px; font-weight: 600; text-decoration: none; }
+  .sc-nav:hover { background: var(--maroon-2); color: #fff; }
 </style>

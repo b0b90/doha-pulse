@@ -124,3 +124,10 @@ main > .band:first-child:not(.hero) { padding-block-start: calc(var(--hdr) + 32p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Room for the mobile emergency action bar */
+@media (max-width: 760px) {
+  body { padding-block-end: calc(76px + env(safe-area-inset-bottom)); }
+  .btn { min-height: 52px; }
+  .chip { min-height: 44px; }
+}

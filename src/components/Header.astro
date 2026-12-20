@@ -7,9 +7,9 @@ const p = (path: string) => localePath(lang, path);
 const here = Astro.url.pathname;
 const links = [
   { href: p('/stations/'), label: L.nav.stations },
-  { href: '/guides/', label: L.nav.guides },
+  { href: p('/guides/'), label: L.nav.guides },
   { href: p('/tools/charging-cost/'), label: L.nav.cost },
-  { href: '/about/', label: L.nav.about },
+  { href: p('/about/'), label: L.nav.about },
 ];
 ---
 <header class:list={['site-header', { band: plain }]}>

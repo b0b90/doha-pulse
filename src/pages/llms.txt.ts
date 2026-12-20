@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { stations, PRICING } from '../lib/stations';
+import { HUBS, hubStations } from '../lib/hubs';
 import { SITE } from '../lib/site';
 
 export async function GET() {
@@ -16,6 +17,10 @@ export async function GET() {
     `- [All EV charging stations in Qatar](${SITE.url}/stations/): ${stations.length} public sites`,
     `- [Arabic station directory](${SITE.url}/ar/stations/)`,
     ...stations.map((s) => `- [${s.name.en}](${SITE.url}/stations/${s.slug}/): ${s.district}, ${s.maxKw ?? '?'} kW ${s.connectors.map((c) => c.type).join('/')}, ${PRICING[s.pricing].en.toLowerCase()}`),
+    '',
+    '## Browse by area and type',
+    '',
+    ...HUBS.map((h) => `- [${h.title.en}](${SITE.url}/stations/${h.slug}/): ${hubStations(h).length} stations`),
     '',
     '## Guides',
     '',

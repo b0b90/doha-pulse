@@ -1,0 +1,80 @@
+---
+import { localePath, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const p = (path: string) => localePath(lang, path);
+---
+<nav class="mobile-bar" aria-label={ar ? 'إجراءات سريعة' : 'Quick actions'}>
+  <a href={`${p('/stations/')}?near=1`}>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+    <span>{ar ? 'الأقرب' : 'Nearest'}</span>
+  </a>
+  <a href={`${p('/stations/')}#mapbox`}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span>{ar ? 'الخريطة' : 'Map'}</span>
+  </a>
+  <a href={p('/stations/fast-dc/')}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <span>{ar ? 'شحن سريع' : 'Fast DC'}</span>
+  </a>
+  <button type="button" id="install-app">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    <span>{ar ? 'ثبّت التطبيق' : 'Install app'}</span>
+  </button>
+</nav>
+<div class="install-help" id="install-help" hidden role="dialog" aria-modal="false">
+  <p>{ar
+    ? 'للتثبيت على آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: قائمة المتصفح ثم «تثبيت التطبيق».'
+    : 'To install on iPhone: tap Share, then "Add to Home Screen". On Android: browser menu, then "Install app".'}</p>
+  <button type="button" id="install-help-close">{ar ? 'إغلاق' : 'Close'}</button>
+</div>
+<script>
+  let deferred: any = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
+  const btn = document.getElementById('install-app');
+  const help = document.getElementById('install-help');
+  btn?.addEventListener('click', async () => {
+    if (deferred) {
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred = null;
+    } else if (help) {
+      help.hidden = false;
+    }
+  });
+  document.getElementById('install-help-close')?.addEventListener('click', () => {
+    if (help) help.hidden = true;
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
+</script>
+<style>
+  .mobile-bar { display: none; }
+  .install-help {
+    position: fixed; inset-inline: 16px; bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 60; background: #fff; color: var(--ink); border-radius: 16px; padding: 18px;
+    box-shadow: 0 24px 60px rgba(58,6,32,.3); font-size: 15px;
+  }
+  .install-help button {
+    margin-block-start: 12px; min-height: 48px; padding: 10px 22px; border: 0; border-radius: 12px;
+    background: var(--maroon); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .mobile-bar {
+      position: fixed; inset-inline: 0; bottom: 0; z-index: 50;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: rgba(42,5,22,.97); backdrop-filter: blur(8px);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -12px 40px rgba(20,0,10,.35);
+    }
+    .mobile-bar a, .mobile-bar button {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 60px; border: 0; border-radius: 14px; background: transparent;
+      color: #fff; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    .mobile-bar a:first-child { background: #fff; color: var(--maroon); }
+    .mobile-bar svg { width: 24px; height: 24px; }
+  }
+</style>

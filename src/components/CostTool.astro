@@ -9,7 +9,7 @@ const T = ar
       title: 'حاسبة تكلفة شحن السيارة الكهربائية في قطر',
       desc: 'احسب تكلفة شحن سيارتك الكهربائية في قطر بالريال القطري: في المنزل أو في المحطات العامة، مع خيار إعفاء المواطنين من رسوم الكهرباء.',
       h1: 'كم يكلف شحن سيارتك؟',
-      lead: 'أدخل أرقامك. لا نضع أسعارًا افتراضية لم نتحقق منها: خذ سعر الكيلوواط ساعة من فاتورة كهرماء، وسعر الشحن العام من تطبيق ترشيد.',
+      lead: 'اختر شريحة تعرفة كهرماء السكنية أو أدخل سعرك من الفاتورة. سعر الشحن العام من تطبيق ترشيد، فهو يختلف بحسب المحطة.',
       battery: 'سعة البطارية (kWh)', from: 'من (%)', to: 'إلى (%)', eff: 'الاستهلاك (kWh لكل 100 كم)',
       qatari: 'حساب مواطن قطري معفى من رسوم الكهرباء', home: 'سعر الكهرباء في المنزل (ر.ق لكل kWh)',
       pub: 'سعر الشحن العام (ر.ق لكل kWh)', energy: 'الطاقة المطلوبة', homeCost: 'الشحن في المنزل', pubCost: 'الشحن العام',
@@ -19,7 +19,7 @@ const T = ar
       title: 'EV charging cost calculator for Qatar (QAR)',
       desc: 'Work out what it costs to charge an electric car in Qatar, in QAR: at home or at public chargers, including the Qatari household electricity exemption.',
       h1: 'What will a charge cost you?',
-      lead: 'Use your own numbers. We don’t pre-fill prices we haven’t confirmed: take the per-kWh rate from your Kahramaa bill, and the public price from the Tarsheed app.',
+      lead: 'Pick your Kahramaa residential tariff tier or enter the rate from your bill. Public charging price comes from the Tarsheed app; it varies by station.',
       battery: 'Battery size (kWh)', from: 'From (%)', to: 'To (%)', eff: 'Consumption (kWh per 100 km)',
       qatari: 'Qatari account exempt from electricity fees', home: 'Home electricity rate (QAR per kWh)',
       pub: 'Public charging price (QAR per kWh)', energy: 'Energy needed', homeCost: 'Charging at home', pubCost: 'Public charging',
@@ -41,7 +41,17 @@ const ld = {
       </div>
       <label>{T.eff}<input name="eff" type="number" inputmode="decimal" min="8" max="40" step="0.1" value="17" /></label>
       <label class="check"><input name="qatari" type="checkbox" /> {T.qatari}</label>
-      <label>{T.home}<input name="home" type="number" inputmode="decimal" min="0" step="0.001" placeholder="0.10" /></label>
+      <label>{T.home}<input name="home" type="number" inputmode="decimal" min="0" step="0.001" value="0.11" /></label>
+      <div class="tiers" role="group" aria-label={ar ? 'شرائح تعرفة كهرماء السكنية' : 'Kahramaa residential tariff tiers'}>
+        {[['0.11', ar ? 'حتى 2,000' : 'up to 2,000'], ['0.13', '2,001–4,000'], ['0.18', '4,001–15,000'], ['0.26', ar ? 'أكثر من 15,000' : 'above 15,000']].map(([v, label]) => (
+          <button type="button" class="chip tier" data-rate={v}>{v} · {label} kWh</button>
+        ))}
+      </div>
+      <p class="muted note">{ar
+        ? 'شرائح التعرفة السكنية لكهرماء بالريال لكل كيلوواط/ساعة كما في دليل Invest Qatar (المصدر: كهرماء). تحقق دائمًا من فاتورتك؛ مثال: بطارية 60 كيلوواط/ساعة من 20٪ إلى 80٪ عند 0.11 ريال تكلف نحو 4.36 ريال في المنزل شاملًا فقد الشحن.'
+        : 'Kahramaa residential tiers in QAR per kWh as listed in the Invest Qatar guide (source: Kahramaa). Always check your bill. Example: a 60 kWh battery from 20% to 80% at QAR 0.11 costs about QAR 4.36 at home including charging loss.'}
+        {' '}<a href="https://www.invest.qa/storage/13361/Invest-Qatar-Living-in-Qatar-Guide.pdf" rel="noopener">{ar ? 'المصدر' : 'Source'}</a>
+      </p>
       <label>{T.pub}<input name="pub" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" /></label>
     </form>
     <div class="out" aria-live="polite">
@@ -66,6 +76,9 @@ const ld = {
       document.getElementById('o-pub').textContent = q('pub').value ? fmt(kwh * pub) : '–';
       document.getElementById('o-100').textContent = (q('home').value || exempt) && eff ? fmt(eff * 1.1 * home) + ' ' + per100 : '';
     };
+    document.querySelectorAll('.tier').forEach((b) => b.addEventListener('click', () => {
+      q('home').value = b.dataset.rate; run();
+    }));
     f.addEventListener('input', run);
     run();
   </script>
@@ -88,4 +101,6 @@ const ld = {
   .res b { font-size: 34px; font-weight: 600; color: var(--maroon); }
   .res.dark { background: var(--maroon); border: 0; } .res.dark span, .res.dark small { color: var(--rose-2); } .res.dark b { color: #fff; }
   .note { font-size: 14px; }
+  .tiers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tier { border: 1px solid var(--line-2); background: #fff; color: var(--ink); font: inherit; cursor: pointer; min-height: 44px; }
 </style>

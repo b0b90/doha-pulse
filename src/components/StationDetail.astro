@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { STATUS, PRICING, AREA, nearest, navigateUrl, fmtDate, isFast, amenityLabel, type Station } from '../lib/stations';
+import { STATUS, PRICING, AREA, nearest, navigateUrl, fmtDate, isFast, amenityLabel, districtLabel, notesLabel, type Station } from '../lib/stations';
+import { STATION_IMAGES } from '../lib/images';
 import { SITE, localePath, type Lang } from '../lib/site';
 
 interface Props { station: Station; lang: Lang }
@@ -13,12 +14,14 @@ const near = nearest(s, 3);
 const p = (path: string) => localePath(lang, path);
 const other = ar ? `/stations/${s.slug}/` : `/ar/stations/${s.slug}/`;
 const speed = s.maxKw ? `${s.maxKw} kW` : ar ? 'غير مؤكدة' : 'not confirmed';
+const img = STATION_IMAGES[s.slug];
+const district = districtLabel(s, lang);
 const connectorNames = [...new Set(s.connectors.map((c) => c.type))].join(ar ? ' و' : ' and ');
 
 const title = ar ? `${name}: شحن ${speed}` : `${name}: EV charging, ${speed}`;
 const description = ar
-  ? `${name} في ${s.district}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed}، موصل ${connectorNames}. الموقع، والسعر، والمحطات القريبة.`
-  : `${name} in ${s.district}: ${fast ? 'fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}. Location, price notes and nearby stations.`;
+  ? `${name} في ${district}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed}، موصل ${connectorNames}. الموقع، والسعر، والمحطات القريبة.`
+  : `${name} in ${district}: ${fast ? 'fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}. Location, price notes and nearby stations.`;
 
 const faq = ar
   ? [
@@ -34,6 +37,12 @@ const faq = ar
 
 const url = new URL(p(`/stations/${s.slug}/`), SITE.url).href;
 const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'Place',
@@ -57,12 +66,12 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={title} description={description} alternate={other} jsonLd={ld}>
-  <section class="band top">
+  <section class="band top" style={img ? `background-image: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)), url('${img.src}'); background-size: cover; background-position: center;` : undefined}>
     <div class="wrap">
       <nav class="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <a href={p('/')}>{ar ? 'الرئيسية' : 'Home'}</a><span aria-hidden="true">/</span>
         <a href={p('/stations/')}>{ar ? 'المحطات' : 'Stations'}</a><span aria-hidden="true">/</span>
-        <span aria-current="page">{s.district}</span>
+        <span aria-current="page">{district}</span>
       </nav>
       <div class="badges">
         {s.fieldVisit
@@ -85,7 +94,7 @@ const ld = [
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" /></svg>
             {ar ? 'الاتجاهات' : 'Navigate'}
           </a>
-          <a class="btn btn-ghost" href="/guides/how-to-charge-ev-doha/">{ar ? 'الحالة المباشرة: تطبيق ترشيد' : 'Live status: how to use Tarsheed'}</a>
+          <a class="btn btn-ghost" href={p('/guides/how-to-charge-ev-doha/')}>{ar ? 'الحالة المباشرة: تطبيق ترشيد' : 'Live status: how to use Tarsheed'}</a>
         </div>
       </div>
     </div>
@@ -115,8 +124,22 @@ const ld = [
 
       <section class="card pad">
         <h2>{ar ? 'ما نعرفه عن هذه المحطة' : 'What we know about this station'}</h2>
-        <p class="notes" lang="en" dir="ltr">{s.notes}</p>
+        <p class="notes">{notesLabel(s, lang)}</p>
         {s.coordsApproximate && <p class="muted note">{ar ? 'الدبوس على الخريطة يشير إلى المكان العام وليس موقف الشاحن بالضبط.' : 'The map pin marks the venue, not the exact charging bay. We will pin the bay after our visit.'}</p>}
+      </section>
+
+      <section class="card pad">
+        <h2>{ar ? 'المصدر' : 'Source'}</h2>
+        <p class="muted">{ar ? 'تحققنا من المصادر في' : 'Sources checked'} {fmtDate(s.sourceChecked, lang)}.
+          {s.sourceUrl && <> <a href={s.sourceUrl} rel="noopener">{s.sourceName?.[lang] ?? s.sourceUrl}</a></>}
+        </p>
+        {img && (
+          <p class="muted small credit">
+            {ar ? `صورة المكان (${img.venue.ar})` : `Venue photo (${img.venue.en})`}: {img.artist},{' '}
+            <a href={img.licenceUrl} rel="noopener license">{img.licence}</a>,{' '}
+            <a href={img.filePage} rel="noopener">{ar ? 'عبر ويكيميديا كومنز' : 'via Wikimedia Commons'}</a>
+          </p>
+        )}
       </section>
 
       {s.amenities.length > 0 && (
@@ -145,7 +168,7 @@ const ld = [
           <dt>{ar ? 'السعر' : 'Price'}</dt><dd>{PRICING[s.pricing][lang]}</dd>
           <dt>{ar ? 'الساعات' : 'Hours'}</dt><dd>{s.hours ?? (ar ? 'غير مؤكدة' : 'Not confirmed')}</dd>
           <dt>{ar ? 'المشغل' : 'Operator'}</dt><dd>{s.operator}</dd>
-          <dt>{ar ? 'المنطقة' : 'Area'}</dt><dd>{s.district}</dd>
+          <dt>{ar ? 'المنطقة' : 'Area'}</dt><dd>{district}</dd>
         </dl>
       </div>
       <a class="cost card pad" href={p('/tools/charging-cost/')}>

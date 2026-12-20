@@ -12,11 +12,13 @@ const stations = JSON.parse(
 ).stations;
 const stationDate = new Map(stations.map((s) => [s.slug, s.sourceChecked]));
 const guideDate = new Map();
-for (const file of readdirSync(new URL('./src/content/guides/', import.meta.url))) {
+for (const dir of ['./src/content/guides/', './src/content/guides-ar/']) {
+ for (const file of readdirSync(new URL(dir, import.meta.url))) {
   if (!file.endsWith('.md')) continue;
-  const text = readFileSync(new URL(`./src/content/guides/${file}`, import.meta.url), 'utf8');
+  const text = readFileSync(new URL(`${dir}${file}`, import.meta.url), 'utf8');
   const date = text.match(/^date:\s*"?([\d-]+)"?/m)?.[1];
   if (date) guideDate.set(file.replace(/\.md$/, ''), date);
+ }
 }
 const newest = [...stationDate.values(), ...guideDate.values()].sort().at(-1);
 

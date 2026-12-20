@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import StationCard from './StationCard.astro';
+import ChargeNow from './ChargeNow.astro';
+import { HUBS } from '../lib/hubs';
 import { stations, isFast, fmtDate } from '../lib/stations';
 import { SITE, localePath, type Lang } from '../lib/site';
 
@@ -53,6 +55,10 @@ const ld = {
           ? `${stations.length} محطة عامة، منها ${fast} للشحن السريع. آخر تحديث للبيانات ${fmtDate(lastCheck, lang)}. للحالة المباشرة استخدم تطبيق ترشيد.`
           : `${stations.length} public sites, ${fast} of them fast DC. Data last checked ${fmtDate(lastCheck, lang)}. For live availability, use the Tarsheed app.`}
       </p>
+      <div class="cn-wrap"><ChargeNow lang={lang} autorun /></div>
+      <nav class="hub-links" aria-label={ar ? 'تصفح حسب' : 'Browse by'}>
+        {HUBS.map((h) => <a class="chip chip-glass" href={localePath(lang, `/stations/${h.slug}/`)}>{h.chip[lang]}</a>)}
+      </nav>
     </div>
   </section>
 
@@ -91,13 +97,23 @@ const ld = {
   import { mountMap } from '../scripts/map';
   initList();
   const btn = document.getElementById('loadmap');
-  btn?.addEventListener('click', () => { btn.remove(); mountMap(); }, { once: true });
+  const openMap = () => { btn?.remove(); mountMap(); };
+  btn?.addEventListener('click', openMap, { once: true });
+  // Desktop: map loads itself when scrolled into view. Mobile keeps tap-to-load.
+  if (window.matchMedia('(min-width: 761px)').matches) {
+    const box = document.getElementById('mapbox');
+    if (box) new IntersectionObserver((entries, obs) => {
+      if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); openMap(); }
+    }, { rootMargin: '200px' }).observe(box);
+  }
 </script>
 
 <style>
   .intro { padding-block: 40px 56px; }
   h1 { font-size: clamp(32px, 5vw, 52px); }
   .intro .lead { color: var(--rose-2); margin-block-start: 14px; }
+  .cn-wrap { margin-block-start: 24px; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 18px; }
   .layout { padding-block: 32px 0; }
   .mapbox { position: relative; height: 420px; border-radius: 24px; overflow: hidden; display: flex; align-items: center; justify-content: center;
     background: url('/pattern.svg') 0 0 / 56px 56px, var(--rose-bg); border: 1px solid var(--line); }

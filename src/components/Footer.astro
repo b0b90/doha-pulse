@@ -17,9 +17,12 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-label={ar ? 'روابط التذييل' : 'Footer'}>
       <a href={localePath(lang, '/stations/')}>{ar ? 'كل المحطات' : 'All stations'}</a>
-      <a href="/guides/">{ar ? 'الأدلة' : 'Guides'}</a>
-      <a href="/about/">{ar ? 'من نحن وكيف نتحقق' : 'About and how we verify'}</a>
+      <a href={localePath(lang, '/guides/')}>{ar ? 'الأدلة' : 'Guides'}</a>
+      <a href={localePath(lang, '/about/')}>{ar ? 'من نحن وكيف نتحقق' : 'About and how we verify'}</a>
       <a href={`mailto:${SITE.email}?subject=Station%20report`}>{ar ? 'أبلغ عن محطة' : 'Report a station'}</a>
+      <a href={localePath(lang, '/stations/fast-dc/')}>{ar ? 'شحن سريع' : 'Fast DC'}</a>
+      <a href={localePath(lang, '/stations/lusail/')}>{ar ? 'لوسيل' : 'Lusail'}</a>
+      <a href={localePath(lang, '/stations/24-hours/')}>{ar ? 'على مدار الساعة' : '24 hours'}</a>
       <a href="/rss.xml">RSS</a>
     </nav>
   </div>

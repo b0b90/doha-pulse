@@ -33,7 +33,14 @@
    "slug": "tesla-supercharger-doha-festival-city",
    "status": "reported-broken",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "دوحة فيستيفال سيتي",
+   "notesAr": "12 موقف شحن، بقدرة تصل إلى 250 كيلوواط، بموصل CCS2. تشير تسجيلات حديثة للسائقين على PlugShare إلى أن 8 من أصل 12 موقفًا لا تعمل (تقييم المحطة 6.9/10). تحقق من تطبيق Tesla قبل التوجه إليها.",
+   "sourceUrl": "https://www.tesla.com/findus/location/supercharger/412160",
+   "sourceName": {
+    "en": "Tesla Supercharger listing (site 412160), cross-checked on OpenStreetMap",
+    "ar": "قائمة محطة تسلا للشحن السريع (موقع 412160)، مدققة مع OpenStreetMap"
+   }
   },
   {
    "address": "Katara Cultural Village, Doha, Qatar",
@@ -68,7 +75,14 @@
    "slug": "katara-cultural-village",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "كتارا",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 180 كيلوواط. لم يتم التحقق بعد من عدد الموصلات — تحقق من تطبيق ترشيد.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Medina Centrale, The Pearl, Doha, Qatar",
@@ -103,7 +117,14 @@
    "slug": "the-pearl-medina-centrale",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "اللؤلؤة",
+   "notesAr": "شحن بقدرة 180 كيلوواط بموصل CCS2، تشغّله الشركة المتحدة للتنمية (UDC) في ميدينا سنترال. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل منطقة ميدينا سنترال.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Qatar University Metro Station, Doha, Qatar",
@@ -137,7 +158,14 @@
    "slug": "qatar-university-metro-park-ride",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "جامعة قطر",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 150 كيلوواط في مواقف السيارات التابعة لمحطة المترو. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المحطة.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Lusail Boulevard, Lusail, Qatar",
@@ -171,7 +199,14 @@
    "slug": "lusail-boulevard",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "لوسيل",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في بوليفارد لوسيل.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "General Directorate of Traffic, Madinat Khalifa, Doha, Qatar",
@@ -205,7 +240,14 @@
    "slug": "general-directorate-traffic-madinat-khalifa",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "مدينة خليفة",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في الإدارة العامة للمرور.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Mesaimeer, Doha, Qatar",
@@ -238,7 +280,14 @@
    "slug": "kahramaa-solar-pv-mesaimeer",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "مسيمير",
+   "notesAr": "شحن بالتيار المستمر بقدرة تتراوح بين 60 و100 كيلوواط من محطة تعمل بالطاقة الشمسية: 216 لوحًا كهروضوئيًا (بقدرة قصوى 72 كيلوواط) مع بطارية تخزين بسعة 170 كيلوواط/ساعة. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل مجمع مسيمير.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Msheireb Downtown Doha, Doha, Qatar",
@@ -273,7 +322,14 @@
    "slug": "msheireb-downtown-doha",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "مشيرب",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في مشيرب قلب الدوحة.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Place Vendôme Mall, Lusail, Qatar",
@@ -307,7 +363,14 @@
    "slug": "place-vendome-mall-lusail",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "لوسيل",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في بلاس فاندوم. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Souq Waqif Car Park, Doha, Qatar",
@@ -341,7 +404,14 @@
    "slug": "souq-waqif-car-park",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "سوق واقف",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في مواقف سيارات سوق واقف.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Hamad International Airport East Car Park, Doha, Qatar",
@@ -375,7 +445,14 @@
    "slug": "hamad-international-airport-east-car-park",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "مطار حمد الدولي",
+   "notesAr": "شحن بالتيار المستمر بقدرة 50 كيلوواط، يخدم سيارتين في الوقت نفسه — ويمنح مدى قيادة يقارب 125 كيلومترًا في 30 دقيقة. افتُتحت المحطة في يناير 2026. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف السيارات الشرقية.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Legtaifiya Metro Station, Doha, Qatar",
@@ -408,7 +485,14 @@
    "slug": "legtaifiya-metro-station",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "لقطيفية",
+   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في محطة مترو لقطيفية. يمنحها السائقون على PlugShare تقييم 10/10 (19 تسجيل وصول).",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Doha Festival City, Doha, Qatar",
@@ -443,7 +527,14 @@
    "slug": "doha-festival-city-kahramaa",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "دوحة فيستيفال سيتي",
+   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2. ضمت المرحلة الأولى في المجمع التجاري (ديسمبر 2022) 23 محطة موزعة على 46 موقفًا للسيارات. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   },
   {
    "address": "Crescent Park, Lusail, Qatar",
@@ -476,7 +567,14 @@
    "slug": "crescent-park-lusail",
    "status": "listed",
    "fieldVisit": null,
-   "sourceChecked": "2026-11-28"
+   "sourceChecked": "2026-11-28",
+   "districtAr": "لوسيل",
+   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2 في حديقة الهلال بلوسيل.",
+   "sourceUrl": "/about/#data",
+   "sourceName": {
+    "en": "Public sources — see how we verify",
+    "ar": "مصادر عامة — انظر كيف نتحقق"
+   }
   }
  ]
 }

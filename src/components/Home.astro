@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Skyline from './Skyline.astro';
 import StationCard from './StationCard.astro';
+import ChargeNow from './ChargeNow.astro';
+import QatarMap from './QatarMap.astro';
 import { getCollection } from 'astro:content';
 import { stations, isFast, fmtDate } from '../lib/stations';
 import { SITE, t, localePath, type Lang } from '../lib/site';
@@ -20,20 +22,8 @@ const lastCheck = stations.map((s) => s.sourceChecked).sort().at(-1)!;
 const featured = ['katara-cultural-village', 'msheireb-downtown-doha', 'lusail-boulevard']
   .map((slug) => stations.find((s) => s.slug === slug)!)
   .filter(Boolean);
-const guides = (await getCollection('guides')).sort((a, b) => +b.data.date - +a.data.date);
+const guides = (await getCollection(ar ? 'guidesAr' : 'guides')).sort((a, b) => +b.data.date - +a.data.date);
 
-// Project real station coordinates onto the round hero map.
-const lats = stations.map((s) => s.lat), lngs = stations.map((s) => s.lng);
-const [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
-const span = Math.max(maxLat - minLat, maxLng - minLng);
-const dots = stations.map((s) => ({
-  x: 200 + ((s.lng - (minLng + maxLng) / 2) / span) * 250,
-  y: 200 - ((s.lat - (minLat + maxLat) / 2) / span) * 250,
-  fast: isFast(s),
-  name: s.name[lang],
-  slug: s.slug,
-}));
-const katara = dots.find((d) => d.slug === 'katara-cultural-village');
 
 const ld = [
   {
@@ -74,13 +64,13 @@ const ld = [
       <div class="copy">
         {ar ? (
           <>
-            <h1 class="kufi-h1">اشحن بذكاء في قطر</h1>
-            <p class="sub-en" lang="en" dir="ltr">Charge smarter in Qatar</p>
+            <h1 class="kufi-h1">شحن السيارات الكهربائية في قطر</h1>
+            <p class="sub-en">اشحن بذكاء، دون تخمين</p>
           </>
         ) : (
           <>
             <p class="kufi" lang="ar" dir="rtl" style="text-align: left">اشحن بذكاء</p>
-            <h1>Charge smarter in&nbsp;Qatar</h1>
+            <h1>EV charging in Qatar, without the guesswork</h1>
           </>
         )}
         <p class="intro">
@@ -88,6 +78,7 @@ const ld = [
             ? 'محطات شحن السيارات الكهربائية العامة في الدوحة ولوسيل: القدرة المعلنة، والموصلات، وما يمكنك فعله بالقرب منها أثناء الشحن. الدليل ينمو محطة بعد محطة.'
             : 'Public EV charging stations in Doha and Lusail: rated speed, connectors, price notes, and what to do nearby while you wait. The directory grows station by station.'}
         </p>
+        <ChargeNow lang={lang} />
         <form class="search" action={p('/stations/')} method="get" role="search">
           <label class="sr-only" for="q">{L.search}</label>
           <input id="q" name="q" type="search" placeholder={L.search} autocomplete="off" />
@@ -98,33 +89,14 @@ const ld = [
           <button class="btn btn-primary" type="submit">{L.find}</button>
         </form>
         <div class="chips">
-          <a class="chip chip-glass" href={`${p('/stations/')}?f=fast`}>{ar ? 'شحن سريع DC' : 'Fast DC'}</a>
-          <a class="chip chip-glass" href={`${p('/stations/')}?f=mall`}>{ar ? 'في المولات' : 'At malls'}</a>
-          <a class="chip chip-glass" href={`${p('/stations/')}?f=metro`}>{ar ? 'مواقف المترو' : 'Metro park and ride'}</a>
-          <a class="chip chip-glass" href={`${p('/stations/')}?f=h24`}>{ar ? 'على مدار الساعة' : 'Open 24 hours'}</a>
+          <a class="chip chip-glass" href={p('/stations/fast-dc/')}>{ar ? 'شحن سريع DC' : 'Fast DC'}</a>
+          <a class="chip chip-glass" href={p('/stations/malls/')}>{ar ? 'في المولات' : 'At malls'}</a>
+          <a class="chip chip-glass" href={p('/stations/metro/')}>{ar ? 'مواقف المترو' : 'Metro park and ride'}</a>
+          <a class="chip chip-glass" href={p('/stations/24-hours/')}>{ar ? 'على مدار الساعة' : 'Open 24 hours'}</a>
         </div>
       </div>
 
-      <figure class="radar">
-        <svg viewBox="0 0 400 400" role="img" aria-labelledby="radar-t">
-          <title id="radar-t">{ar ? `مواقع ${stations.length} محطة شحن في الدوحة` : `Where the ${stations.length} charging stations are in Doha`}</title>
-          <circle cx="200" cy="200" r="196" fill="#2a0516" stroke="#8e4a6c" />
-          <circle cx="200" cy="200" r="140" fill="none" stroke="#5c0931" stroke-dasharray="3 6" />
-          <circle cx="200" cy="200" r="80" fill="none" stroke="#5c0931" stroke-dasharray="3 6" />
-          <path d="M200 4V396M4 200H396" stroke="#4a0828" />
-          {katara && <circle class="ring" cx={katara.x} cy={katara.y} r="6" fill="none" stroke="#f2c9da" stroke-width="2" />}
-          {dots.map((d) => (
-            <a href={p(`/stations/${d.slug}/`)}>
-              <circle cx={d.x} cy={d.y} r={d.fast ? 6 : 4.5} fill={d.fast ? '#f7f7f7' : '#c9a3b6'}><title>{d.name}</title></circle>
-            </a>
-          ))}
-          <text x="200" y="28" text-anchor="middle" fill="#c9a3b6" font-size="12">{ar ? 'شمال' : 'N'}</text>
-        </svg>
-        <figcaption class="legend">
-          <span><i class="dot fast"></i>{ar ? 'سريع DC' : 'Fast DC'}</span>
-          <span><i class="dot ac"></i>AC</span>
-        </figcaption>
-      </figure>
+      <QatarMap lang={lang} />
     </div>
   </section>
 
@@ -161,10 +133,10 @@ const ld = [
           <span class="tt">{ar ? 'خريطة المحطات' : 'Station map'}</span>
           <span class="td">{ar ? 'صفِّ حسب السرعة أو المول أو المترو، أو ابحث عن الأقرب إليك.' : 'Filter by speed, mall or metro, or sort by what’s nearest to you.'}</span>
         </a>
-        <a class="tool" href="/guides/how-to-charge-ev-doha/">
+        <a class="tool" href={p('/guides/how-to-charge-ev-doha/')}>
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5c0931" stroke-width="1.8" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z" /><path d="M8 8h6M8 12h6" /></svg>
           <span class="tt">{ar ? 'دليل الشحن في الدوحة' : 'How charging works in Doha'}</span>
-          <span class="td">{ar ? 'تطبيق ترشيد، الموصلات، والسرعات الحقيقية (بالإنجليزية).' : 'The Tarsheed app, connectors, and the speed you really get.'}</span>
+          <span class="td">{ar ? 'تطبيق ترشيد، الموصلات، والسرعات الحقيقية.' : 'The Tarsheed app, connectors, and the speed you really get.'}</span>
         </a>
       </div>
     </div>
@@ -176,8 +148,8 @@ const ld = [
     <ol class="guides" role="list">
       {guides.map((g, i) => (
         <li class:list={{ lead: i === 0 }}>
-          <a href={`/guides/${g.id}/`} lang="en" dir="ltr">
-            <span class="gd">{fmtDate(g.data.updated ?? g.data.date, 'en')}</span>
+          <a href={p(`/guides/${g.id}/`)}>
+            <span class="gd">{fmtDate(g.data.updated ?? g.data.date, lang)}</span>
             <span class="gt">{g.data.title}</span>
             {i === 0 && <span class="gx">{g.data.excerpt}</span>}
           </a>

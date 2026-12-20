@@ -1,0 +1,66 @@
+---
+import outline from '../data/qatar-outline.json';
+import { stations, isFast } from '../lib/stations';
+import { localePath, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const p = (path: string) => localePath(lang, path);
+
+// Equirectangular projection of Qatar bounds into a 400x520 viewBox,
+// with longitude scaled by cos(lat) so the peninsula keeps its real shape.
+const pts = outline as [number, number][];
+const lngs = pts.map((c) => c[0]), lats = pts.map((c) => c[1]);
+const [minLng, maxLng, minLat, maxLat] = [Math.min(...lngs), Math.max(...lngs), Math.min(...lats), Math.max(...lats)];
+const kx = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
+const W = 400, H = 520, PAD = 18;
+const scale = Math.min((W - PAD * 2) / ((maxLng - minLng) * kx), (H - PAD * 2) / (maxLat - minLat));
+const ox = (W - (maxLng - minLng) * kx * scale) / 2;
+const oy = (H - (maxLat - minLat) * scale) / 2;
+const X = (lng: number) => ox + (lng - minLng) * kx * scale;
+const Y = (lat: number) => oy + (maxLat - lat) * scale;
+const path = pts.map((c, i) => `${i === 0 ? 'M' : 'L'}${X(c[0]).toFixed(1)},${Y(c[1]).toFixed(1)}`).join(' ') + ' Z';
+const dots = stations.map((s) => ({
+  x: X(s.lng), y: Y(s.lat), fast: isFast(s), name: s.name[lang], slug: s.slug, kw: s.maxKw,
+}));
+const labels = [
+  { text: ar ? 'لوسيل' : 'Lusail', lng: 51.49, lat: 25.42, anchor: 'end' },
+  { text: ar ? 'الدوحة' : 'Doha', lng: 51.53, lat: 25.29, anchor: 'end' },
+  { text: ar ? 'الوكرة' : 'Al Wakrah', lng: 51.60, lat: 25.16, anchor: 'end' },
+];
+---
+<figure class="qmap">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="qmap-t">
+    <title id="qmap-t">{ar ? `خريطة قطر ومواقع ${stations.length} محطة شحن` : `Map of Qatar with ${stations.length} charging stations`}</title>
+    <path d={path} fill="#4a0828" stroke="#c9a3b6" stroke-width="1.6" stroke-linejoin="round" />
+    {labels.map((l) => (
+      <text x={X(l.lng) - 10} y={Y(l.lat)} text-anchor={l.anchor} fill="#ebd7e1" font-size="15" font-weight="600">{l.text}</text>
+    ))}
+    {dots.map((d) => (
+      <a href={p(`/stations/${d.slug}/`)} aria-label={`${d.name}, ${d.kw} kW`}>
+        <circle class="halo" cx={d.x} cy={d.y} r="13" fill="transparent" />
+        <circle class="pin" cx={d.x} cy={d.y} r={d.fast ? 6.5 : 5}
+          fill={d.fast ? '#ffffff' : '#c9a3b6'} stroke="#5c0931" stroke-width="1.6">
+          <title>{d.name} · {d.kw} kW</title>
+        </circle>
+      </a>
+    ))}
+    <text x={W - 22} y="30" text-anchor="middle" fill="#c9a3b6" font-size="13">{ar ? 'شمال' : 'N'}</text>
+  </svg>
+  <figcaption class="legend">
+    <span><i class="dot fast"></i>{ar ? 'شحن سريع DC' : 'Fast DC'}</span>
+    <span><i class="dot ac"></i>AC</span>
+    <span class="credit">{ar ? 'الحدود: Natural Earth' : 'Outline: Natural Earth'}</span>
+  </figcaption>
+</figure>
+<style>
+  .qmap { flex: 1 1 320px; max-width: 430px; margin: 0 auto; }
+  .qmap svg { width: 100%; height: auto; }
+  .qmap a:hover .pin, .qmap a:focus-visible .pin { fill: #f2c9da; }
+  .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--rose-2); margin-block-start: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+  .dot.fast { background: #fff; } .dot.ac { background: #c9a3b6; }
+  .credit { color: #c9a3b6; }
+  @media (max-width: 760px) { .qmap { max-width: 340px; } }
+</style>

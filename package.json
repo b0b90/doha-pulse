@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "prebuild": "mkdir -p public/vendor && cp node_modules/maplibre-gl/dist/maplibre-gl.css node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/vendor/",
-    "indexnow": "node scripts/indexnow.mjs --all"
+    "indexnow": "node scripts/indexnow.mjs --all",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -18,5 +19,12 @@
     "@fontsource/reem-kufi": "^5.3.1",
     "astro": "^7.5.2",
     "maplibre-gl": "^6.23.0"
+  },
+  "overrides": {
+    "@volar/source-map": "2.4.34"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3"
   }
 }

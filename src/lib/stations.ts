@@ -17,6 +17,7 @@ export interface Station {
   slug: string;
   name: { en: string; ar: string };
   district: string;
+  districtAr?: string;
   operator: string;
   address: string;
   lat: number;
@@ -30,6 +31,9 @@ export interface Station {
   amenities: string[];
   hours: string | null;
   notes: string;
+  notesAr?: string;
+  sourceUrl?: string;
+  sourceName?: { en: string; ar: string };
   areaTag: 'mall' | 'metro' | 'airport' | 'landmark' | 'public';
   fieldVisit: string | null;
   sourceChecked: string;
@@ -101,3 +105,8 @@ export const AMENITY: Record<string, string> = {
   'Solar powered': 'طاقة شمسية', Souq: 'سوق',
 };
 export const amenityLabel = (a: string, lang: Lang) => (lang === 'ar' ? AMENITY[a] ?? a : a);
+
+export const districtLabel = (s: Station, lang: Lang) =>
+  lang === 'ar' ? (s.districtAr ?? s.district) : s.district;
+export const notesLabel = (s: Station, lang: Lang) =>
+  lang === 'ar' ? (s.notesAr ?? s.notes) : s.notes;

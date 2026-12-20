@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
 import { SITE, t, type Lang } from '../lib/site';
 
 interface Props {
@@ -43,9 +44,15 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-4W59EXLMY5';
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#5c0931" />
   <meta name="msvalidate.01" content="4EC8D7195D8F49AAC5BC8EA79756722B" />
+  <meta name="google-site-verification" content="hvD1HuFrcpT5mkpzUypKVOYPsXO3kifC4F_ioqr3KCY" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DohaPulse" />
   <link rel="alternate" type="application/rss+xml" title="DohaPulse" href="/rss.xml" />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:type" content={ogType} />
@@ -73,5 +80,6 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-4W59EXLMY5';
   <slot name="top"><Header lang={lang} alternate={alternate} plain /></slot>
   <main id="main"><slot /></main>
   <Footer lang={lang} />
+  <MobileBar lang={lang} />
 </body>
 </html>
