@@ -47,3 +47,5 @@ public/vendor/
 dist/
 .astro/
 node_modules/
+
+!.env.example

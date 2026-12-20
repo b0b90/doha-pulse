@@ -24,6 +24,10 @@ const en = lang === 'en' ? canonical : altHref;
 const ar = lang === 'ar' ? canonical : altHref;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// Google Analytics 4 (property DohaPulse, created 20 Dec 2026).
+// PUBLIC_GA_MEASUREMENT_ID in the build environment overrides the default;
+// set it to an empty string to disable the tag.
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-FW8C4LYNDZ';
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
@@ -51,6 +55,17 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta property="og:locale" content={lang === 'ar' ? 'ar_QA' : 'en_QA'} />
   <meta name="twitter:card" content="summary_large_image" />
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  {gaId && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', gaId);
+      </script>
+    </>
+  )}
 </head>
 <body>
   <a class="skip" href="#main">{t[lang].skip}</a>

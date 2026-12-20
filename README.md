@@ -9,7 +9,8 @@ while you charge. English and Arabic versions. https://dohapulse.com
 - **Astro 7**, static output (plain HTML/CSS, a few kB of JS per page)
 - **MapLibre GL** + **OpenFreeMap** tiles for the station map, loaded only when a visitor opens it
 - Self-hosted fonts: Readex Pro (Arabic + Latin), Reem Kufi (display Arabic)
-- No tracking, no cookies, no external scripts on page load
+- Google Analytics 4 when `PUBLIC_GA_MEASUREMENT_ID` is set at build time
+  (see `.env.example`); no other external scripts on page load
 
 Lighthouse (mobile, local build): 100 / 100 / 100 / 100 on home, stations, station, guide and tool pages.
 
@@ -65,7 +66,5 @@ deployment at the `deploy` branch (directory: `public_html`) with auto-deploy on
 - Station photos from visits (AVIF/WebP via Astro Image)
 - Arabic versions of the guides; named author on the About page
 - Admin dashboard (Payload CMS) for editing stations and guides
-- Analytics (Umami, self-hosted) — needs an instance/domain first; CSP in
-  `public/.htaccess` must allow its host before the snippet will run
 - IndexNow is wired: key file in `public/`, `scripts/indexnow.mjs` pings
   changed URLs after each deploy (`npm run indexnow` pings every sitemap URL)
