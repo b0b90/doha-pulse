@@ -1,0 +1,38 @@
+---
+import { SITE, localePath, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const year = new Date().getFullYear();
+---
+<footer class="band foot">
+  <div class="wrap cols">
+    <div class="about">
+      <p class="name">DohaPulse <span lang="ar" class="kufi">{SITE.nameAr}</span></p>
+      <p>
+        {ar
+          ? 'دليل مستقل. لا علاقة لنا بكهرماء أو أي جهة حكومية. بيانات المحطات من زياراتنا الميدانية وOpen Charge Map (CC BY 4.0) ومساهمي OpenStreetMap (ODbL).'
+          : 'An independent guide. Not affiliated with Kahramaa or any government body. Station data from our own checks, Open Charge Map (CC BY 4.0) and OpenStreetMap contributors (ODbL).'}
+      </p>
+    </div>
+    <nav aria-label={ar ? 'روابط التذييل' : 'Footer'}>
+      <a href={localePath(lang, '/stations/')}>{ar ? 'كل المحطات' : 'All stations'}</a>
+      <a href="/guides/">{ar ? 'الأدلة' : 'Guides'}</a>
+      <a href="/about/">{ar ? 'من نحن وكيف نتحقق' : 'About and how we verify'}</a>
+      <a href={`mailto:${SITE.email}?subject=Station%20report`}>{ar ? 'أبلغ عن محطة' : 'Report a station'}</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+  </div>
+  <div class="wrap small">© {year} DohaPulse</div>
+</footer>
+
+<style>
+  .foot { margin-block-start: 96px; color: #e6d3dc; }
+  .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-block: 56px 24px; }
+  .about { flex: 1 1 320px; max-width: 480px; font-size: 14px; line-height: 1.65; }
+  .name { font-size: 22px; font-weight: 600; color: #fff; margin-block-end: 12px; }
+  .kufi { font-family: var(--kufi); color: var(--rose); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 28px; align-content: flex-start; font-size: 15px; }
+  nav a { color: #e6d3dc; padding: 8px 0; }
+  .small { padding-block: 0 28px; font-size: 13px; color: #c9a3b6; }
+</style>

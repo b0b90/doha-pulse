@@ -1,0 +1,51 @@
+---
+import { t, localePath, type Lang } from '../lib/site';
+interface Props { lang: Lang; alternate?: string; plain?: boolean }
+const { lang, alternate, plain = false } = Astro.props;
+const L = t[lang];
+const p = (path: string) => localePath(lang, path);
+const here = Astro.url.pathname;
+const links = [
+  { href: p('/stations/'), label: L.nav.stations },
+  { href: '/guides/', label: L.nav.guides },
+  { href: p('/tools/charging-cost/'), label: L.nav.cost },
+  { href: '/about/', label: L.nav.about },
+];
+---
+<header class:list={['site-header', { band: plain }]}>
+  <div class="wrap bar">
+    <a class="brand" href={p('/')}>
+      <span class="mark"><img src="/logo-mark.webp" alt="" width="34" height="25" /></span>
+      <span class="word">DohaPulse</span>
+    </a>
+    <nav aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main'}>
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={here.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    {alternate && (
+      <a class="lang" href={alternate} hreflang={lang === 'ar' ? 'en' : 'ar'} lang={lang === 'ar' ? 'en' : 'ar'}>{L.langSwitch}</a>
+    )}
+  </div>
+</header>
+
+<style>
+  .site-header { position: relative; z-index: 2; }
+  .site-header.band { position: absolute; inset-inline: 0; top: 0; background: transparent; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .mark { display: inline-flex; width: 44px; height: 44px; border-radius: 12px; background: #f7f7f7; align-items: center; justify-content: center; }
+  .word { font-size: 21px; font-weight: 600; }
+  ul { display: flex; flex-wrap: wrap; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  nav a { display: inline-block; padding: 12px 14px; color: #f3e4eb; text-decoration: none; font-size: 15px; border-radius: 10px; }
+  nav a:hover, nav a[aria-current='page'] { color: #fff; background: rgba(255,255,255,.1); }
+  .lang { padding: 10px 16px; border: 1px solid var(--edge); border-radius: 999px; color: #fff; text-decoration: none; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+  .lang:hover { background: rgba(255,255,255,.1); color: #fff; }
+  @media (max-width: 760px) {
+    nav { order: 3; width: 100%; overflow-x: auto; }
+    ul { flex-wrap: nowrap; }
+    nav a { white-space: nowrap; padding: 10px 12px; }
+  }
+</style>

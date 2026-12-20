@@ -1,0 +1,242 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Skyline from './Skyline.astro';
+import StationCard from './StationCard.astro';
+import { getCollection } from 'astro:content';
+import { stations, isFast, fmtDate } from '../lib/stations';
+import { SITE, t, localePath, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const L = t[lang];
+const p = (path: string) => localePath(lang, path);
+
+const fast = stations.filter(isFast).length;
+const areas = new Set(stations.map((s) => s.district)).size;
+const top = Math.max(...stations.map((s) => s.maxKw ?? 0));
+const lastCheck = stations.map((s) => s.sourceChecked).sort().at(-1)!;
+const featured = ['katara-cultural-village', 'msheireb-downtown-doha', 'lusail-boulevard']
+  .map((slug) => stations.find((s) => s.slug === slug)!)
+  .filter(Boolean);
+const guides = (await getCollection('guides')).sort((a, b) => +b.data.date - +a.data.date);
+
+// Project real station coordinates onto the round hero map.
+const lats = stations.map((s) => s.lat), lngs = stations.map((s) => s.lng);
+const [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
+const span = Math.max(maxLat - minLat, maxLng - minLng);
+const dots = stations.map((s) => ({
+  x: 200 + ((s.lng - (minLng + maxLng) / 2) / span) * 250,
+  y: 200 - ((s.lat - (minLat + maxLat) / 2) / span) * 250,
+  fast: isFast(s),
+  name: s.name[lang],
+  slug: s.slug,
+}));
+const katara = dots.find((d) => d.slug === 'katara-cultural-village');
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: SITE.nameAr,
+    url: SITE.url,
+    inLanguage: ['en', 'ar'],
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.url}/stations/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/icon-512.png`,
+    email: SITE.email,
+  },
+];
+---
+<Base
+  lang={lang}
+  title={ar ? 'نبض الدوحة: محطات شحن السيارات الكهربائية في قطر' : 'DohaPulse: EV charging stations in Qatar and Doha'}
+  description={SITE.description[lang]}
+  alternate={ar ? '/' : '/ar/'}
+  jsonLd={ld}
+>
+  <Fragment slot="top" />
+  <section class="band hero">
+    <Header lang={lang} alternate={ar ? '/' : '/ar/'} />
+    <Skyline />
+    <div class="wrap hero-in">
+      <div class="copy">
+        {ar ? (
+          <>
+            <h1 class="kufi-h1">اشحن بذكاء في قطر</h1>
+            <p class="sub-en" lang="en" dir="ltr">Charge smarter in Qatar</p>
+          </>
+        ) : (
+          <>
+            <p class="kufi" lang="ar" dir="rtl" style="text-align: left">اشحن بذكاء</p>
+            <h1>Charge smarter in&nbsp;Qatar</h1>
+          </>
+        )}
+        <p class="intro">
+          {ar
+            ? 'كل محطات شحن السيارات الكهربائية في الدوحة وخارجها، بسرعاتها الحقيقية وما يمكنك فعله بالقرب منها أثناء الشحن.'
+            : 'Every EV charger in Doha and beyond, with its real speed, an honest note on price, and what you can do nearby while you wait.'}
+        </p>
+        <form class="search" action={p('/stations/')} method="get" role="search">
+          <label class="sr-only" for="q">{L.search}</label>
+          <input id="q" name="q" type="search" placeholder={L.search} autocomplete="off" />
+          <a class="btn near" href={`${p('/stations/')}?near=1`}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
+            {L.nearMe}
+          </a>
+          <button class="btn btn-primary" type="submit">{L.find}</button>
+        </form>
+        <div class="chips">
+          <a class="chip chip-glass" href={`${p('/stations/')}?f=fast`}>{ar ? 'شحن سريع DC' : 'Fast DC'}</a>
+          <a class="chip chip-glass" href={`${p('/stations/')}?f=mall`}>{ar ? 'في المولات' : 'At malls'}</a>
+          <a class="chip chip-glass" href={`${p('/stations/')}?f=metro`}>{ar ? 'مواقف المترو' : 'Metro park and ride'}</a>
+          <a class="chip chip-glass" href={`${p('/stations/')}?f=h24`}>{ar ? 'على مدار الساعة' : 'Open 24 hours'}</a>
+        </div>
+      </div>
+
+      <figure class="radar">
+        <svg viewBox="0 0 400 400" role="img" aria-labelledby="radar-t">
+          <title id="radar-t">{ar ? `مواقع ${stations.length} محطة شحن في الدوحة` : `Where the ${stations.length} charging stations are in Doha`}</title>
+          <circle cx="200" cy="200" r="196" fill="#2a0516" stroke="#8e4a6c" />
+          <circle cx="200" cy="200" r="140" fill="none" stroke="#5c0931" stroke-dasharray="3 6" />
+          <circle cx="200" cy="200" r="80" fill="none" stroke="#5c0931" stroke-dasharray="3 6" />
+          <path d="M200 4V396M4 200H396" stroke="#4a0828" />
+          {katara && <circle class="ring" cx={katara.x} cy={katara.y} r="6" fill="none" stroke="#f2c9da" stroke-width="2" />}
+          {dots.map((d) => (
+            <a href={p(`/stations/${d.slug}/`)}>
+              <circle cx={d.x} cy={d.y} r={d.fast ? 6 : 4.5} fill={d.fast ? '#f7f7f7' : '#c9a3b6'}><title>{d.name}</title></circle>
+            </a>
+          ))}
+          <text x="200" y="28" text-anchor="middle" fill="#c9a3b6" font-size="12">{ar ? 'شمال' : 'N'}</text>
+        </svg>
+        <figcaption class="legend">
+          <span><i class="dot fast"></i>{ar ? 'سريع DC' : 'Fast DC'}</span>
+          <span><i class="dot ac"></i>AC</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap stats" aria-label={ar ? 'أرقام' : 'Key numbers'}>
+    <div><b>{stations.length}</b><span>{ar ? 'محطة عامة نتابعها' : 'public stations tracked'}</span></div>
+    <div><b>{fast}</b><span>{ar ? 'محطة شحن سريع (50 kW+)' : 'fast DC sites (50 kW and up)'}</span></div>
+    <div><b>{top} kW</b><span>{ar ? 'أسرع شاحن في الدليل' : 'fastest charger listed'}</span></div>
+    <div><b>{areas}</b><span>{ar ? `منطقة · آخر تحديث ${fmtDate(lastCheck, lang)}` : `areas · data checked ${fmtDate(lastCheck, lang)}`}</span></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head">
+      <div>
+        <p class="eyebrow">{ar ? 'اشحن واستمتع' : 'Charge and do'}</p>
+        <h2 class="h2">{ar ? 'اختر الشاحن حسب ما حوله' : 'Pick a charger by what’s around it'}</h2>
+      </div>
+      <a href={p('/stations/')}>{L.allStations} {ar ? '←' : '→'}</a>
+    </div>
+    <div class="grid">{featured.map((s) => <StationCard station={s} lang={lang} />)}</div>
+  </section>
+
+  <section class="wrap section">
+    <div class="tools">
+      <p class="eyebrow">{ar ? 'أدوات مجانية' : 'Free tools'}</p>
+      <h2 class="h2">{ar ? 'احسب الأرقام الحقيقية' : 'Work out the real numbers'}</h2>
+      <div class="grid tgrid">
+        <a class="tool dark" href={p('/tools/charging-cost/')}>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f2c9da" stroke-width="1.8" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8" /></svg>
+          <span class="tt">{ar ? 'حاسبة تكلفة الشحن' : 'Charging cost calculator'}</span>
+          <span class="td">{ar ? 'المنزل أو الشحن العام، بالريال القطري، مع خيار إعفاء المواطنين.' : 'Home or public charging, in QAR, including the Qatari household exemption.'}</span>
+        </a>
+        <a class="tool" href={p('/stations/')}>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5c0931" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><path d="M13 7l-3 4h4l-3 4" /></svg>
+          <span class="tt">{ar ? 'خريطة المحطات' : 'Station map'}</span>
+          <span class="td">{ar ? 'صفِّ حسب السرعة أو المول أو المترو، أو ابحث عن الأقرب إليك.' : 'Filter by speed, mall or metro, or sort by what’s nearest to you.'}</span>
+        </a>
+        <a class="tool" href="/guides/how-to-charge-ev-doha/">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5c0931" stroke-width="1.8" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z" /><path d="M8 8h6M8 12h6" /></svg>
+          <span class="tt">{ar ? 'دليل الشحن في الدوحة' : 'How charging works in Doha'}</span>
+          <span class="td">{ar ? 'تطبيق ترشيد، الموصلات، والسرعات الحقيقية (بالإنجليزية).' : 'The Tarsheed app, connectors, and the speed you really get.'}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <p class="eyebrow">{ar ? 'الأدلة والأخبار' : 'Guides and news'}</p>
+    <h2 class="h2">{ar ? 'قبل الشراء وأثناء القيادة' : 'Before you buy, while you drive'}</h2>
+    <ol class="guides" role="list">
+      {guides.map((g, i) => (
+        <li class:list={{ lead: i === 0 }}>
+          <a href={`/guides/${g.id}/`} lang="en" dir="ltr">
+            <span class="gd">{fmtDate(g.data.updated ?? g.data.date, 'en')}</span>
+            <span class="gt">{g.data.title}</span>
+            {i === 0 && <span class="gx">{g.data.excerpt}</span>}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block-end: 220px; }
+  .hero-in { position: relative; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 40px; }
+  .copy { flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .kufi { font-family: var(--kufi); font-weight: 700; font-size: clamp(36px, 5vw, 54px); line-height: 1.1; color: var(--rose); }
+  h1 { font-size: clamp(42px, 6vw, 66px); line-height: 1.02; color: #fff; }
+  .kufi-h1 { font-family: var(--kufi); font-weight: 700; font-size: clamp(42px, 6.4vw, 72px); line-height: 1.25; letter-spacing: 0; }
+  .sub-en { color: var(--rose); font-size: 22px; text-align: end; }
+  .intro { font-size: 19px; line-height: 1.6; color: var(--rose-2); max-width: 540px; }
+  .search { display: flex; flex-wrap: wrap; gap: 8px; background: #fff; border-radius: 18px; padding: 8px; max-width: 580px; box-shadow: 0 20px 50px rgba(20,0,10,.35); }
+  .search input { flex: 1 1 200px; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 16px; padding: 12px 14px; background: transparent; color: var(--ink); }
+  .search .near { background: var(--bg); border-color: var(--line-2); color: var(--ink); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radar { flex: 1 1 340px; max-width: 460px; margin: 0 auto; }
+  .radar svg { width: 100%; height: auto; }
+  .radar circle { transition: r .2s; }
+  .radar a:hover circle { r: 9; }
+  .ring { animation: ring 2.2s ease-out infinite; }
+  @keyframes ring { from { r: 6; opacity: .8; } to { r: 24; opacity: 0; } }
+  .legend { display: flex; justify-content: center; gap: 18px; font-size: 13px; color: var(--rose-2); margin-block-start: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+  .dot.fast { background: #f7f7f7; } .dot.ac { background: #c9a3b6; }
+
+  .stats { position: relative; margin-block-start: -64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); background: #fff; border-radius: 22px; box-shadow: 0 24px 60px rgba(58,6,32,.12); padding: 0; overflow: hidden; z-index: 1; max-width: calc(var(--wrap) - 48px); }
+  .stats div { padding: 24px 26px; border-inline-end: 1px solid #eef0f1; display: flex; flex-direction: column; gap: 4px; }
+  .stats b { font-size: 36px; font-weight: 600; color: var(--maroon); line-height: 1.1; }
+  .stats span { font-size: 15px; color: var(--muted); }
+
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-block-end: 28px; }
+  .head a { font-weight: 500; padding-block: 12px; }
+
+  .tools { padding: 48px 40px; border-radius: 28px; background: url('/pattern.svg') 0 0 / 56px 56px, var(--rose-bg); }
+  .tools .h2 { color: var(--maroon-deep); margin-block-end: 28px; }
+  .tgrid { gap: 16px; }
+  .tool { display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #fff; color: var(--ink); text-decoration: none; transition: transform .2s; }
+  .tool:hover { transform: translateY(-3px); color: var(--ink); }
+  .tool.dark { background: var(--maroon); color: #fff; }
+  .tool.dark .td { color: var(--rose-2); }
+  .tt { font-size: 21px; font-weight: 500; }
+  .td { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+  .guides { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .guides li a { display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); text-align: left; }
+  .guides li.lead { grid-row: span 2; }
+  .guides li.lead a { background: url('/pattern.svg') 0 0 / 56px 56px, linear-gradient(160deg, #5c0931, #2a0516); color: #fff; padding: 32px; border-radius: 24px; border: 0; min-height: 260px; justify-content: flex-end; }
+  .gd { font-size: 13px; color: var(--muted); }
+  .lead .gd { color: var(--rose); }
+  .gt { font-size: 19px; font-weight: 500; line-height: 1.35; }
+  .lead .gt { font-size: 28px; font-weight: 600; }
+  .gx { font-size: 15px; color: var(--rose-2); }
+  .guides li a:hover .gt { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } .stats div { padding: 18px; } .stats b { font-size: 28px; } .tools { padding: 32px 20px; } .hero { padding-block-end: 140px; } }
+</style>

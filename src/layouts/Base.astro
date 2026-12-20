@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, t, type Lang } from '../lib/site';
+
+interface Props {
+  lang?: Lang;
+  title: string;
+  description: string;
+  /** Path of the other-language version, if it exists. */
+  alternate?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+const {
+  lang = 'en', title, description, alternate, ogType = 'website', jsonLd, noindex = false,
+} = Astro.props;
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const altHref = alternate ? new URL(alternate, SITE.url).href : undefined;
+const en = lang === 'en' ? canonical : altHref;
+const ar = lang === 'ar' ? canonical : altHref;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {en && <link rel="alternate" hreflang="en" href={en} />}
+  {ar && <link rel="alternate" hreflang="ar" href={ar} />}
+  {en && <link rel="alternate" hreflang="x-default" href={en} />}
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#5c0931" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="DohaPulse" href="/rss.xml" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${SITE.url}/og.png`} />
+  <meta property="og:locale" content={lang === 'ar' ? 'ar_QA' : 'en_QA'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">{t[lang].skip}</a>
+  <slot name="top"><Header lang={lang} alternate={alternate} plain /></slot>
+  <main id="main"><slot /></main>
+  <Footer lang={lang} />
+</body>
+</html>

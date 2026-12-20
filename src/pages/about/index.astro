@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+---
+<Base title="About DohaPulse and how we verify stations" description="Who runs DohaPulse, where our EV charging data comes from, how we check each station, and how to report a mistake.">
+  <section class="band intro"><div class="wrap"><h1>About DohaPulse</h1><p class="lead">An independent guide to driving electric in Qatar. Not affiliated with Kahramaa, Tarsheed, WOQOD or any government body.</p></div></section>
+  <div class="wrap"><article class="prose">
+    <h2 id="data">Where the station data comes from</h2>
+    <p>Every station starts from public sources: official Kahramaa and operator announcements, <a href="https://openchargemap.org/" rel="noopener">Open Charge Map</a> (CC BY 4.0), <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors (ODbL), and driver check-ins. Each station page shows the date we last checked those sources.</p>
+    <h2 id="verify">How we verify</h2>
+    <ul>
+      <li><b>Listed</b> means the station is confirmed by at least one official or reliable source.</li>
+      <li><b>Checked in person</b> means one of us visited, photographed the chargers and recorded the connectors, power and parking. The page shows the visit date.</li>
+      <li><b>Drivers report faults</b> means recent driver reports say some chargers are not working.</li>
+    </ul>
+    <p>We never invent a price, a power rating or a number of plugs. If we don’t know, the page says so.</p>
+    <h2 id="live">Live availability</h2>
+    <p>We don’t show live charger status. For that, use the Tarsheed Smart EV Charging app from Kahramaa, or the Tesla app for Superchargers.</p>
+    <h2 id="report">Report a mistake</h2>
+    <p>Found a broken charger, a moved station or a wrong detail? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We check every report and update the page with the date.</p>
+  </article></div>
+</Base>
+<style>
+  .intro { padding-block: 40px 56px; } h1 { font-size: clamp(32px, 5vw, 52px); } .intro .lead { color: var(--rose-2); margin-block-start: 14px; }
+  .prose { padding-block-start: 24px; }
+</style>
