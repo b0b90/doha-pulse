@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page does not exist." noindex>
+  <section class="band"><div class="wrap nf">
+    <h1>This page has no charge.</h1>
+    <p class="lead" style="color: var(--rose-2)" lang="ar" dir="rtl">الصفحة غير موجودة.</p>
+    <p><a class="btn btn-primary" href="/stations/">Find a charger</a> <a class="btn btn-ghost" href="/">Home</a></p>
+  </div></section>
+</Base>
+<style>.nf { padding-block: 96px; display: flex; flex-direction: column; gap: 20px; } h1 { font-size: clamp(32px, 5vw, 52px); }</style>

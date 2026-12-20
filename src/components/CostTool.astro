@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const T = ar
+  ? {
+      title: 'حاسبة تكلفة شحن السيارة الكهربائية في قطر',
+      desc: 'احسب تكلفة شحن سيارتك الكهربائية في قطر بالريال القطري: في المنزل أو في المحطات العامة، مع خيار إعفاء المواطنين من رسوم الكهرباء.',
+      h1: 'كم يكلف شحن سيارتك؟',
+      lead: 'أدخل أرقامك. لا نضع أسعارًا افتراضية لم نتحقق منها: خذ سعر الكيلوواط ساعة من فاتورة كهرماء، وسعر الشحن العام من تطبيق ترشيد.',
+      battery: 'سعة البطارية (kWh)', from: 'من (%)', to: 'إلى (%)', eff: 'الاستهلاك (kWh لكل 100 كم)',
+      qatari: 'حساب مواطن قطري معفى من رسوم الكهرباء', home: 'سعر الكهرباء في المنزل (ر.ق لكل kWh)',
+      pub: 'سعر الشحن العام (ر.ق لكل kWh)', energy: 'الطاقة المطلوبة', homeCost: 'الشحن في المنزل', pubCost: 'الشحن العام',
+      per100: 'لكل 100 كم في المنزل', note: 'يشمل الشحن المنزلي فقدًا تقريبيًا بنسبة 10٪. هذه تقديرات وليست فاتورة.',
+    }
+  : {
+      title: 'EV charging cost calculator for Qatar (QAR)',
+      desc: 'Work out what it costs to charge an electric car in Qatar, in QAR: at home or at public chargers, including the Qatari household electricity exemption.',
+      h1: 'What will a charge cost you?',
+      lead: 'Use your own numbers. We don’t pre-fill prices we haven’t confirmed: take the per-kWh rate from your Kahramaa bill, and the public price from the Tarsheed app.',
+      battery: 'Battery size (kWh)', from: 'From (%)', to: 'To (%)', eff: 'Consumption (kWh per 100 km)',
+      qatari: 'Qatari account exempt from electricity fees', home: 'Home electricity rate (QAR per kWh)',
+      pub: 'Public charging price (QAR per kWh)', energy: 'Energy needed', homeCost: 'Charging at home', pubCost: 'Public charging',
+      per100: 'per 100 km at home', note: 'Home charging includes about 10% charging loss. These are estimates, not a bill.',
+    };
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: T.title, url: `${SITE.url}${ar ? '/ar' : ''}/tools/charging-cost/`,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'QAR' },
+};
+---
+<Base lang={lang} title={T.title} description={T.desc} alternate={ar ? '/tools/charging-cost/' : '/ar/tools/charging-cost/'} jsonLd={ld}>
+  <section class="band intro"><div class="wrap"><h1>{T.h1}</h1><p class="lead">{T.lead}</p></div></section>
+  <div class="wrap calc">
+    <form class="card pad inputs" id="calc">
+      <label>{T.battery}<input name="bat" type="number" inputmode="decimal" min="10" max="200" step="0.1" value="60" /></label>
+      <div class="two">
+        <label>{T.from}<input name="from" type="number" min="0" max="100" value="20" /></label>
+        <label>{T.to}<input name="to" type="number" min="1" max="100" value="80" /></label>
+      </div>
+      <label>{T.eff}<input name="eff" type="number" inputmode="decimal" min="8" max="40" step="0.1" value="17" /></label>
+      <label class="check"><input name="qatari" type="checkbox" /> {T.qatari}</label>
+      <label>{T.home}<input name="home" type="number" inputmode="decimal" min="0" step="0.001" placeholder="0.10" /></label>
+      <label>{T.pub}<input name="pub" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" /></label>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="res dark"><span>{T.homeCost}</span><b id="o-home">–</b><small id="o-100"></small></div>
+      <div class="res"><span>{T.pubCost}</span><b id="o-pub">–</b></div>
+      <div class="res"><span>{T.energy}</span><b id="o-kwh">–</b></div>
+      <p class="muted note">{T.note}</p>
+    </div>
+  </div>
+  <script is:inline define:vars={{ per100: T.per100, ar }}>
+    const f = document.getElementById('calc');
+    const q = (n) => f.elements.namedItem(n);
+    const fmt = (v) => (ar ? new Intl.NumberFormat('ar-QA', { maximumFractionDigits: 2 }).format(v) + ' ر.ق' : 'QAR ' + v.toFixed(2));
+    const run = () => {
+      const bat = +q('bat').value || 0, from = +q('from').value || 0, to = +q('to').value || 0, eff = +q('eff').value || 0;
+      const exempt = q('qatari').checked;
+      q('home').disabled = exempt;
+      const home = exempt ? 0 : +q('home').value || 0, pub = +q('pub').value || 0;
+      const kwh = Math.max(0, ((to - from) / 100) * bat);
+      document.getElementById('o-kwh').textContent = kwh.toFixed(1) + ' kWh';
+      document.getElementById('o-home').textContent = q('home').value || exempt ? fmt(kwh * 1.1 * home) : '–';
+      document.getElementById('o-pub').textContent = q('pub').value ? fmt(kwh * pub) : '–';
+      document.getElementById('o-100').textContent = (q('home').value || exempt) && eff ? fmt(eff * 1.1 * home) + ' ' + per100 : '';
+    };
+    f.addEventListener('input', run);
+    run();
+  </script>
+</Base>
+<style>
+  .intro { padding-block: 40px 56px; }
+  h1 { font-size: clamp(32px, 5vw, 50px); }
+  .intro .lead { color: var(--rose-2); margin-block-start: 14px; }
+  .calc { display: flex; flex-wrap: wrap; gap: 24px; padding-block-start: 32px; align-items: flex-start; }
+  .inputs { flex: 3 1 420px; display: flex; flex-direction: column; gap: 18px; padding: 28px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500; }
+  input[type='number'] { font: inherit; font-size: 18px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; }
+  input:disabled { background: var(--bg); color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; }
+  .check input { width: 22px; height: 22px; accent-color: var(--maroon); }
+  .out { flex: 2 1 300px; display: flex; flex-direction: column; gap: 12px; }
+  .res { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
+  .res span { font-size: 14px; color: var(--muted); }
+  .res b { font-size: 34px; font-weight: 600; color: var(--maroon); }
+  .res.dark { background: var(--maroon); border: 0; } .res.dark span, .res.dark small { color: var(--rose-2); } .res.dark b { color: #fff; }
+  .note { font-size: 14px; }
+</style>

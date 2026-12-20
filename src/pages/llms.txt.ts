@@ -1,0 +1,35 @@
+import { getCollection } from 'astro:content';
+import { stations, PRICING } from '../lib/stations';
+import { SITE } from '../lib/site';
+
+export async function GET() {
+  const guides = await getCollection('guides');
+  const lines = [
+    `# ${SITE.name}`,
+    '',
+    `> ${SITE.description.en}`,
+    '',
+    'Independent; not affiliated with Kahramaa or any government body. Every station page states when its data was last checked. We never invent prices, power ratings or plug counts.',
+    '',
+    '## Stations',
+    '',
+    `- [All EV charging stations in Qatar](${SITE.url}/stations/): ${stations.length} public sites`,
+    `- [Arabic station directory](${SITE.url}/ar/stations/)`,
+    ...stations.map((s) => `- [${s.name.en}](${SITE.url}/stations/${s.slug}/): ${s.district}, ${s.maxKw ?? '?'} kW ${s.connectors.map((c) => c.type).join('/')}, ${PRICING[s.pricing].en.toLowerCase()}`),
+    '',
+    '## Guides',
+    '',
+    ...guides.map((g) => `- [${g.data.title}](${SITE.url}/guides/${g.id}/): ${g.data.excerpt}`),
+    '',
+    '## Tools',
+    '',
+    `- [EV charging cost calculator (QAR)](${SITE.url}/tools/charging-cost/)`,
+    '',
+    '## Optional',
+    '',
+    `- [About and how we verify](${SITE.url}/about/)`,
+    `- [RSS feed](${SITE.url}/rss.xml)`,
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

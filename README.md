@@ -1,82 +1,68 @@
-# Doha Pulse — EV charging map of Doha, Qatar
+# DohaPulse
 
-The independent directory of every EV charging station in Doha: a live map
-with verified locations, real power and connector specs, honest pricing,
-plus a blog (e-cars, e-bikes, self-driving) and EV tools.
-
-**Live site:** https://dohapulse.com (not deployed yet — see below)
+The independent guide to driving electric in Qatar: every EV charging station
+in Doha, real costs in QAR, and what to do nearby while you charge.
+Arabic-first content with a full English version. https://dohapulse.com
 
 ## Stack
 
-- **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS 4** + **shadcn/ui** (Radix)
-- **Leaflet 1.9** (vanilla) + OpenStreetMap tiles — $0, no Google Maps bill
-- **Supabase** (Postgres + Auth) — optional; the site runs fully on seed data without it
-- Fonts via `next/font/google`: IBM Plex Sans Arabic, Fraunces, Amiri — self-hosted, $0
-- Icons: Lucide only
+- **Astro 7**, static output (plain HTML/CSS, a few kB of JS per page)
+- **MapLibre GL** + **OpenFreeMap** tiles for the station map, loaded only when a visitor opens it
+- Self-hosted fonts: Readex Pro (Arabic + Latin), Reem Kufi (display Arabic)
+- No tracking, no cookies, no external scripts on page load
 
-Foundation: [nextjs-leaflet-starter](https://github.com/wellywahyudi/nextjs-leaflet-starter)
-(Next.js 16 + Leaflet + shadcn/ui, MIT). Its map components, POI system,
-search, dark mode and mobile drawer are kept — see `/map` for the full
-starter map experience.
-
-Design doctrine: Anthropic's `frontend-design` skill — see `DESIGN.md`.
+Lighthouse (mobile, local build): 100 / 100 / 100 / 100 on home, stations, station, guide and tool pages.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm start
+npm run dev      # http://localhost:4321
+npm run build    # output in dist/
+npm run preview
 ```
 
-> Note for builds on this VM only: the egress proxy breaks Turbopack's
-> Google Fonts fetch unless system TLS certificates are enabled — build
-> with `NEXT_TURBOPACK_EXPERIMENTAL_USE_SYSTEM_TLS_CERTS=1 npm run build`.
-> Vercel builds do not need this flag.
+## Content
+
+| What | Where |
+|---|---|
+| Stations | `src/data/stations.json` (rules in `src/lib/stations.ts`) |
+| Guides and news | `src/content/guides/*.md` (Markdown with front matter) |
+| Site name, tagline, UI strings | `src/lib/site.ts` |
+| Colours and type | `src/styles/global.css` |
+
+Honesty rules for station data: never invent a price, power rating or plug
+count (unknown = `null`); `sourceChecked` is the date sources were last checked;
+`fieldVisit` is the date of our own in-person check (shows the "Checked in
+person" badge); `coordsApproximate` marks pins on the venue, not the bay.
 
 ## Pages
 
-| Route | What it is |
+| URL | Page |
 |---|---|
-| `/` | Map home — Doha map with station pins, filters, side panel, near-me |
-| `/directory` | Full station list: search, filters, sort |
-| `/stations/[slug]` | Station detail: specs, connectors, pricing honesty, directions, report-a-problem |
-| `/blog` + `/blog/[slug]` | Blog (Markdown in `content/blog/`) |
-| `/tools` | Charging-time estimator, charging-cost estimator, connector guide |
-| `/admin` | Admin panel (Supabase Auth-gated; preview mode without Supabase) |
-| `/map` | Full starter map (POI manager, measurement, country search) |
+| `/` and `/ar/` | Home |
+| `/stations/` and `/ar/stations/` | All stations: filters, search, nearest to me, map |
+| `/stations/<slug>/` and `/ar/stations/<slug>/` | Station page |
+| `/guides/` and `/guides/<slug>/` | Guides and news |
+| `/tools/charging-cost/` and `/ar/tools/charging-cost/` | Cost calculator |
+| `/about/` | About and how we verify |
+| `/sitemap-index.xml`, `/rss.xml`, `/llms.txt`, `/robots.txt` | For search engines and AI tools |
 
-## Data
+SEO built in: per-page titles and descriptions, canonical URLs, hreflang
+en/ar/x-default, Open Graph, JSON-LD (WebSite, Organization, ItemList, Place,
+BreadcrumbList, Article, WebApplication), sitemap with language alternates.
 
-- `data/stations.json` — 14 verified stations, typed in `types/station.ts`.
-  Coordinates are OpenStreetMap geocodes; pins flagged `coordsApproximate`
-  mark the landmark/district rather than the charger itself.
-- `content/blog/` — 3 seeded articles, facts from the research report in
-  `~/workspace/research_notes/doha-ev-charging-map-competitors-20261128-1338/report.md`.
-- **Honesty rules:** no invented prices (pricing is `free-reported` /
-  `check-tarsheed-app` / `variable`), no invented connector counts or kW,
-  `reportedKw` only from driver check-ins.
+## Deploy (Hostinger)
 
-## Supabase (optional)
+GitHub Actions (`.github/workflows/deploy.yml`) builds every push to `main`
+and publishes `dist/` to the **`deploy`** branch. In hPanel → Git, point the
+deployment at the `deploy` branch (directory: `public_html`) with auto-deploy on.
+`public/.htaccess` adds HTTPS redirects, security headers and caching.
 
-See `SUPABASE_SETUP.md` for the exact steps: create the project in the
-owner's account, run the SQL (tables + RLS), create one Auth user, add the
-two `NEXT_PUBLIC_SUPABASE_*` variables. The admin panel stays in preview
-mode until then.
+## To do
 
-## SEO
-
-Per-page titles/descriptions, Open Graph + Twitter cards, canonical URLs,
-hreflang `en`/`ar`, JSON-LD (WebSite, ItemList, Place + geo, BreadcrumbList,
-BlogPosting, FAQPage), `sitemap.ts`, `robots.ts` (admin + API disallowed).
-No tricks: no keyword stuffing, cloaking, hidden text, or fake reviews.
-
-## Still needs the owner
-
-1. **Supabase project** — create in Baber's account (see SUPABASE_SETUP.md).
-2. **GitHub push** — repo is local only; push to `b0b90/doha-pulse` (or a new repo) when ready.
-3. **Vercel deploy** — connect the repo, add the two Supabase env vars, point `dohapulse.com` at it.
-4. **Verify the 14 pins on site** — 5 pins are approximate (Tesla/DFC, The Pearl, Qatar University Metro, Place Vendôme, HIA East Car Park); confirm exact charger positions and connector counts in the Tarsheed app.
-5. **Photos** — no station photos yet; add Wikimedia Commons Doha photos with credit, or photos taken on site.
+- Station field visits: fill `fieldVisit`, exact coordinates and plug counts
+- Station photos from visits (AVIF/WebP via Astro Image)
+- Arabic versions of the guides; named author on the About page
+- Admin dashboard (Payload CMS) for editing stations and guides
+- Analytics (Umami, self-hosted) and IndexNow pings

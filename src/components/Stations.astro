@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import StationCard from './StationCard.astro';
+import { stations, isFast, fmtDate } from '../lib/stations';
+import { SITE, localePath, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const lastCheck = stations.map((s) => s.sourceChecked).sort().at(-1)!;
+const fast = stations.filter(isFast).length;
+
+const filters = [
+  { id: 'all', en: 'All', ar: 'الكل' },
+  { id: 'fast', en: 'Fast DC (50 kW+)', ar: 'سريع DC (50 kW+)' },
+  { id: 'ac', en: 'AC', ar: 'AC' },
+  { id: 'mall', en: 'Malls', ar: 'مولات' },
+  { id: 'metro', en: 'Metro', ar: 'مترو' },
+  { id: 'h24', en: 'Open 24 hours', ar: 'على مدار الساعة' },
+];
+
+const mapData = stations.map((s) => ({
+  slug: s.slug, name: s.name[lang], lat: s.lat, lng: s.lng, kw: s.maxKw, fast: isFast(s),
+  url: localePath(lang, `/stations/${s.slug}/`),
+}));
+
+const title = ar
+  ? `محطات شحن السيارات الكهربائية في قطر (${stations.length} محطة)`
+  : `EV charging stations in Qatar: all ${stations.length} in one map`;
+const description = ar
+  ? `خريطة وقائمة بكل محطات شحن السيارات الكهربائية العامة في الدوحة وقطر: ${fast} محطة شحن سريع، والسرعة والموصلات والموقع لكل محطة.`
+  : `Map and list of every public EV charging station in Doha and Qatar: ${fast} fast DC sites, with speed, connectors and exact location for each.`;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  numberOfItems: stations.length,
+  itemListElement: stations.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(localePath(lang, `/stations/${s.slug}/`), SITE.url).href,
+    name: s.name[lang],
+  })),
+};
+---
+<Base lang={lang} title={title} description={description} alternate={ar ? '/stations/' : '/ar/stations/'} jsonLd={ld}>
+  <section class="band intro">
+    <div class="wrap">
+      <h1>{ar ? 'محطات شحن السيارات الكهربائية في قطر' : 'EV charging stations in Qatar'}</h1>
+      <p class="lead">
+        {ar
+          ? `${stations.length} محطة عامة، منها ${fast} للشحن السريع. آخر تحديث للبيانات ${fmtDate(lastCheck, lang)}. للحالة المباشرة استخدم تطبيق ترشيد.`
+          : `${stations.length} public sites, ${fast} of them fast DC. Data last checked ${fmtDate(lastCheck, lang)}. For live availability, use the Tarsheed app.`}
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <div class="mapbox" id="mapbox" data-stations={JSON.stringify(mapData)} data-lang={lang}>
+      <button class="btn btn-primary loadmap" type="button" id="loadmap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" /><path d="M9 4v14M15 6v14" /></svg>
+        {ar ? 'افتح الخريطة التفاعلية' : 'Open the interactive map'}
+      </button>
+      <div id="map" class="map" hidden></div>
+    </div>
+
+    <div class="controls">
+      <label class="sr-only" for="sq">{ar ? 'ابحث في المحطات' : 'Search stations'}</label>
+      <input id="sq" type="search" placeholder={ar ? 'ابحث بالاسم أو المنطقة' : 'Search by name or area'} />
+      <button class="btn btn-ghost" type="button" id="near">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
+        {ar ? 'الأقرب إليّ' : 'Nearest to me'}
+      </button>
+      <div class="filters" role="group" aria-label={ar ? 'تصفية' : 'Filter'}>
+        {filters.map((f, i) => <button type="button" class="chip fbtn" data-f={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f[lang]}</button>)}
+      </div>
+      <p class="count muted" id="count" aria-live="polite"></p>
+    </div>
+
+    <h2 class="sr-only">{ar ? 'كل المحطات' : 'All stations'}</h2>
+    <div class="grid" id="list">
+      {stations.map((s) => <StationCard station={s} lang={lang} />)}
+    </div>
+    <p class="empty muted" id="empty" hidden>{ar ? 'لا توجد محطات مطابقة.' : 'No stations match. Try another filter.'}</p>
+  </div>
+</Base>
+
+<script>
+  import { initList } from '../scripts/stations-list';
+  import { mountMap } from '../scripts/map';
+  initList();
+  const btn = document.getElementById('loadmap');
+  btn?.addEventListener('click', () => { btn.remove(); mountMap(); }, { once: true });
+</script>
+
+<style>
+  .intro { padding-block: 40px 56px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); }
+  .intro .lead { color: var(--rose-2); margin-block-start: 14px; }
+  .layout { padding-block: 32px 0; }
+  .mapbox { position: relative; height: 420px; border-radius: 24px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    background: url('/pattern.svg') 0 0 / 56px 56px, var(--rose-bg); border: 1px solid var(--line); }
+  .map { position: absolute; inset: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-block: 28px 20px; }
+  .controls input { flex: 1 1 260px; min-height: 48px; padding: 0 16px; font: inherit; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .fbtn { font: inherit; font-size: 14px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); cursor: pointer; }
+  .fbtn[aria-pressed='true'] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+  .count { width: 100%; font-size: 15px; }
+  .empty { padding: 40px 0; text-align: center; }
+  @media (max-width: 640px) { .mapbox { height: 300px; } }
+</style>

@@ -1,0 +1,42 @@
+name: Build and deploy
+
+# Builds the static site and publishes the output to the `deploy` branch.
+# Hostinger's Git deployment pulls the `deploy` branch into public_html.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check required files exist
+        run: |
+          for f in index.html ar/index.html stations/index.html sitemap-index.xml rss.xml llms.txt robots.txt .htaccess 404.html; do
+            test -f "dist/$f" || { echo "missing dist/$f"; exit 1; }
+          done
+      - name: Publish to the deploy branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./dist
+          force_orphan: true
+          commit_message: "Deploy ${{ github.sha }}"
