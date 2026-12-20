@@ -1,8 +1,8 @@
 # DohaPulse
 
-The independent guide to driving electric in Qatar: every EV charging station
-in Doha, real costs in QAR, and what to do nearby while you charge.
-Arabic-first content with a full English version. https://dohapulse.com
+The independent guide to driving electric in Qatar: public EV charging
+stations in Doha and Lusail, charging costs in QAR, and what to do nearby
+while you charge. English and Arabic versions. https://dohapulse.com
 
 ## Stack
 
@@ -65,4 +65,7 @@ deployment at the `deploy` branch (directory: `public_html`) with auto-deploy on
 - Station photos from visits (AVIF/WebP via Astro Image)
 - Arabic versions of the guides; named author on the About page
 - Admin dashboard (Payload CMS) for editing stations and guides
-- Analytics (Umami, self-hosted) and IndexNow pings
+- Analytics (Umami, self-hosted) — needs an instance/domain first; CSP in
+  `public/.htaccess` must allow its host before the snippet will run
+- IndexNow is wired: key file in `public/`, `scripts/indexnow.mjs` pings
+  changed URLs after each deploy (`npm run indexnow` pings every sitemap URL)

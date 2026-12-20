@@ -15,7 +15,7 @@ const other = ar ? `/stations/${s.slug}/` : `/ar/stations/${s.slug}/`;
 const speed = s.maxKw ? `${s.maxKw} kW` : ar ? 'غير مؤكدة' : 'not confirmed';
 const connectorNames = [...new Set(s.connectors.map((c) => c.type))].join(ar ? ' و' : ' and ');
 
-const title = ar ? `شحن السيارات الكهربائية في ${name}: السرعة والموقع` : `${name}: EV charging speed, connectors and location`;
+const title = ar ? `${name}: شحن ${speed}` : `${name}: EV charging, ${speed}`;
 const description = ar
   ? `${name} في ${s.district}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed}، موصل ${connectorNames}. الموقع، والسعر، والمحطات القريبة.`
   : `${name} in ${s.district}: ${fast ? 'fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}. Location, price notes and nearby stations.`;

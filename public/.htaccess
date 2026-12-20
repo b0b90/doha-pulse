@@ -23,8 +23,12 @@ RewriteRule ^(.*)$ /$1/ [L,R=301]
   Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; font-src 'self' https://tiles.openfreemap.org; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  # Only Astro's hashed bundles are immutable. Unhashed files (logo, og.png,
+  # vendor MapLibre) get a week, so an update actually reaches visitors.
+  SetEnvIf Request_URI "^/_astro/" HASHED_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED_ASSET
   <FilesMatch "\.(js|mjs|css|woff2|png|svg|webp|avif|ico)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header set Cache-Control "public, max-age=604800" env=!HASHED_ASSET
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "public, max-age=600"
