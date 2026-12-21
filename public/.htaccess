@@ -1,5 +1,10 @@
 # DohaPulse on Hostinger (Apache / LiteSpeed)
 Options -Indexes
+# Mailer send log must never be web-readable (fallback location only;
+# the sender prefers writing it outside the web root)
+<Files "dohapulse-mailer-log.txt">
+  Require all denied
+</Files>
 AddType text/javascript .mjs
 AddType application/manifest+json .webmanifest
 AddType image/avif .avif
