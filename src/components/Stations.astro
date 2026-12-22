@@ -14,7 +14,7 @@ const fast = stations.filter(isFast).length;
 
 const filters = [
   { id: 'all', en: 'All', ar: 'الكل' },
-  { id: 'fast', en: 'Fast DC (50 kW+)', ar: 'سريع DC (50 kW+)' },
+  { id: 'fast', en: 'Fast DC (50 kW+)', ar: 'شحن سريع (50 كيلوواط فأكثر)' },
   { id: 'ac', en: 'AC', ar: 'AC' },
   { id: 'mall', en: 'Malls', ar: 'مولات' },
   { id: 'metro', en: 'Metro', ar: 'مترو' },
@@ -100,8 +100,12 @@ const ld = {
   const btn = document.getElementById('loadmap');
   const openMap = () => { btn?.remove(); const l = document.getElementById('map-loading'); if (l) l.hidden = false; mountMap(); setTimeout(() => { if (l) l.hidden = true; }, 4000); };
   btn?.addEventListener('click', openMap, { once: true });
+  // Opened from the "Map" tab (or a #mapbox link): load the map straight away.
+  const wantMap = new URLSearchParams(location.search).has('map') || location.hash === '#mapbox';
+  if (wantMap) { openMap(); document.getElementById('mapbox')?.scrollIntoView({ block: 'start' }); }
+  window.addEventListener('hashchange', () => { if (location.hash === '#mapbox' && document.getElementById('loadmap')) openMap(); });
   // Desktop: map loads itself when scrolled into view. Mobile keeps tap-to-load.
-  if (window.matchMedia('(min-width: 761px)').matches) {
+  if (!wantMap && window.matchMedia('(min-width: 761px)').matches) {
     const box = document.getElementById('mapbox');
     if (box) new IntersectionObserver((entries, obs) => {
       if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); openMap(); }
@@ -127,7 +131,8 @@ const ld = {
   .count { width: 100%; font-size: 15px; }
   .empty { padding: 40px 0; text-align: center; }
   .map-loading { position: absolute; inset-inline: 0; bottom: 16px; text-align: center; font-weight: 600; color: var(--maroon); }
-  .fbtn:hover { border-color: var(--maroon); color: var(--maroon); }
-  .fbtn[aria-pressed='true']:hover { color: #fff; }
-  @media (max-width: 640px) { .mapbox { height: 300px; } }
+  @media (hover: hover) { .fbtn:hover { border-color: var(--maroon); color: var(--maroon); } }
+  @media (hover: hover) { .fbtn[aria-pressed='true']:hover { color: #fff; } }
+  .mapbox { scroll-margin-top: 12px; }
+  @media (max-width: 640px) { .mapbox { height: max(360px, calc(100svh - 230px)); border-radius: 18px; } }
 </style>

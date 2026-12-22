@@ -7,7 +7,7 @@
 [dir='rtl'] .ed-head h2 { letter-spacing: 0; }
 .ed-kicker { color: var(--maroon); font-weight: 600; font-size: 14px; margin-block-end: 6px; }
 .ed-viewall { font-weight: 600; font-size: 15px; text-decoration: none; padding-block: 12px; white-space: nowrap; }
-.ed-viewall:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .ed-viewall:hover { text-decoration: underline; text-underline-offset: 4px; } }
 
 /* identical meta system everywhere */
 .ed-cat { color: var(--maroon); font-weight: 600; font-size: 14px; }
@@ -19,10 +19,10 @@
 .ed-ex { color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
 a.ed-story { text-decoration: none; color: var(--ink); display: block; }
 a.ed-row, a.ed-lead { display: grid; }
-a.ed-story:hover .ed-title { color: var(--maroon); }
+@media (hover: hover) { a.ed-story:hover .ed-title { color: var(--maroon); } }
 .ed-cover { position: relative; display: block; overflow: hidden; background: var(--rose-bg); }
 .ed-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
-a.ed-story:hover .ed-cover img { transform: scale(1.035); }
+@media (hover: hover) { a.ed-story:hover .ed-cover img { transform: scale(1.035); } }
 /* geometric pattern, subtle, faded over covers only */
 .ed-cover::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: url('/pattern.svg') 0 0 / 56px 56px; opacity: .28;
@@ -60,16 +60,13 @@ a.ed-story:hover .ed-cover img { transform: scale(1.035); }
 .ed-rail .ed-row { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding-block: 14px; align-items: center; }
 .ed-rail .ed-row .ed-title { font-size: 15px; line-height: 1.3; }
 .ed-cta { display: flex; flex-direction: column; gap: 6px; padding: 24px; background: var(--maroon); color: #fff; text-decoration: none; }
-.ed-cta:hover { color: #fff; background: var(--maroon-2); }
+@media (hover: hover) { .ed-cta:hover { color: #fff; background: var(--maroon-2); } }
 .ed-cta b { font-size: 20px; } .ed-cta span { color: var(--rose-2); font-size: 15px; }
 
-/* reveal: subtle blur/fade, only when JS adds .ed-js (no-JS stays visible) */
-.ed-js [data-reveal] { opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; }
-.ed-js [data-reveal].in { opacity: 1; transform: none; filter: none; }
+/* Content is always fully visible: no fade or blur on scroll (it read as blurry, low-contrast text). */
 @media (prefers-reduced-motion: reduce) {
-  .ed-js [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
   .ed-cover img { transition: none; }
-  a.ed-story:hover .ed-cover img { transform: none; }
+  @media (hover: hover) { a.ed-story:hover .ed-cover img { transform: none; } }
 }
 
 @media (max-width: 960px) {

@@ -1,5 +1,5 @@
 /* DohaPulse service worker: app shell + visited pages work offline. */
-const CACHE = 'dohapulse-v1';
+const CACHE = 'dohapulse-v2';
 const SHELL = ['/', '/ar/', '/stations/', '/ar/stations/', '/offline.html',
   '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/logo-mark.webp'];
 

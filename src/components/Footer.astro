@@ -29,7 +29,7 @@ const policies = [
     <div class="hud" data-hud aria-label={ar ? 'أرقام الموقع الحقيقية' : 'Real site numbers'}>
       {stats.map((s) => (
         <div class="hud-cell">
-          <span class="hud-num" data-count={s.n}>{s.n}</span>
+          <span class="hud-num">{s.n}</span>
           <span class="hud-label">{s.label}</span>
         </div>
       ))}
@@ -62,28 +62,6 @@ const policies = [
     <span class="credit">{ar ? 'بدعم' : 'Powered by'} <a href="https://cubbbix.com">cubbbix.com</a></span>
   </div>
 </footer>
-<script>
-  const hud = document.querySelector('[data-hud]');
-  if (hud) {
-    const nums = hud.querySelectorAll('[data-count]');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const run = () => nums.forEach((el) => {
-      const target = Number(el.getAttribute('data-count'));
-      if (reduced) { el.textContent = String(target); return; }
-      el.textContent = '0';
-      const t0 = performance.now(), dur = 1400;
-      const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / dur);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-    new IntersectionObserver((entries, obs) => {
-      if (entries.some((e) => e.isIntersecting)) { run(); obs.disconnect(); }
-    }, { threshold: 0.35 }).observe(hud);
-  }
-</script>
 
 <style>
   .foot { margin-block-start: 96px; color: #e6d3dc; }

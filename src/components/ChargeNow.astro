@@ -7,6 +7,7 @@ const ar = lang === 'ar';
 const pins = stations.map((s) => ({
   slug: s.slug, name: s.name[lang], lat: s.lat, lng: s.lng,
   kw: s.maxKw, fast: isFast(s), status: s.status,
+  restricted: /employee[- ]only|staff only|not open to the public|members only/i.test(`${s.facilities?.accessNotes ?? ''} ${s.notes ?? ''}`),
   url: localePath(lang, `/stations/${s.slug}/`),
 }));
 ---
@@ -28,7 +29,7 @@ const pins = stations.map((s) => ({
     background: #fff; color: var(--maroon); border-radius: 18px;
     box-shadow: 0 20px 50px rgba(20,0,10,.35);
   }
-  .cn-btn:hover { background: var(--rose-2); color: var(--maroon); }
+  @media (hover: hover) { .cn-btn:hover { background: var(--rose-2); color: var(--maroon); } }
   .cn-btn:disabled { opacity: .75; }
   .band .cn-out, .cn-out {
     margin-block-start: 12px; padding: 20px; border-radius: 18px;
@@ -37,7 +38,10 @@ const pins = stations.map((s) => ({
   .cn-kicker { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--rose); }
   .cn-name { font-size: 26px; font-weight: 600; line-height: 1.2; margin-block-start: 4px; }
   .cn-meta { color: var(--rose-2); margin-block-start: 2px; }
-  .cn-actions { display: flex; gap: 10px; margin-block-start: 14px; flex-wrap: wrap; }
-  .cn-nav { flex: 1 1 200px; min-height: 56px; font-size: 18px; font-weight: 600; }
-  .cn-alt { display: block; padding: 12px 2px 0; color: var(--rose-2); font-size: 15px; }
+  .cn-actions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; margin-block-start: 16px; }
+  .cn-actions .btn { min-height: 56px; font-size: 17px; font-weight: 600; }
+  .cn-alts { margin-block-start: 14px; border-top: 1px solid rgba(242,201,218,.25); }
+  .cn-alt { display: flex; flex-direction: column; gap: 2px; padding: 12px 2px; color: #fff; font-size: 16px; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(242,201,218,.15); }
+  .cn-alt span:last-child { color: var(--rose-2); font-size: 14px; font-weight: 400; }
+  .cn-msg { font-size: 16px; line-height: 1.5; }
 </style>
