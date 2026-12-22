@@ -171,8 +171,7 @@ const ld = [
                 <span class="ed-body">
                   <span class="ed-cat">{g2.data.tags[0] ?? sectionLabel}</span>
                   <span class="ed-title">{g2.data.title}</span>
-                  <span class="ed-ex">{g2.data.excerpt}</span>
-                  <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g2.data.updated ?? g2.data.date, lang)} · {rmin(g2.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+                  <span class="ed-meta">{fmtDate(g2.data.updated ?? g2.data.date, lang)}</span>
                 </span>
               </a>
             );
@@ -245,7 +244,7 @@ const ld = [
   .related { padding-block-end: 80px; }
   .related-rows { max-width: 860px; padding-block-start: 8px; }
   .related-rows .ed-row { grid-template-columns: 180px minmax(0, 1fr); padding-block: 24px; }
-  .related-rows .ed-title { font-size: 20px; }
+  .related-rows .ed-title { font-size: 20px; -webkit-line-clamp: 3; }
   @media (max-width: 1120px) {
     .article-layout { grid-template-columns: 240px minmax(0, 1fr); }
     .article-layout > .ed-rail { grid-column: 2; position: static; }

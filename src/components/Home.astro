@@ -190,8 +190,7 @@ const ld = [
               <span class="ed-body">
                 <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'المدونة' : 'Blog')}</span>
                 <span class="ed-title">{g.data.title}</span>
-                <span class="ed-ex">{g.data.excerpt}</span>
-                <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+                <span class="ed-meta">{fmtDate(g.data.updated ?? g.data.date, lang)}</span>
               </span>
             </a>
           ); })}
@@ -228,8 +227,7 @@ const ld = [
               <span class="ed-body">
                 <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'الأخبار' : 'News')}</span>
                 <span class="ed-title">{g.data.title}</span>
-                <span class="ed-ex">{g.data.excerpt}</span>
-                <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+                <span class="ed-meta">{fmtDate(g.data.updated ?? g.data.date, lang)}</span>
               </span>
             </a>
           ); })}

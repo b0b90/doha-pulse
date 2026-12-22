@@ -87,7 +87,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
                   <span class="ed-body">
                     <span class="ed-cat">{cat(g)}</span>
                     <span class="ed-title">{g.data.title}</span>
-                    <span class="ed-meta">{fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق' : 'min'}</span>
+                    <span class="ed-meta">{fmtDate(g.data.updated ?? g.data.date, lang)}</span>
                   </span>
                 </a>
               );
