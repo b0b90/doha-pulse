@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/editorial.css';
 import { getCollection } from 'astro:content';
 import { fmtDate } from '../lib/stations';
 import { coverImage } from '../lib/images';
@@ -8,8 +9,11 @@ interface Props { lang: Lang; kind?: 'guides' | 'news' }
 const { lang, kind = 'guides' } = Astro.props;
 const isNews = kind === 'news';
 const ar = lang === 'ar';
-const guides = (await getCollection(isNews ? (ar ? 'newsAr' : 'news') : (ar ? 'guidesAr' : 'guides')))
+const all = (await getCollection(isNews ? (ar ? 'newsAr' : 'news') : (ar ? 'guidesAr' : 'guides')))
   .sort((a, b) => +b.data.date - +a.data.date);
+const other = (await getCollection(isNews ? (ar ? 'guidesAr' : 'guides') : (ar ? 'newsAr' : 'news')))
+  .sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const otherKind = isNews ? 'guides' : 'news';
 const p = (path: string) => localePath(lang, path);
 const COVERS: Record<string, string> = {
   'how-to-charge-ev-doha': 'katara-cultural-village',
@@ -17,6 +21,9 @@ const COVERS: Record<string, string> = {
   'qatar-scooter-law-2026': 'souq-waqif-car-park',
 };
 const minutes = (body?: string) => Math.max(1, Math.round((body ?? '').split(/\s+/).length / 220));
+const cat = (g: any) => g.data.tags[0] ?? (ar ? 'أدلة' : 'Guides');
+const [featured, ...rest] = all;
+const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) : undefined;
 ---
 <Base lang={lang}
   title={isNews ? (ar ? 'أخبار الشحن والسيارات الكهربائية في قطر' : 'Qatar EV and charging news') : (ar ? 'أدلة وأخبار السيارات الكهربائية في قطر' : 'EV guides and news for Qatar')}
@@ -28,6 +35,7 @@ const minutes = (body?: string) => Math.max(1, Math.round((body ?? '').split(/\s
   alternate={ar ? `/${kind}/` : `/ar/${kind}/`}>
   <section class="band intro">
     <div class="wrap">
+      <p class="ed-kicker on-band">{isNews ? (ar ? 'قطر · سيارات كهربائية' : 'Qatar · Electric vehicles') : (ar ? 'المدونة' : 'The blog')}</p>
       <h1>{isNews ? (ar ? 'الأخبار' : 'News') : (ar ? 'الأدلة والأخبار' : 'Guides and news')}</h1>
       <p class="lead">{isNews
         ? (ar ? 'أخبار حقيقية بمصادرها وتواريخها، وتحديثات الدليل عند إضافة محطات.' : 'Real news with sources and dates, plus directory updates when stations are added.')
@@ -36,46 +44,76 @@ const minutes = (body?: string) => Math.max(1, Math.round((body ?? '').split(/\s
           : 'Practical, sourced and dated. We update a guide when the facts change and say what changed.')}</p>
     </div>
   </section>
-  <div class="wrap list">
-    {guides.map((g) => {
-      const img = coverImage(g.data.cover ?? COVERS[g.id]);
-      return (
-        <a class="card item" href={p(`/${kind}/${g.id}/`)}>
-          {img && (
-            <span class="cover img-grid">
-              <img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="800" />
-              <span class="cat">{g.data.tags[0] ?? (ar ? 'أدلة' : 'Guides')}</span>
+
+  <div class="ed">
+    <div class="wrap ed-layout page">
+      <div class="main-col">
+        {featured && (
+          <a class="ed-story ed-featured" href={p(`/${kind}/${featured.id}/`)} data-reveal>
+            {fimg && <span class="ed-cover"><img src={fimg.src} alt={fimg.venue[lang]} width="1200" height="675" fetchpriority="high" /></span>}
+            <span class="ed-body">
+              <span class="ed-cat">{cat(featured)}</span>
+              <span class="ed-title">{featured.data.title}</span>
+              <span class="ed-ex">{featured.data.excerpt}</span>
+              <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(featured.data.updated ?? featured.data.date, lang)} · {minutes(featured.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
             </span>
-          )}
-          <span class="body">
-            <span class="t">{g.data.title}</span>
-            <span class="x">{g.data.excerpt}</span>
-            <span class="by">
-              <span class="avatar" aria-hidden="true">AH</span>
-              <span><b>Ayesha Hussain</b><br />
-              <span class="muted">{fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
-            </span>
-          </span>
+          </a>
+        )}
+        {rest.map((g) => {
+          const img = coverImage(g.data.cover ?? COVERS[g.id]);
+          return (
+            <a class="ed-story ed-lead" href={p(`/${kind}/${g.id}/`)} data-reveal>
+              <span class="ed-body">
+                <span class="ed-cat">{cat(g)}</span>
+                <span class="ed-title">{g.data.title}</span>
+                <span class="ed-ex">{g.data.excerpt}</span>
+                <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+              </span>
+              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="800" height="600" /></span>}
+            </a>
+          );
+        })}
+      </div>
+
+      <aside class="ed-rail">
+        <div class="ed-rail-box">
+          <h3>{isNews ? (ar ? 'أحدث الأدلة' : 'Latest guides') : (ar ? 'أحدث الأخبار' : 'Latest news')}</h3>
+          <div class="ed-rows">
+            {other.map((g) => {
+              const img = coverImage(g.data.cover ?? COVERS[g.id]);
+              return (
+                <a class="ed-story ed-row" href={p(`/${otherKind}/${g.id}/`)} data-reveal>
+                  {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+                  <span class="ed-body">
+                    <span class="ed-cat">{cat(g)}</span>
+                    <span class="ed-title">{g.data.title}</span>
+                    <span class="ed-meta">{fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق' : 'min'}</span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+          <a class="ed-viewall" href={p(`/${otherKind}/`)}>{isNews ? (ar ? 'كل الأدلة' : 'View all guides') : (ar ? 'كل الأخبار' : 'View all news')} {ar ? '←' : '→'}</a>
+        </div>
+        <a class="ed-cta" href={`${p('/stations/')}?near=1`}>
+          <b>{ar ? 'اشحن الآن بالقرب مني' : 'Charge now near me'}</b>
+          <span>{ar ? 'أقرب محطة شحن إليك' : 'Your nearest charging station'} {ar ? '←' : '→'}</span>
         </a>
-      );
-    })}
+      </aside>
+    </div>
   </div>
 </Base>
+<script>
+  document.documentElement.classList.add('ed-js');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+</script>
 <style>
-  .intro { padding-block: 40px 56px; }
-  h1 { font-size: clamp(32px, 5vw, 52px); }
+  .intro { padding-block: 40px 48px; }
+  .intro h1 { font-size: clamp(36px, 5.5vw, 56px); }
   .intro .lead { color: var(--rose-2); margin-block-start: 14px; }
-  .list { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); padding-block-start: 36px; }
-  .item { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
-  .item:hover { color: var(--ink); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(58,6,32,.12); }
-  .cover { position: relative; display: block; }
-  .cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .cover::before { z-index: 2; }
-  .cat { position: absolute; z-index: 3; top: 14px; inset-inline-start: 14px; background: #fff; color: var(--maroon); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
-  .body { display: flex; flex-direction: column; gap: 10px; padding: 22px; flex: 1; }
-  .t { font-size: 22px; font-weight: 600; line-height: 1.3; }
-  .item:hover .t { color: var(--maroon); }
-  .x { color: var(--ink-2); font-size: 15px; line-height: 1.55; flex: 1; }
-  .by { display: flex; align-items: center; gap: 12px; font-size: 14px; border-top: 1px solid var(--line); padding-block-start: 14px; }
-  .avatar { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--maroon); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .on-band { color: var(--rose); }
+  .page { padding-block: 44px 72px; }
+  .main-col { min-width: 0; }
+  .ed-featured { padding-block-end: 36px; }
 </style>

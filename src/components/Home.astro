@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/editorial.css';
 import Header from './Header.astro';
 import Skyline from './Skyline.astro';
 import StationCard from './StationCard.astro';
@@ -31,6 +32,7 @@ const COVERS: Record<string, string> = {
   'qatar-scooter-law-2026': 'souq-waqif-car-park',
 };
 const coverFor = (g: any) => coverImage(g.data.cover ?? COVERS[g.id]);
+const minutes = (body?: string) => Math.max(1, Math.round((body ?? '').split(/\s+/).length / 220));
 
 
 const ld = [
@@ -160,52 +162,87 @@ const ld = [
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="head">
-      <div>
-        <p class="eyebrow">{ar ? 'المدونة' : 'Blog'}</p>
-        <h2 class="h2">{ar ? 'أحدث الأدلة' : 'Latest from the blog'}</h2>
+  <section class="ed home-ed">
+    <div class="wrap">
+      <div class="ed-head">
+        <div>
+          <p class="ed-kicker">{ar ? 'المدونة' : 'Blog'}</p>
+          <h2>{ar ? 'أحدث الأدلة' : 'Latest from the blog'}</h2>
+        </div>
+        <a class="ed-viewall" href={p('/guides/')}>{ar ? 'كل الأدلة' : 'View all guides'} {ar ? '←' : '→'}</a>
       </div>
-      <a href={p('/guides/')}>{ar ? 'كل الأدلة' : 'All guides'} {ar ? '←' : '→'}</a>
-    </div>
-    <div class="post-grid">
-      {guides.map((g) => { const img = coverFor(g); return (
-        <a class="card post" href={p(`/guides/${g.id}/`)}>
-          {img && <span class="cover img-grid"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="800" /></span>}
-          <span class="post-body">
-            <span class="post-meta">{fmtDate(g.data.updated ?? g.data.date, lang)} · Ayesha Hussain</span>
-            <span class="post-title">{g.data.title}</span>
-            <span class="post-x">{g.data.excerpt}</span>
-            <span class="read-more">{ar ? 'اقرأ المزيد' : 'Read more'} {ar ? '←' : '→'}</span>
-          </span>
-        </a>
-      ); })}
+      <div class="ed-layout home-ed-layout">
+        { guides.slice(0, 1).map((g) => { const img = coverFor(g); return (
+          <a class="ed-story ed-featured" href={p(`/guides/${g.id}/` )} data-reveal>
+            {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
+            <span class="ed-body">
+              <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'المدونة' : 'Blog')}</span>
+              <span class="ed-title">{g.data.title}</span>
+              <span class="ed-ex">{g.data.excerpt}</span>
+              <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+            </span>
+          </a>
+        ); })}
+        <div class="ed-rows">
+          { guides.slice(1).map((g) => { const img = coverFor(g); return (
+            <a class="ed-story ed-row" href={p(`/guides/${g.id}/` )} data-reveal>
+              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+              <span class="ed-body">
+                <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'المدونة' : 'Blog')}</span>
+                <span class="ed-title">{g.data.title}</span>
+                <span class="ed-ex">{g.data.excerpt}</span>
+                <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+              </span>
+            </a>
+          ); })}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="head">
-      <div>
-        <p class="eyebrow">{ar ? 'الأخبار' : 'News'}</p>
-        <h2 class="h2">{ar ? 'أحدث أخبار الشحن في قطر' : 'Latest Qatar charging news'}</h2>
+  <section class="ed home-ed">
+    <div class="wrap">
+      <div class="ed-head">
+        <div>
+          <p class="ed-kicker">{ar ? 'الأخبار' : 'News'}</p>
+          <h2>{ar ? 'أحدث أخبار الشحن في قطر' : 'Latest Qatar charging news'}</h2>
+        </div>
+        <a class="ed-viewall" href={p('/news/')}>{ar ? 'كل الأخبار' : 'View all news'} {ar ? '←' : '→'}</a>
       </div>
-      <a href={p('/news/')}>{ar ? 'كل الأخبار' : 'All news'} {ar ? '←' : '→'}</a>
-    </div>
-    <div class="post-grid">
-      {news.map((g) => { const img = coverFor(g); return (
-        <a class="card post" href={p(`/news/${g.id}/`)}>
-          {img && <span class="cover img-grid"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="800" /></span>}
-          <span class="post-body">
-            <span class="post-meta">{fmtDate(g.data.updated ?? g.data.date, lang)} · Ayesha Hussain</span>
-            <span class="post-title">{g.data.title}</span>
-            <span class="post-x">{g.data.excerpt}</span>
-            <span class="read-more">{ar ? 'اقرأ المزيد' : 'Read more'} {ar ? '←' : '→'}</span>
-          </span>
-        </a>
-      ); })}
+      <div class="ed-layout home-ed-layout">
+        { news.slice(0, 1).map((g) => { const img = coverFor(g); return (
+          <a class="ed-story ed-featured" href={p(`/news/${g.id}/` )} data-reveal>
+            {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
+            <span class="ed-body">
+              <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'الأخبار' : 'News')}</span>
+              <span class="ed-title">{g.data.title}</span>
+              <span class="ed-ex">{g.data.excerpt}</span>
+              <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+            </span>
+          </a>
+        ); })}
+        <div class="ed-rows">
+          { news.slice(1).map((g) => { const img = coverFor(g); return (
+            <a class="ed-story ed-row" href={p(`/news/${g.id}/` )} data-reveal>
+              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+              <span class="ed-body">
+                <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'الأخبار' : 'News')}</span>
+                <span class="ed-title">{g.data.title}</span>
+                <span class="ed-ex">{g.data.excerpt}</span>
+                <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+              </span>
+            </a>
+          ); })}
+        </div>
+      </div>
     </div>
   </section>
 </Base>
+<script>
+  document.documentElement.classList.add('ed-js');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+</script>
 
 <style>
   .hero { padding-block-end: 220px; }
@@ -261,6 +298,8 @@ const ld = [
   .tt { font-size: 21px; font-weight: 500; }
   .td { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 
+  .home-ed { padding-block: 48px; }
+  .home-ed-layout { padding-block-start: 28px; }
   .post-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-block-start: 28px; }
   .post { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
   .post:hover { color: var(--ink); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(58,6,32,.12); }
