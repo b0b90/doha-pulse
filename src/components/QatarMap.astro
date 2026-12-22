@@ -27,7 +27,7 @@ const dots = stations.map((s) => ({
 }));
 const labels = [
   { text: ar ? 'لوسيل' : 'Lusail', lng: 51.49, lat: 25.42 },
-  { text: ar ? 'الدوحة' : 'Doha', lng: 51.53, lat: 25.29 },
+  { text: ar ? 'الدوحة' : 'Doha', lng: 51.40, lat: 25.29 },
   { text: ar ? 'الوكرة' : 'Al Wakrah', lng: 51.60, lat: 25.16 },
 ];
 const rings = [R, R * 0.78, R * 0.56, R * 0.34];
@@ -63,7 +63,7 @@ const rings = [R, R * 0.78, R * 0.56, R * 0.34];
         <circle cx={C} cy={C} r={r} fill="none" stroke="#f2c9da" stroke-opacity="0.16" stroke-dasharray="3 7" />
       ))}
       {labels.map((l) => (
-        <text x={X(l.lng) - 26} y={Y(l.lat)} text-anchor="end" fill="#f6e3ec" font-size="16" font-weight="600">{l.text}</text>
+        <text x={X(l.lng) - 26} y={Y(l.lat)} text-anchor="end" fill="#f6e3ec" font-size="16" font-weight="600" stroke="#3a0620" stroke-width="3" paint-order="stroke">{l.text}</text>
       ))}
       {dots.map((d) => (
         <a href={p(`/stations/${d.slug}/`)} aria-label={`${d.name}, ${d.kw} kW`}>

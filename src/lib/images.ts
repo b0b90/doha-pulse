@@ -292,3 +292,9 @@ export const coverImage = (cover?: string): StationImage | undefined => {
   return [...Object.values(STATION_IMAGES), ...HERO_IMAGES].find((i) => i.src === cover)
     ?? { src: cover, artist: '', licence: '', licenceUrl: '', filePage: '', venue: { en: 'Doha', ar: 'الدوحة' } };
 };
+
+/** Responsive srcset for a photo in /images (480 and 800 px variants are made by scripts/make-thumbs.mjs). */
+export const srcset = (src: string) =>
+  src.startsWith('/images/') && src.endsWith('.webp')
+    ? `${src.replace(/\.webp$/, '-480.webp')} 480w, ${src.replace(/\.webp$/, '-800.webp')} 800w, ${src} 1600w`
+    : undefined;

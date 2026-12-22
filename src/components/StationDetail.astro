@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { STATUS, PRICING, AREA, nearest, navigateUrl, fmtDate, isFast, amenityLabel, districtLabel, notesLabel, type Station } from '../lib/stations';
-import { STATION_IMAGES, galleryFor } from '../lib/images';
+import { STATION_IMAGES, galleryFor, srcset } from '../lib/images';
 import StationGallery from './StationGallery.astro';
 import { SITE, localePath, type Lang } from '../lib/site';
 
@@ -85,7 +85,8 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={title} description={description} alternate={other} jsonLd={ld}>
-  <section class:list={['band', 'top', { 'img-grid': img }]} style={img ? `background-image: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)), url('${img.src}'); background-size: cover; background-position: center;` : undefined}>
+  <section class:list={['band', 'top', { 'img-grid': img, 'has-photo': img }]}>
+    {img && <img class="top-photo" src={img.src.replace(/\.webp$/, '-800.webp')} srcset={srcset(img.src)} sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1600" height="900" />}
     <div class="wrap">
       <nav class="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <a href={p('/')}>{ar ? 'الرئيسية' : 'Home'}</a><span aria-hidden="true">/</span>
@@ -233,6 +234,9 @@ const ld = [
 
 <style>
   .top { padding-block: 24px 48px; }
+  .has-photo { isolation: isolate; }
+  .top-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .has-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #c9a3b6; }
   .crumbs a { color: #e6d3dc; }
   .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 16px; }

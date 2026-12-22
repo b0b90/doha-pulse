@@ -6,7 +6,7 @@ import Skyline from './Skyline.astro';
 import StationCard from './StationCard.astro';
 import ChargeNow from './ChargeNow.astro';
 import QatarMap from './QatarMap.astro';
-import { HERO_IMAGES, coverImage } from '../lib/images';
+import { HERO_IMAGES, coverImage, srcset } from '../lib/images';
 import { getCollection } from 'astro:content';
 import { stations, isFast, fmtDate } from '../lib/stations';
 import { SITE, t, localePath, type Lang } from '../lib/site';
@@ -69,7 +69,7 @@ const ld = [
   <Fragment slot="top" />
   <section class="band hero">
     <div class="hero-strip" aria-hidden="true">
-      {HERO_IMAGES.map((img) => <img src={img.src} alt="" loading="eager" />)}
+      {HERO_IMAGES.map((img, i) => <img src={img.src.replace(/\.webp$/, '-strip.webp')} alt="" width="400" height="720" decoding="async" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority="low" />)}
     </div>
     <Header lang={lang} alternate={ar ? '/' : '/ar/'} />
     <Skyline />
@@ -174,7 +174,7 @@ const ld = [
       <div class="ed-layout home-ed-layout">
         { guides.slice(0, 1).map((g) => { const img = coverFor(g); return (
           <a class="ed-story ed-featured" href={p(`/guides/${g.id}/` )} data-reveal>
-            {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
+            {img && <span class="ed-cover"><img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 900px) 100vw, 800px" alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
             <span class="ed-body">
               <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'المدونة' : 'Blog')}</span>
               <span class="ed-title">{g.data.title}</span>
@@ -186,7 +186,7 @@ const ld = [
         <div class="ed-rows">
           { guides.slice(1).map((g) => { const img = coverFor(g); return (
             <a class="ed-story ed-row" href={p(`/guides/${g.id}/` )} data-reveal>
-              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+              {img && <span class="ed-cover"><img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 640px) 100vw, 400px" alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
               <span class="ed-body">
                 <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'المدونة' : 'Blog')}</span>
                 <span class="ed-title">{g.data.title}</span>
@@ -211,7 +211,7 @@ const ld = [
       <div class="ed-layout home-ed-layout">
         { news.slice(0, 1).map((g) => { const img = coverFor(g); return (
           <a class="ed-story ed-featured" href={p(`/news/${g.id}/` )} data-reveal>
-            {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
+            {img && <span class="ed-cover"><img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 900px) 100vw, 800px" alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
             <span class="ed-body">
               <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'الأخبار' : 'News')}</span>
               <span class="ed-title">{g.data.title}</span>
@@ -223,7 +223,7 @@ const ld = [
         <div class="ed-rows">
           { news.slice(1).map((g) => { const img = coverFor(g); return (
             <a class="ed-story ed-row" href={p(`/news/${g.id}/` )} data-reveal>
-              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+              {img && <span class="ed-cover"><img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 640px) 100vw, 400px" alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
               <span class="ed-body">
                 <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'الأخبار' : 'News')}</span>
                 <span class="ed-title">{g.data.title}</span>

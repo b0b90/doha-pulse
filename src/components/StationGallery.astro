@@ -1,5 +1,5 @@
 ---
-import type { StationImage } from '../lib/images';
+import { srcset, type StationImage } from '../lib/images';
 import type { Lang } from '../lib/site';
 
 interface Props { images: StationImage[]; lang: Lang; name: string }
@@ -12,7 +12,7 @@ const ar = lang === 'ar';
     <div class="track" data-gallery-track tabindex="0">
       {images.map((img, i) => (
         <figure class="slide img-grid">
-          <img src={img.src} alt={`${img.venue[lang]} — ${name}`} loading={i === 0 ? 'eager' : 'lazy'} width="1200" height="800" />
+          <img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 900px) 100vw, 800px" alt={`${img.venue[lang]} — ${name}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} width="1200" height="800" />
           <figcaption>
             {ar ? `صورة المكان (${img.venue.ar})` : `Venue photo (${img.venue.en})`}: {img.artist},{' '}
             <a href={img.licenceUrl} rel="noopener license">{img.licence}</a>,{' '}

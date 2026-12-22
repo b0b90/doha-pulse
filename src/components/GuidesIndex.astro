@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import '../styles/editorial.css';
 import { getCollection } from 'astro:content';
 import { fmtDate } from '../lib/stations';
-import { coverImage } from '../lib/images';
+import { coverImage, srcset } from '../lib/images';
 import { localePath, type Lang } from '../lib/site';
 interface Props { lang: Lang; kind?: 'guides' | 'news' }
 const { lang, kind = 'guides' } = Astro.props;
@@ -50,7 +50,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
       <div class="main-col">
         {featured && (
           <a class="ed-story ed-featured" href={p(`/${kind}/${featured.id}/`)} data-reveal>
-            {fimg && <span class="ed-cover"><img src={fimg.src} alt={fimg.venue[lang]} width="1200" height="675" fetchpriority="high" /></span>}
+            {fimg && <span class="ed-cover"><img src={fimg.src} srcset={srcset(fimg.src)} sizes="(max-width: 900px) 100vw, 800px" alt={fimg.venue[lang]} width="1200" height="675" fetchpriority="high" /></span>}
             <span class="ed-body">
               <span class="ed-cat">{cat(featured)}</span>
               <span class="ed-title">{featured.data.title}</span>
@@ -69,7 +69,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
                 <span class="ed-ex">{g.data.excerpt}</span>
                 <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
               </span>
-              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="800" height="600" /></span>}
+              {img && <span class="ed-cover"><img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 900px) 100vw, 800px" alt={img.venue[lang]} loading="lazy" width="800" height="600" /></span>}
             </a>
           );
         })}
@@ -77,13 +77,13 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
 
       <aside class="ed-rail">
         <div class="ed-rail-box">
-          <h3>{isNews ? (ar ? 'أحدث الأدلة' : 'Latest guides') : (ar ? 'أحدث الأخبار' : 'Latest news')}</h3>
+          <h2 class="rail-h">{isNews ? (ar ? 'أحدث الأدلة' : 'Latest guides') : (ar ? 'أحدث الأخبار' : 'Latest news')}</h2>
           <div class="ed-rows">
             {other.map((g) => {
               const img = coverImage(g.data.cover ?? COVERS[g.id]);
               return (
                 <a class="ed-story ed-row" href={p(`/${otherKind}/${g.id}/`)} data-reveal>
-                  {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+                  {img && <span class="ed-cover"><img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 640px) 100vw, 400px" alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
                   <span class="ed-body">
                     <span class="ed-cat">{cat(g)}</span>
                     <span class="ed-title">{g.data.title}</span>
@@ -116,4 +116,5 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
   .page { padding-block: 44px 72px; }
   .main-col { min-width: 0; }
   .ed-featured { padding-block-end: 36px; }
+  .rail-h { font-size: 1.17em; }
 </style>

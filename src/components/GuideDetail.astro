@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import '../styles/editorial.css';
 import { render, getCollection, type CollectionEntry } from 'astro:content';
 import { fmtDate } from '../lib/stations';
-import { coverImage } from '../lib/images';
+import { coverImage, srcset } from '../lib/images';
 import { SITE, localePath, type Lang } from '../lib/site';
 
 interface Props { g: CollectionEntry<'guides'> | CollectionEntry<'guidesAr'> | CollectionEntry<'news'> | CollectionEntry<'newsAr'>; lang: Lang; kind?: 'guides' | 'news' }
@@ -106,7 +106,7 @@ const ld = [
       <article class="prose-col">
         {hero && (
           <figure class="hero-fig" data-reveal>
-            <span class="ed-cover hero-cover"><img src={hero.src} alt={d.coverAlt ?? hero.venue[lang]} width="1200" height="675" fetchpriority="high" /></span>
+            <span class="ed-cover hero-cover"><img src={hero.src} srcset={srcset(hero.src)} sizes="(max-width: 900px) 100vw, 800px" alt={d.coverAlt ?? hero.venue[lang]} width="1200" height="675" fetchpriority="high" /></span>
             {hero.artist && (
               <figcaption class="ed-credit">
                 {hero.venue[lang]} · {ar ? 'صورة' : 'Photo'}: {hero.filePage ? <a href={hero.filePage} rel="noopener">{hero.artist}</a> : hero.artist}
@@ -167,7 +167,7 @@ const ld = [
             const img = coverImage(g2.data.cover ?? COVERS[g2.id]);
             return (
               <a class="ed-story ed-row" href={p(`/${kind}/${g2.id}/`)} data-reveal>
-                {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+                {img && <span class="ed-cover"><img src={img.src} srcset={srcset(img.src)} sizes="(max-width: 640px) 100vw, 400px" alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
                 <span class="ed-body">
                   <span class="ed-cat">{g2.data.tags[0] ?? sectionLabel}</span>
                   <span class="ed-title">{g2.data.title}</span>
