@@ -67,7 +67,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
               <span class="ed-cat">{cat(featured)}</span>
               <span class="ed-title">{featured.data.title}</span>
               <span class="ed-ex">{featured.data.excerpt}</span>
-              <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(featured.data.updated ?? featured.data.date, lang)} · {minutes(featured.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+              <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(featured.data.date, lang)} · {minutes(featured.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
             </span>
           </a>
         )}
@@ -79,7 +79,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
                 <span class="ed-cat">{cat(g)}</span>
                 <span class="ed-title">{g.data.title}</span>
                 <span class="ed-ex">{g.data.excerpt}</span>
-                <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
+                <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
               </span>
               {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="(max-width: 760px) 100vw, 400px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
             </a>
@@ -99,7 +99,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
                   <span class="ed-body">
                     <span class="ed-cat">{cat(g)}</span>
                     <span class="ed-title">{g.data.title}</span>
-                    <span class="ed-meta">{fmtDate(g.data.updated ?? g.data.date, lang)}</span>
+                    <span class="ed-meta">{fmtDate(g.data.date, lang)}</span>
                   </span>
                 </a>
               );

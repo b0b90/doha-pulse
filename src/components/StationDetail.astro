@@ -45,11 +45,11 @@ const title = ar
   : (speedShort && name.length < 42 ? `${name}: EV charging, ${speedShort}` : `EV charging at ${name}`);
 const description = ar
   ? s.maxKw && !s.powerUnverified
-    ? `وين أشحن في ${district}؟ ${name}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed} بموصل ${connectorNames}، مع الموقع وملاحظات السعر والمحطات القريبة وآخر تحقق من المصادر.`
-    : `وين أشحن في ${district}؟ ${name}: محطة شحن سيارات كهربائية مدرجة، والقدرة أو الموصلات غير مؤكدة رسميًا بعد. الموقع وملاحظات السعر والمحطات القريبة وآخر تحقق.`
+    ? `وين أشحن في ${district}؟ ${name}: شحن ${fast ? 'سريع' : 'AC'} حتى ${speed} بموصل ${connectorNames}. الموقع والسعر والمحطات القريبة.`
+    : `وين أشحن في ${district}؟ ${name}: شحن مدرج، والقدرة أو الموصلات غير مؤكدة رسميًا. الموقع والسعر والمحطات القريبة.`
   : s.maxKw && !s.powerUnverified
-    ? `${name} in ${district}: ${fast ? 'fast DC' : 'AC'} EV charging up to ${speed} with ${connectorNames}. Exact location, price notes, nearby stations and when we last checked the sources.`
-    : `${name} in ${district}: EV charging listed here, with power or connectors not yet officially confirmed. Location, honest price notes, nearby stations and last source check.`;
+    ? `${name}, ${district}: ${fast ? 'fast DC' : 'AC'} EV charging up to ${speed} (${connectorNames}). Location, price notes, nearby stations.`
+    : `${name}, ${district}: EV charging listed, power or plug not yet officially confirmed. Location, price notes, nearby stations.`;
 
 const faq = ar
   ? [
@@ -118,8 +118,8 @@ const ld = [
           <p class="alt" lang={ar ? 'en' : 'ar'} dir={ar ? 'ltr' : 'rtl'} style={`text-align: ${ar ? 'right' : 'left'}`}>{ar ? s.name.en : s.name.ar}</p>
           <p class="answer">
             {ar
-              ? (s.maxKw && !s.powerUnverified ? `شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed} بموصل ${connectorNames}، في ${s.address}.` : s.maxKw ? `شحن مدرج هنا بقدرة مذكورة ${speed} غير مؤكدة رسميًا بعد، في ${s.address}. تحقق من التطبيق قبل الذهاب.` : `شحن سيارات كهربائية مدرج هنا، والقدرة والموصلات غير مؤكدة رسميًا بعد، في ${s.address}.`)
-              : (s.maxKw && !s.powerUnverified ? `${fast ? 'Fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}, at ${s.address}.` : s.maxKw ? `Charging listed here at a reported ${speed} that is not yet officially confirmed, at ${s.address}. Check the app before you go.` : `EV charging listed here; power and connectors not yet officially confirmed, at ${s.address}.`)}
+              ? (s.maxKw && !s.powerUnverified ? `شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed}${s.connectors.length ? ` بموصل ${connectorNames}` : '، والموصل غير مؤكد رسميًا بعد'}، في ${s.address}.` : s.maxKw ? `شحن مدرج هنا بقدرة مذكورة ${speed} غير مؤكدة رسميًا بعد، في ${s.address}. تحقق من التطبيق قبل الذهاب.` : `شحن سيارات كهربائية مدرج هنا، والقدرة والموصلات غير مؤكدة رسميًا بعد، في ${s.address}.`)
+              : (s.maxKw && !s.powerUnverified ? `${fast ? 'Fast DC' : 'AC'} charging up to ${speed}${s.connectors.length ? ` with ${connectorNames}` : '; plug type not yet officially confirmed'}, at ${s.address}.` : s.maxKw ? `Charging listed here at a reported ${speed} that is not yet officially confirmed, at ${s.address}. Check the app before you go.` : `EV charging listed here; power and connectors not yet officially confirmed, at ${s.address}.`)}
           </p>
         </div>
         <div class="actions">
