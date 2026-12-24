@@ -1,7 +1,7 @@
 /** "Charge now near me": geolocate, rank fast chargers first by distance. */
 type Pin = {
   slug: string; name: string; lat: number; lng: number;
-  kw: number | null; fast: boolean; status: string; url: string;
+  kw: number | null; fast: boolean; status: string; url: string; restricted?: boolean;
 };
 
 const km = (aLat: number, aLng: number, bLat: number, bLng: number) => {
@@ -29,15 +29,24 @@ export function initChargeNow() {
         ? 'تعذّر تحديد الموقع. اسمح بالوصول إلى الموقع، أو اختر من القائمة بالأسفل.'
         : 'Location blocked. Allow location access, or pick from the list below.',
       km: ar ? 'كم' : 'km',
+      noPower: ar ? 'القدرة غير مؤكدة' : 'power not confirmed',
+      timeout: ar ? 'لم نتمكن من تحديد موقعك في الوقت المناسب. حاول مرة أخرى في مكان مفتوح، أو اختر من القائمة.' : 'Couldn’t get your location in time. Try again, or pick from the list below.',
+      again: ar ? 'اشحن الآن بالقرب مني' : 'Charge now near me',
     };
+    const idleHTML = btn.innerHTML;
+    const power = (kw: number | null) => (kw ? `${kw} kW` : labels.noPower);
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const show = (msg: string) => { out.hidden = false; out.innerHTML = `<p class="cn-msg">${esc(msg)}</p>`; };
+    const reset = () => { btn.disabled = false; btn.innerHTML = idleHTML; btn.removeAttribute('aria-busy'); };
 
     const run = () => {
-      if (!navigator.geolocation) { out.hidden = false; out.textContent = labels.denied; return; }
+      if (!navigator.geolocation) { show(labels.denied); return; }
       btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
       btn.textContent = labels.locating;
-      navigator.geolocation.getCurrentPosition(
-        ({ coords }) => {
+      const onPos = ({ coords }: GeolocationPosition) => {
           const ranked = pins
+            .filter((pin) => !pin.restricted)
             .map((pin) => ({ pin, d: km(coords.latitude, coords.longitude, pin.lat, pin.lng) }))
             .sort((a, b) => a.d - b.d);
           const best = ranked.find((r) => r.pin.fast && r.pin.status !== 'reported-broken')
@@ -45,17 +54,16 @@ export function initChargeNow() {
           const others = ranked.filter((r) => r !== best).slice(0, 2);
           const nav = `https://www.google.com/maps/dir/?api=1&destination=${best.pin.lat},${best.pin.lng}`;
           out.innerHTML = `
-            <p class="cn-kicker">${best.pin.fast ? labels.nearestFast : labels.nearest} · ${best.d.toFixed(1)} ${labels.km}</p>
-            <p class="cn-name">${best.pin.name}</p>
-            <p class="cn-meta">${best.pin.kw ?? '?'} kW${best.pin.status === 'reported-broken' ? ` · ${labels.faults}` : ''}</p>
+            <p class="cn-kicker">${best.pin.fast ? labels.nearestFast : labels.nearest} · <bdi>${best.d.toFixed(1)} ${labels.km}</bdi></p>
+            <p class="cn-name">${esc(best.pin.name)}</p>
+            <p class="cn-meta"><bdi>${power(best.pin.kw)}</bdi>${best.pin.status === 'reported-broken' ? ` · ${labels.faults}` : ''}</p>
             <div class="cn-actions">
               <a class="btn btn-light cn-nav" href="${nav}" target="_blank" rel="noopener">${labels.navigate}</a>
               <a class="btn btn-ghost" href="${best.pin.url}">${labels.details}</a>
             </div>
-            ${others.map((r) => `<a class="cn-alt" href="${r.pin.url}">${r.pin.name} · ${r.d.toFixed(1)} ${labels.km} · ${r.pin.kw ?? '?'} kW</a>`).join('')}`;
+            <div class="cn-alts">${others.map((r) => `<a class="cn-alt" href="${r.pin.url}"><span>${esc(r.pin.name)}</span><span><bdi>${r.d.toFixed(1)} ${labels.km}</bdi> · <bdi>${power(r.pin.kw)}</bdi></span></a>`).join('')}</div>`;
           out.hidden = false;
-          btn.disabled = false;
-          btn.textContent = ar ? 'اشحن الآن بالقرب مني' : 'Charge now near me';
+          reset();
           // Also sort any station list on the page and stamp distances.
           const list = document.getElementById('list');
           if (list) {
@@ -70,15 +78,14 @@ export function initChargeNow() {
               });
           }
           out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        },
-        () => {
-          out.hidden = false;
-          out.textContent = labels.denied;
-          btn.disabled = false;
-          btn.textContent = ar ? 'اشحن الآن بالقرب مني' : 'Charge now near me';
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
-      );
+      };
+      // Fast network/Wi-Fi position first; fall back to GPS only if that fails.
+      navigator.geolocation.getCurrentPosition(onPos, (err) => {
+        if (err.code === err.PERMISSION_DENIED) { show(labels.denied); reset(); return; }
+        navigator.geolocation.getCurrentPosition(onPos, (err2) => {
+          show(err2.code === err2.PERMISSION_DENIED ? labels.denied : labels.timeout); reset();
+        }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+      }, { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 });
     };
     btn.addEventListener('click', run);
     if (new URLSearchParams(location.search).get('near') === '1'

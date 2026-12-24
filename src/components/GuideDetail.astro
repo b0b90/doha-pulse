@@ -231,7 +231,7 @@ const ld = [
   .share-label { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-block: 22px 8px; font-weight: 600; }
   .share { display: flex; flex-wrap: wrap; gap: 8px; }
   .share a, .share button { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line-2); background: #fff; color: var(--maroon); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
-  .share a:hover, .share button:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+  @media (hover: hover) { .share a:hover, .share button:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); } }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 18px 0 0; }
   .tags li { background: var(--rose-bg); color: var(--maroon); font-size: 13px; font-weight: 600; padding: 5px 11px; }
   .prose-col { min-width: 0; }

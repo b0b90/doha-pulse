@@ -89,7 +89,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
 
       <aside class="ed-rail">
         <div class="ed-rail-box">
-          <h2>{isNews ? (ar ? 'أحدث الأدلة' : 'Latest guides') : (ar ? 'أحدث الأخبار' : 'Latest news')}</h2>
+          <h2 class="rail-h">{isNews ? (ar ? 'أحدث الأدلة' : 'Latest guides') : (ar ? 'أحدث الأخبار' : 'Latest news')}</h2>
           <div class="ed-rows">
             {other.map((g) => {
               const img = coverImage(g.data.cover ?? COVERS[g.id]);
@@ -128,4 +128,5 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
   .page { padding-block: 44px 72px; }
   .main-col { min-width: 0; }
   .ed-featured { padding-block-end: 36px; }
+  .rail-h { font-size: 1.17em; }
 </style>

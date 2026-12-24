@@ -301,3 +301,6 @@ export const variantSrc = (src: string, w: 480 | 800) => src.replace(/\.webp$/, 
 export const srcsetFor = (src: string) =>
   `${variantSrc(src, 480)} 480w, ${variantSrc(src, 800)} 800w, ${src} ${(IMAGE_DIMS[src]?.[0] ?? 1200)}w`;
 export const dimsFor = (src: string): [number, number] => IMAGE_DIMS[src] ?? [1200, 800];
+
+/** Alias matching the upstream responsive-image helper name. */
+export const srcset = srcsetFor;

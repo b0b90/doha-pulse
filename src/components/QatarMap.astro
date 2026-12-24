@@ -27,13 +27,13 @@ const dots = stations.map((s) => ({
 }));
 const labels = [
   { text: ar ? 'لوسيل' : 'Lusail', lng: 51.49, lat: 25.42 },
-  { text: ar ? 'الدوحة' : 'Doha', lng: 51.53, lat: 25.29 },
+  { text: ar ? 'الدوحة' : 'Doha', lng: 51.40, lat: 25.29 },
   { text: ar ? 'الوكرة' : 'Al Wakrah', lng: 51.60, lat: 25.16 },
 ];
 const rings = [R, R * 0.78, R * 0.56, R * 0.34];
 ---
 <figure class="qmap">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="qmap-t">
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby="qmap-t">
     <title id="qmap-t">{ar ? `خريطة قطر ومواقع ${stations.length} محطة شحن` : `Map of Qatar with ${stations.length} charging stations`}</title>
     <defs>
       <clipPath id="qmap-clip"><circle cx={C} cy={C} r={R} /></clipPath>
@@ -63,7 +63,7 @@ const rings = [R, R * 0.78, R * 0.56, R * 0.34];
         <circle cx={C} cy={C} r={r} fill="none" stroke="#f2c9da" stroke-opacity="0.16" stroke-dasharray="3 7" />
       ))}
       {labels.map((l) => (
-        <text x={X(l.lng) - 26} y={Y(l.lat)} text-anchor="end" fill="#f6e3ec" font-size="16" font-weight="600">{l.text}</text>
+        <text x={X(l.lng) - 26} y={Y(l.lat)} text-anchor="end" fill="#f6e3ec" font-size="16" font-weight="600" stroke="#3a0620" stroke-width="3" paint-order="stroke">{l.text}</text>
       ))}
       {dots.map((d) => (
         <a href={p(`/stations/${d.slug}/`)} aria-label={d.kw ? `${d.name}, ${d.kw} kW${d.unverified ? (ar ? ' غير مؤكدة' : ' unverified') : ''}` : `${d.name}, ${ar ? 'القدرة غير مؤكدة' : 'power unconfirmed'}`}>
@@ -88,7 +88,7 @@ const rings = [R, R * 0.78, R * 0.56, R * 0.34];
 <style>
   .qmap { flex: 1 1 340px; max-width: 480px; margin: 0 auto; filter: drop-shadow(0 24px 60px rgba(20, 0, 10, 0.45)); }
   .qmap svg { width: 100%; height: auto; }
-  .qmap a:hover .pin, .qmap a:focus-visible .pin { fill: #f2c9da; }
+  @media (hover: hover) { .qmap a:hover .pin, .qmap a:focus-visible .pin { fill: #f2c9da; } }
   .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--rose-2); margin-block-start: 10px; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
   .dot.fast { background: #fff; } .dot.ac { background: #c9a3b6; }

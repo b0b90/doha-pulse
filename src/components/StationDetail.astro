@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { STATUS, PRICING, AREA, nearest, navigateUrl, fmtDate, isFast, amenityLabel, districtLabel, notesLabel, type Station } from '../lib/stations';
-import { STATION_IMAGES, galleryFor, variantSrc } from '../lib/images';
+import { STATION_IMAGES, galleryFor, variantSrc, srcsetFor } from '../lib/images';
 import { HUBS } from '../lib/hubs';
 import StationGallery from './StationGallery.astro';
 import { SITE, localePath, type Lang } from '../lib/site';
@@ -99,7 +99,8 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={title} description={description} alternate={other} jsonLd={ld} ogImage={img?.src} ogImageAlt={img ? img.venue[lang] : undefined}>
-  <section class:list={['band', 'top', { 'img-grid': img }]} style={img ? `background-image: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)), url('${variantSrc(img.src, 800)}'); background-size: cover; background-position: center;` : undefined}>
+  <section class:list={['band', 'top', { 'img-grid': img, 'has-photo': img }]}>
+    {img && <img class="top-photo" src={variantSrc(img.src, 800)} srcset={srcsetFor(img.src)} sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1600" height="900" />}
     <div class="wrap">
       <nav class="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <a href={p('/')}>{ar ? 'الرئيسية' : 'Home'}</a><span aria-hidden="true">/</span>
@@ -147,9 +148,9 @@ const ld = [
             <thead><tr><th>{ar ? 'الموصل' : 'Connector'}</th><th>{ar ? 'القدرة' : 'Power'}</th><th>{ar ? 'العدد' : 'Plugs'}</th></tr></thead>
             <tbody>
               {s.connectors.length ? s.connectors.map((c) => (
-                <tr><td><b>{c.type}</b> {c.kw >= 50 ? '(DC)' : '(AC)'}{s.plugUnverified ? (ar ? ' (غير مؤكد رسميًا)' : ' (plug unverified)') : ''}</td><td>{c.kw} kW{s.powerUnverified ? (ar ? ' (غير مؤكدة)' : ' (unverified)') : ''}</td><td>{c.count ?? s.plugCount ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
+                <tr><td><b>{c.type}</b> {c.kw >= 50 ? '(DC)' : '(AC)'}{s.plugUnverified ? (ar ? ' (غير مؤكد رسميًا)' : ' (plug unverified)') : ''}</td><td><bdi dir="ltr">{c.kw} kW</bdi>{s.powerUnverified ? (ar ? ' (غير مؤكدة)' : ' (unverified)') : ''}</td><td>{c.count ?? s.plugCount ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
               )) : (
-                <tr><td>{ar ? 'غير مؤكد رسميًا بعد' : 'Not yet officially confirmed'}</td><td>{s.maxKw ? `${s.maxKw} kW` : (ar ? 'غير مؤكدة' : 'Not confirmed')}</td><td>{s.plugCount ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
+                <tr><td>{ar ? 'غير مؤكد رسميًا بعد' : 'Not yet officially confirmed'}</td><td>{s.maxKw ? <bdi dir="ltr">{s.maxKw} kW</bdi> : (ar ? 'غير مؤكدة' : 'Not confirmed')}</td><td>{s.plugCount ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
               )}
             </tbody>
           </table>
@@ -267,8 +268,10 @@ const ld = [
   .side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
   .pad { padding: 26px; }
   h2 { font-size: 24px; margin-block-end: 14px; }
-  .tablebox { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 360px; }
+  .tablebox { overflow: visible; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; table-layout: fixed; }
+  td, th { overflow-wrap: anywhere; }
+  td a { overflow-wrap: anywhere; }
   th { text-align: start; font-size: 13px; font-weight: 500; color: var(--muted); padding: 8px 12px 8px 0; }
   td { padding: 14px 12px 14px 0; border-top: 1px solid #eef0f1; }
   .note { font-size: 15px; margin-block-start: 12px; }
@@ -284,13 +287,24 @@ const ld = [
   dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; margin: 0; font-size: 15px; }
   dt { color: var(--muted); } dd { margin: 0; }
   .cost { display: flex; flex-direction: column; gap: 8px; background: var(--maroon); border: 0; color: #fff; text-decoration: none; }
-  .cost:hover { background: var(--maroon-2); color: #fff; }
+  @media (hover: hover) { .cost:hover { background: var(--maroon-2); color: #fff; } }
   .ct { font-size: 20px; font-weight: 500; } .cd { color: var(--rose-2); font-size: 15px; }
   .rt { font-weight: 500; font-size: 17px; }
   .small { font-size: 14px; margin-block: 6px 14px; }
   .nearby { display: flex; flex-direction: column; }
   .nearby a { padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 15px; }
-  .nearby a:hover { color: var(--maroon); }
+  @media (hover: hover) { .nearby a:hover { color: var(--maroon); } }
   .hubchips { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
   .chip-line { border: 1px solid var(--line-2); color: var(--ink); background: #fff; min-height: 44px; text-decoration: none; }
+  .has-photo { isolation: isolate; position: relative; }
+  .top-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .has-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgba(42,5,22,.94), rgba(70,7,38,.84)); }
+  @media (max-width: 640px) {
+    .pad { padding: 20px; }
+    table.fac, table.fac tbody, table.fac tr, table.fac th, table.fac td { display: block; width: 100%; }
+    table.fac tr { padding: 12px 0; border-top: 1px solid #eef0f1; }
+    table.fac tr:first-child { border-top: 0; }
+    table.fac th, table.fac td { padding: 0; border: 0; }
+    table.fac th { font-size: 14px; margin-block-end: 2px; }
+  }
 </style>

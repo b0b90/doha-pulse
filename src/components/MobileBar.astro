@@ -5,14 +5,14 @@ const { lang } = Astro.props;
 const ar = lang === 'ar';
 const p = (path: string) => localePath(lang, path);
 const path = Astro.url.pathname.replace(/^\/ar/, '');
-const active = path.startsWith('/stations/fast-dc') ? 'fast' : path.startsWith('/stations') ? 'nearest' : '';
+const active: string = path.startsWith('/stations/fast-dc') ? 'fast' : path === '/stations/' ? 'map' : ''; // 'nearest' is set client-side from ?near=1
 ---
 <nav class="mobile-bar" aria-label={ar ? 'إجراءات سريعة' : 'Quick actions'}>
   <a href={`${p('/stations/')}?near=1`} data-nav="nearest" class:list={[{ active: active === 'nearest' }]} aria-current={active === 'nearest' ? 'page' : undefined}>
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
     <span>{ar ? 'الأقرب' : 'Nearest'}</span>
   </a>
-  <a href={`${p('/stations/')}#mapbox`} data-nav="map">
+  <a href={`${p('/stations/')}?map=1#mapbox`} data-nav="map" class:list={[{ active: active === 'map' }]} aria-current={active === 'map' ? 'page' : undefined}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
     <span>{ar ? 'الخريطة' : 'Map'}</span>
   </a>
@@ -36,7 +36,8 @@ const active = path.startsWith('/stations/fast-dc') ? 'fast' : path.startsWith('
     document.documentElement.classList.add('standalone');
   }
   window.addEventListener('appinstalled', () => document.documentElement.classList.add('standalone'));
-  const navKey = location.hash === '#mapbox' ? 'map' : new URLSearchParams(location.search).has('near') ? 'nearest' : null;
+  const qs = new URLSearchParams(location.search);
+  const navKey = qs.has('near') ? 'nearest' : (qs.has('map') || location.hash === '#mapbox') ? 'map' : null;
   if (navKey) {
     document.querySelectorAll('.mobile-bar [data-nav]').forEach((el) => {
       const on = el.getAttribute('data-nav') === navKey;
@@ -84,14 +85,16 @@ const active = path.startsWith('/stations/fast-dc') ? 'fast' : path.startsWith('
       box-shadow: 0 -12px 40px rgba(20,0,10,.35);
     }
     .mobile-bar a, .mobile-bar button {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      min-height: 60px; border: 0; border-radius: 14px; background: transparent;
-      color: #fff; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      min-height: 58px; border: 0; border-radius: 12px; background: transparent;
+      color: #e6cfda; font: inherit; font-size: 12.5px; font-weight: 500; text-decoration: none; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; transition: color .15s, background-color .15s;
     }
-    .mobile-bar a { color: var(--rose-2); }
-    .mobile-bar a.active { background: #fff; color: var(--maroon); font-weight: 700; box-shadow: inset 0 0 0 2px var(--rose); }
-    .mobile-bar a.active svg { stroke-width: 2.6; }
-    .mobile-bar a:active, .mobile-bar button:active { background: rgba(255,255,255,.22); }
+    .mobile-bar a::before { content: ''; position: absolute; top: -6px; inset-inline: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--rose); transform: scaleX(0); transition: transform .2s; }
+    .mobile-bar a.active { color: #fff; font-weight: 700; }
+    .mobile-bar a.active::before { transform: scaleX(1); }
+    .mobile-bar a.active svg { color: var(--rose); }
+    .mobile-bar a:active, .mobile-bar button:active { background: rgba(255,255,255,.1); }
     @media (display-mode: standalone) {
       .mobile-bar { grid-template-columns: repeat(3, 1fr); }
     }
