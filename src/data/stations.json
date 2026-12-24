@@ -50,13 +50,14 @@
     "ar": "محطة تسلا للشحن السريع – دوحة فيستيفال سيتي",
     "en": "Tesla Supercharger — Doha Festival City"
    },
-   "notes": "12 stalls, up to 250 kW, CCS2. Recent driver check-ins on PlugShare report 8 of 12 stalls not working (station score 6.9/10). Verify in the Tesla app before you go.",
-   "notesAr": "12 موقف شحن، بقدرة تصل إلى 250 كيلوواط، بموصل CCS2. تشير تسجيلات حديثة للسائقين على PlugShare إلى أن 8 من أصل 12 موقفًا لا تعمل (تقييم المحطة 6.9/10). تحقق من تطبيق Tesla قبل التوجه إليها.",
+   "notes": "12 stalls, up to 250 kW and open 24/7, confirmed on Tesla's own listing (checked 24 December 2026); Tesla does not state the plug type there, so CCS2 is third-party reported. Driver check-ins in November 2026 reported several stalls not working and no fresh official status was found on 24 December 2026, so check live stall status in the Tesla app. Temporary free Supercharging was reported from 17 March 2026 with no announced end date; whether it is still free could not be confirmed, so check the price in the Tesla app.",
+   "notesAr": "12 موقفًا بقدرة تصل إلى 250 كيلوواط وتعمل على مدار الساعة، مؤكدة في قائمة Tesla الرسمية (تم التحقق في 24 ديسمبر 2026)؛ لا تذكر Tesla نوع الموصل هناك، فموصل CCS2 من مصادر خارجية. أبلغ سائقون في نوفمبر 2026 عن تعطل عدة مواقف ولم نجد حالة رسمية أحدث في 24 ديسمبر 2026، فتحقق من الحالة المباشرة في تطبيق Tesla. أُبلغ عن شحن مجاني مؤقت من 17 مارس 2026 دون تاريخ انتهاء معلن؛ لم نتمكن من تأكيد استمراره، فتحقق من السعر في التطبيق.",
    "operator": "Tesla",
-   "pricing": "variable",
+   "plugUnverified": true,
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "tesla-supercharger-doha-festival-city",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "قائمة محطة تسلا للشحن السريع (موقع 412160)، مدققة مع OpenStreetMap",
     "en": "Tesla Supercharger listing (site 412160), cross-checked on OpenStreetMap"
@@ -113,13 +114,14 @@
     "ar": "كتارا – القرية الثقافية",
     "en": "Katara Cultural Village"
    },
-   "notes": "180 kW DC fast charging. Connector count not yet verified — check the Tarsheed app.",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 180 كيلوواط. لم يتم التحقق بعد من عدد الموصلات — تحقق من تطبيق ترشيد.",
+   "notes": "180 kW DC fast charging, confirmed by Kahramaa (its Station No. 19 at Katara, described in 2021 as Qatar's fastest charger; the 250 kW Tesla Supercharger is faster now). Plug type, plug count and charger hours are not in an official source we found, so check the Tarsheed app.",
+   "notesAr": "شحن سريع DC بقدرة 180 كيلوواط مؤكد من كهرماء (محطتها رقم 19 في كتارا، وُصفت في 2021 بأنها الأسرع في قطر؛ محطة تسلا بقدرة 250 كيلوواط أسرع الآن). نوع الموصل وعدد المنافذ وساعات الشاحن غير موجودة في مصدر رسمي وجدناه، فتحقق من تطبيق ترشيد.",
    "operator": "Kahramaa / Tarsheed",
+   "plugUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "katara-cultural-village",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -175,13 +177,15 @@
     "ar": "اللؤلؤة – ميدينا سنترال",
     "en": "The Pearl — Medina Centrale"
    },
-   "notes": "180 kW CCS2, operated by UDC at Medina Centrale. Pin is approximate — the station is inside the Medina Centrale area.",
-   "notesAr": "شحن بقدرة 180 كيلوواط بموصل CCS2، تشغّله الشركة المتحدة للتنمية (UDC) في ميدينا سنترال. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل منطقة ميدينا سنترال.",
-   "operator": "UDC",
-   "pricing": "check-tarsheed-app",
+   "notes": "Six 180 kW fast chargers at The Pearl, opened by Audi (Q-Auto) with United Development Company in 2024 and described then as upgradable to 300 kW. An earlier January 2024 UDC launch added seven chargers island-wide. The exact bay split at Medina Centrale, plug type, hours and price are not officially confirmed; Tarsheed-app pricing is not confirmed for the Audi station, so check before you rely on it. Pin is approximate.",
+   "notesAr": "ستة شواحن سريعة بقدرة 180 كيلوواط في اللؤلؤة، افتتحتها Audi (Q-Auto) مع الشركة المتحدة للتنمية في 2024 ووُصفت حينها بأنها قابلة للترقية إلى 300 كيلوواط. وفي يناير 2024 أضافت الشركة سبعة شواحن في الجزيرة. توزيع المواقف بالضبط في ميدينا سنترال ونوع الموصل والساعات والسعر غير مؤكدة رسميًا؛ وسعر تطبيق ترشيد غير مؤكد لمحطة Audi، فتحقق قبل الاعتماد عليها. العلامة تقريبية.",
+   "operator": "UDC / Audi (Q-Auto)",
+   "plugCount": 6,
+   "plugUnverified": true,
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "the-pearl-medina-centrale",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -237,13 +241,15 @@
     "ar": "مترو جامعة قطر – مواقف السيارات",
     "en": "Qatar University Metro Park & Ride"
    },
-   "notes": "150 kW DC fast charging at the metro park-and-ride. Pin is approximate — the chargers are in the station car park.",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 150 كيلوواط في مواقف السيارات التابعة لمحطة المترو. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المحطة.",
+   "notes": "Charging at the Qatar University metro park-and-ride is listed by Marhaba (December 2026), but the 150 kW rating and CCS2 plug in directories were found in no official source on 24 December 2026, so treat power and plug as unverified and check the Tarsheed app. Metro hours are not charger hours. Pin marks the station car park.",
+   "notesAr": "الشحن في مواقف مترو جامعة قطر مدرج لدى مرحبا (ديسمبر 2026)، لكن قدرة 150 كيلوواط وموصل CCS2 في الأدلة لم نجدهما في مصدر رسمي في 24 ديسمبر 2026، فعامل القدرة والموصل كغير مؤكدين وتحقق من تطبيق ترشيد. ساعات المترو ليست ساعات الشاحن. العلامة تشير إلى موقف المحطة.",
    "operator": "Kahramaa / Tarsheed",
+   "plugUnverified": true,
+   "powerUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "qatar-university-metro-park-ride",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -298,19 +304,21 @@
     "ar": "بوليفارد لوسيل",
     "en": "Lusail Boulevard"
    },
-   "notes": "100 kW DC fast charging on Lusail Boulevard.",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في بوليفارد لوسيل.",
+   "notes": "No official source found on 24 December 2026 confirms a charger on Lusail Boulevard or a 100 kW rating; Lusail City promoted EV stations elsewhere in the city in September 2026 and Marhaba lists Marina Promenade and Crescent Park, not the Boulevard. Treat this listing, its power and plug as unverified and check the Tarsheed app before driving there. Lusail customer service: 800 8088.",
+   "notesAr": "لم نجد في 24 ديسمبر 2026 مصدرًا رسميًا يؤكد شاحنًا في بوليفارد لوسيل أو قدرة 100 كيلوواط؛ روّجت مدينة لوسيل لمحطات شحن في أماكن أخرى بالمدينة في سبتمبر 2026، وتدرج مرحبا ممشى المرسى وحديقة الهلال لا البوليفارد. عامل هذه المحطة وقدرتها وموصلها كغير مؤكدة وتحقق من تطبيق ترشيد قبل القيادة إليها. خدمة عملاء لوسيل: 800 8088.",
    "operator": "Kahramaa / Tarsheed",
+   "plugUnverified": true,
+   "powerUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "lusail-boulevard",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
    },
    "sourceUrl": "/about/#data",
-   "status": "listed"
+   "status": "unverified"
   },
   {
    "address": "General Directorate of Traffic, Madinat Khalifa, Doha, Qatar",
@@ -321,7 +329,7 @@
    "areaTag": "public",
    "connectors": [
     {
-     "count": null,
+     "count": 2,
      "kw": 100,
      "type": "CCS2"
     }
@@ -359,13 +367,15 @@
     "ar": "الإدارة العامة للمرور – مدينة خليفة",
     "en": "General Directorate of Traffic — Madinat Khalifa"
    },
-   "notes": "100 kW DC fast charging at the Traffic Department.",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 100 كيلوواط في الإدارة العامة للمرور.",
+   "notes": "100 kW DC fast charging at the Traffic Department, inaugurated by Kahramaa with the Ministry of Interior in August 2023 and able to charge two vehicles at the same time. Plug type is not stated in the official reports we found, and gate/public access is not confirmed, so check the Tarsheed app and expect a security-controlled site.",
+   "notesAr": "شحن سريع DC بقدرة 100 كيلوواط في الإدارة العامة للمرور، افتتحته كهرماء مع وزارة الداخلية في أغسطس 2023 ويشحن سيارتين في الوقت نفسه. نوع الموصل غير مذكور في التقارير الرسمية التي وجدناها، والدخول العام عبر البوابة غير مؤكد، فتحقق من تطبيق ترشيد وتوقع موقعًا خاضعًا للأمن.",
    "operator": "Kahramaa / Tarsheed",
+   "plugCount": 2,
+   "plugUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "general-directorate-traffic-madinat-khalifa",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -381,9 +391,14 @@
    "areaTag": "public",
    "connectors": [
     {
-     "count": null,
+     "count": 1,
      "kw": 100,
-     "type": "CCS2"
+     "type": "Combo (CCS)"
+    },
+    {
+     "count": 1,
+     "kw": 100,
+     "type": "CHAdeMO"
     }
    ],
    "coordsApproximate": true,
@@ -397,7 +412,7 @@
     "hours": null,
     "parking": "Parking at the Kahramaa Mesaimeer complex (solar PV area covers a row of 24 car spaces)",
     "payment": "Tarsheed Smart EV Charging app (electronic payment in app)",
-    "phone": "991",
+    "phone": "991 / WhatsApp 3030 3991",
     "toilets": null,
     "website": "https://km.qa/Tarsheed/Pages/TarsheedDetails.aspx?ItemID=7",
     "wheelchair": null,
@@ -419,19 +434,20 @@
     "ar": "محطة كهرماء للطاقة الشمسية – مسيمير",
     "en": "Kahramaa Solar PV Station — Mesaimeer"
    },
-   "notes": "60–100 kW DC charging from a solar station: 216 PV panels (72 kW peak) with 170 kWh battery storage. Pin is approximate — the station is in the Mesaimeer complex.",
-   "notesAr": "شحن بالتيار المستمر بقدرة تتراوح بين 60 و100 كيلوواط من محطة تعمل بالطاقة الشمسية: 216 لوحًا كهروضوئيًا (بقدرة قصوى 72 كيلوواط) مع بطارية تخزين بسعة 170 كيلوواط/ساعة. موقع العلامة على الخريطة تقريبي — تقع المحطة داخل مجمع مسيمير.",
+   "notes": "Solar charging station opened in November 2019: two connections, Combo and CHAdeMO, up to 100 kW, with 216 panels (72 kW peak) and 170 kWh battery storage. One launch report said it was established for use inside the Kahramaa complex, so public access is doubtful and we have downgraded it to unverified; Marhaba lists 'Kahramaa Abu Hamour' instead, which may or may not be the same complex. Do not rely on it without checking. Kahramaa: 991, WhatsApp 3030 3991.",
+   "notesAr": "محطة شحن بالطاقة الشمسية افتُتحت في نوفمبر 2019: وصلتان Combo وCHAdeMO بقدرة تصل إلى 100 كيلوواط، مع 216 لوحًا (72 كيلوواط ذروة) وبطارية 170 كيلوواط/ساعة. قال أحد تقارير الافتتاح إنها أُنشئت للاستخدام داخل مجمع كهرماء، فالدخول العام مشكوك فيه وخفّضنا حالتها إلى غير مؤكدة؛ وتدرج مرحبا «كهرماء أبو هامور» بدلًا منها، وقد تكون المجمع نفسه أو لا. لا تعتمد عليها دون تحقق. كهرماء: 991، واتساب 3030 3991.",
    "operator": "Kahramaa / Tarsheed",
+   "plugCount": 2,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "kahramaa-solar-pv-mesaimeer",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
    },
    "sourceUrl": "/about/#data",
-   "status": "listed"
+   "status": "unverified"
   },
   {
    "address": "Msheireb Downtown Doha, Doha, Qatar",
@@ -482,13 +498,16 @@
     "ar": "مشيرب قلب الدوحة",
     "en": "Msheireb Downtown Doha"
    },
-   "notes": "60 kW DC fast charging in Msheireb Downtown Doha.",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في مشيرب قلب الدوحة.",
+   "notes": "Charging in Msheireb Downtown Doha is confirmed, and Msheireb Downtown Doha reported four EV charging stations around its hotel, basement and Al Khail Street parking in September 2023. The 60 kW rating and CCS2 plug were found in no official source on 24 December 2026, so treat power and plug as unverified and check the Tarsheed app for the exact bay.",
+   "notesAr": "الشحن في مشيرب قلب الدوحة مؤكد، وأفادت مشيرب في سبتمبر 2023 بوجود أربع محطات شحن حول مواقف الفندق والقبو وشارع الخيل. قدرة 60 كيلوواط وموصل CCS2 لم نجدهما في مصدر رسمي في 24 ديسمبر 2026، فعامل القدرة والموصل كغير مؤكدين وتحقق من تطبيق ترشيد لموقف الشاحن بالضبط.",
    "operator": "Kahramaa / Tarsheed",
+   "plugCount": 4,
+   "plugUnverified": true,
+   "powerUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "msheireb-downtown-doha",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -543,19 +562,21 @@
     "ar": "بلاس فاندوم – لوسيل",
     "en": "Place Vendôme Mall — Lusail"
    },
-   "notes": "60 kW DC fast charging at Place Vendôme Mall. Pin is approximate — the chargers are in the mall car park.",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 60 كيلوواط في بلاس فاندوم. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
+   "notes": "No source found on 24 December 2026 confirms a charger at Place Vendôme Mall; it is not in Marhaba's December 2026 mall list (Doha Festival City, Ezdan Mall Al Wakra and Mall of Qatar). The 60 kW rating and CCS2 plug are unverified, so check the Tarsheed app before relying on this listing.",
+   "notesAr": "لم نجد في 24 ديسمبر 2026 مصدرًا يؤكد شاحنًا في بلاس فاندوم؛ فهو غير موجود في قائمة مولات مرحبا لديسمبر 2026 (دوحة فيستيفال سيتي وإزدان مول الوكرة وقطر مول). قدرة 60 كيلوواط وموصل CCS2 غير مؤكدين، فتحقق من تطبيق ترشيد قبل الاعتماد على هذه المحطة.",
    "operator": "Kahramaa / Tarsheed",
+   "plugUnverified": true,
+   "powerUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "place-vendome-mall-lusail",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
    },
    "sourceUrl": "/about/#data",
-   "status": "listed"
+   "status": "unverified"
   },
   {
    "address": "Souq Waqif Car Park, Doha, Qatar",
@@ -605,13 +626,15 @@
     "ar": "موقف سيارات سوق واقف",
     "en": "Souq Waqif Car Park"
    },
-   "notes": "50 kW DC fast charging at the Souq Waqif car park.",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في مواقف سيارات سوق واقف.",
+   "notes": "Charging at Souq Waqif is confirmed by Marhaba's December 2026 guide. The 50 kW rating, CCS2 plug and plug count were found in no official source, so treat them as unverified and check the Tarsheed app.",
+   "notesAr": "الشحن في سوق واقف مؤكد في دليل مرحبا لديسمبر 2026. قدرة 50 كيلوواط وموصل CCS2 وعدد المنافذ لم نجدها في مصدر رسمي، فعاملها كغير مؤكدة وتحقق من تطبيق ترشيد.",
    "operator": "Kahramaa / Tarsheed",
+   "plugUnverified": true,
+   "powerUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "souq-waqif-car-park",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -658,7 +681,7 @@
     "https://marhaba.qa/kahramaa-mcit-launch-tarsheed-smart-ev-charging-platform/"
    ],
    "fieldVisit": null,
-   "hours": "24/7",
+   "hours": null,
    "id": "hamad-international-airport-east-car-park",
    "lat": 25.2749,
    "lng": 51.6125,
@@ -667,13 +690,15 @@
     "ar": "مطار حمد الدولي – مواقف السيارات الشرقية",
     "en": "Hamad International Airport — East Car Park"
    },
-   "notes": "50 kW DC, serves 2 cars at a time — about 125 km of range in 30 minutes. Opened January 2026. Pin is approximate — the chargers are in the East Car Park.",
-   "notesAr": "شحن بالتيار المستمر بقدرة 50 كيلوواط، يخدم سيارتين في الوقت نفسه — ويمنح مدى قيادة يقارب 125 كيلومترًا في 30 دقيقة. افتُتحت المحطة في يناير 2026. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف السيارات الشرقية.",
+   "notes": "Ground level, East car park. Hamad International Airport's own press release of 18 January 2026 confirms up to 50 kW, two vehicles at the same time, about 125 km of range in 30 minutes, via the Tarsheed app. Plug type is not stated, so CCS2 is an assumption, and charger access hours are not stated (the airport itself is open around the clock). Parking charges are separate; check before you travel.",
+   "notesAr": "الطابق الأرضي، المواقف الشرقية. يؤكد بيان مطار حمد الدولي في 18 يناير 2026 قدرة تصل إلى 50 كيلوواط وسيارتين في الوقت نفسه ونحو 125 كم مدى في 30 دقيقة عبر تطبيق ترشيد. نوع الموصل غير مذكور، فموصل CCS2 افتراض، وساعات دخول الشاحن غير مذكورة (المطار نفسه مفتوح على مدار الساعة). رسوم المواقف منفصلة؛ تحقق قبل السفر.",
    "operator": "Kahramaa / Tarsheed",
+   "plugCount": 2,
+   "plugUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "hamad-international-airport-east-car-park",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -728,13 +753,15 @@
     "ar": "مترو لقطيفية",
     "en": "Legtaifiya Metro Station"
    },
-   "notes": "50 kW DC fast charging at Legtaifiya Metro Station. Drivers on PlugShare rate this one 10/10 (19 check-ins).",
-   "notesAr": "شحن سريع بالتيار المستمر بقدرة 50 كيلوواط في محطة مترو لقطيفية. يمنحها السائقون على PlugShare تقييم 10/10 (19 تسجيل وصول).",
+   "notes": "Marhaba says most Doha Metro stations with parking have charging, but the 50 kW rating, CCS2 plug and count here were found in no official source on 24 December 2026, so treat them as unverified. Driver check-ins have rated it highly in the past; that is not a live status. Metro hours are not charger hours; check the Tarsheed app.",
+   "notesAr": "تقول مرحبا إن معظم محطات مترو الدوحة ذات المواقف فيها شحن، لكن قدرة 50 كيلوواط وموصل CCS2 والعدد هنا لم نجدها في مصدر رسمي في 24 ديسمبر 2026، فعاملها كغير مؤكدة. قيّمها السائقون عاليًا في السابق؛ وهذا ليس حالة مباشرة. ساعات المترو ليست ساعات الشاحن؛ تحقق من تطبيق ترشيد.",
    "operator": "Kahramaa / Tarsheed",
+   "plugUnverified": true,
+   "powerUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "legtaifiya-metro-station",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -750,13 +777,7 @@
     "Restrooms"
    ],
    "areaTag": "mall",
-   "connectors": [
-    {
-     "count": null,
-     "kw": 22,
-     "type": "Type 2"
-    }
-   ],
+   "connectors": [],
    "coordsApproximate": true,
    "district": "Doha Festival City",
    "districtAr": "دوحة فيستيفال سيتي",
@@ -786,18 +807,20 @@
    "id": "doha-festival-city-kahramaa",
    "lat": 25.385,
    "lng": 51.453,
-   "maxKw": 22,
+   "maxKw": 50,
    "name": {
     "ar": "دوحة فيستيفال سيتي – شواحن كهرماء",
     "en": "Doha Festival City — Kahramaa Chargers"
    },
-   "notes": "22 kW Type 2 AC charging. The mall's first phase (December 2022) had 23 stations across 46 parking positions. Pin is approximate — the chargers are in the mall car park.",
-   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2. ضمت المرحلة الأولى في المجمع التجاري (ديسمبر 2022) 23 محطة موزعة على 46 موقفًا للسيارات. موقع العلامة على الخريطة تقريبي — توجد الشواحن في مواقف سيارات المجمع التجاري.",
+   "notes": "23 Unity50 charging stations serving 46 parking bays, up to 50 kW, launched with Kahramaa/Tarsheed in December 2022 and described at launch as complimentary; Gulf Times still reported 23 stations serving 46 cars in November 2026. Locations reported at launch: Lower Ground near Monoprix and Sacoor Brothers, and first floor near the VIP valet, Harvey Nichols and VOX. Plug type was not stated in the launch releases, and current price terms are not confirmed, so check the Tarsheed app. This corrects our earlier 22 kW Type 2 listing.",
+   "notesAr": "23 محطة شحن Unity50 تخدم 46 موقفًا بقدرة تصل إلى 50 كيلوواط، أُطلقت مع كهرماء وترشيد في ديسمبر 2022 ووُصفت عند الإطلاق بأنها مجانية؛ وما تزال Gulf Times تذكر في نوفمبر 2026 وجود 23 محطة تخدم 46 سيارة. المواقع المذكورة عند الإطلاق: الطابق الأرضي السفلي قرب مونوبري وساكور براذرز، والطابق الأول قرب خدمة صف السيارات VIP وهارفي نيكولز وVOX. نوع الموصل غير مذكور في بيانات الإطلاق وشروط السعر الحالية غير مؤكدة، فتحقق من تطبيق ترشيد. هذا يصحح إدراجنا السابق بقدرة 22 كيلوواط Type 2.",
    "operator": "Kahramaa / Tarsheed",
-   "pricing": "check-tarsheed-app",
+   "plugCount": 46,
+   "plugUnverified": true,
+   "pricing": "complimentary-reported",
    "reportedKw": null,
    "slug": "doha-festival-city-kahramaa",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -852,13 +875,15 @@
     "ar": "حديقة الهلال – لوسيل",
     "en": "Crescent Park — Lusail"
    },
-   "notes": "22 kW Type 2 AC charging at Crescent Park, Lusail.",
-   "notesAr": "شحن بالتيار المتردد بقدرة 22 كيلوواط بموصل Type 2 في حديقة الهلال بلوسيل.",
+   "notes": "Charging at Crescent Park is listed by Marhaba in December 2026. The 22 kW rating, Type 2 plug and count were found in no official source, so treat them as unverified. Park hours conflict between listings (Marhaba's parks guide says open 24/7 with 530 parking spaces; others give daytime hours), so check before a late trip. Park phone 4497 7770; Lusail customer service 800 8088.",
+   "notesAr": "الشحن في حديقة الهلال مدرج لدى مرحبا في ديسمبر 2026. قدرة 22 كيلوواط وموصل Type 2 والعدد لم نجدها في مصدر رسمي، فعاملها كغير مؤكدة. ساعات الحديقة متضاربة بين القوائم (دليل حدائق مرحبا يقول مفتوحة على مدار الساعة مع 530 موقفًا؛ وغيره يعطي ساعات نهارية)، فتحقق قبل رحلة متأخرة. هاتف الحديقة 4497 7770؛ خدمة عملاء لوسيل 800 8088.",
    "operator": "Kahramaa / Tarsheed",
+   "plugUnverified": true,
+   "powerUnverified": true,
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "crescent-park-lusail",
-   "sourceChecked": "2026-11-28",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مصادر عامة — انظر كيف نتحقق",
     "en": "Public sources — see how we verify"
@@ -912,13 +937,13 @@
     "ar": "وقود بو سمرة – طريق سلوى",
     "en": "WOQOD Bu Samra — Salwa Road"
    },
-   "notes": "150 kW CCS2 fast charging, 2 plugs, at the WOQOD station near Bu Samra on the Salwa Road corridor toward the Saudi border, well outside Doha. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
-   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود قرب بو سمرة على طريق سلوى باتجاه الحدود السعودية، بعيدًا عن الدوحة. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
-   "operator": "WOQOD",
-   "pricing": "variable",
+   "notes": "150 kW CCS2 fast charging, 2 plugs, at the WOQOD station near Bu Samra on the Salwa Road toward the Saudi border, from an Open Charge Map record last verified in September 2023, so treat power, plug and count as stale until rechecked. Kahramaa said installation started at Bu Samra under its November 2022 WOQOD agreement, and WOQOD Charge now runs chargers at 19 petrol stations with Kahramaa/Tarsheed. Price is not published; check the operator app. WOQOD customer service 40217777 / 8003835.",
+   "notesAr": "شحن سريع CCS2 بقدرة 150 كيلوواط ومنفذان في محطة وقود قرب بو سمرة على طريق سلوى باتجاه الحدود السعودية، من سجل Open Charge Map آخر تحقق منه في سبتمبر 2023، فعامل القدرة والموصل والعدد كقديمة حتى إعادة التحقق. قالت كهرماء إن التركيب بدأ في بو سمرة ضمن اتفاقها مع وقود في نوفمبر 2022، وتدير وقود الآن شواحن في 19 محطة وقود مع كهرماء وترشيد. السعر غير منشور؛ تحقق من تطبيق المشغل. خدمة عملاء وقود 40217777 / 8003835.",
+   "operator": "WOQOD Charge / Kahramaa",
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "woqod-bu-samra-salwa-road",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "Open Charge Map، نقطة 274345 (آخر تحقق سبتمبر 2023)",
     "en": "Open Charge Map POI 274345 (last verified Sep 2023)"
@@ -948,7 +973,7 @@
     "covered": null,
     "email": "customerservice@woqod.com.qa",
     "food": true,
-    "hours": null,
+    "hours": "Station open 24 hours",
     "parking": true,
     "payment": "Cash, debit/credit card and WOQODe tag at the station; EV charging payment to confirm on site or in the WOQOD app",
     "phone": "40217777/8003835",
@@ -963,7 +988,7 @@
     "https://www.openstreetmap.org/way/1122887917"
    ],
    "fieldVisit": null,
-   "hours": null,
+   "hours": "24/7",
    "id": "woqod-sawda-natheel-salwa-road",
    "lat": 24.961125,
    "lng": 51.006093,
@@ -972,13 +997,13 @@
     "ar": "وقود سودا نثيل – طريق سلوى",
     "en": "WOQOD Sawda Natheel — Salwa Road"
    },
-   "notes": "150 kW CCS2 fast charging, 2 plugs, at the WOQOD Sawda Natheel station on the Salwa Road corridor between Doha and the Saudi border. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
-   "notesAr": "شحن سريع بقدرة 150 كيلوواط بموصل CCS2، منفذان، في محطة وقود سودا نثيل على طريق سلوى بين الدوحة والحدود السعودية. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
-   "operator": "WOQOD",
-   "pricing": "variable",
+   "notes": "Sawda Natheel 2 is WOQOD's largest station, open 24 hours, with EV charging units installed with Kahramaa plus car wash, oil and tyre services (August 2022 opening). The 150 kW, 2-plug CCS2 detail comes only from an Open Charge Map record last verified in September 2023, so treat power and plug as stale. Price is not published; check the operator app.",
+   "notesAr": "سودا نثيل 2 هي أكبر محطات وقود وتعمل على مدار الساعة، وفيها وحدات شحن سيارات كهربائية رُكبت مع كهرماء إضافة إلى غسيل السيارات وخدمات الزيت والإطارات (افتتاح أغسطس 2022). تفاصيل 150 كيلوواط ومنفذي CCS2 تأتي فقط من سجل Open Charge Map آخر تحقق منه في سبتمبر 2023، فعامل القدرة والموصل كقديمين. السعر غير منشور؛ تحقق من تطبيق المشغل.",
+   "operator": "WOQOD Charge / Kahramaa",
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "woqod-sawda-natheel-salwa-road",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "Open Charge Map، نقطة 274344 (آخر تحقق سبتمبر 2023)",
     "en": "Open Charge Map POI 274344 (last verified Sep 2023)"
@@ -1046,10 +1071,10 @@
    "notes": "50 kW CCS2, 50 kW CHAdeMO and 22 kW Type 2, one plug each, in the Monoprix P3 car park at Darb Al Andalus. One of the few CHAdeMO plugs we track in Qatar. Source: Open Charge Map record, last verified September 2023, so treat status as not freshly confirmed and check before relying on it.",
    "notesAr": "شحن بقدرة 50 كيلوواط بموصل CCS2 و50 كيلوواط بموصل CHAdeMO و22 كيلوواط بموصل Type 2، منفذ واحد لكل منها، في مواقف مونوبري P3 في درب الأندلس. من منافذ CHAdeMO القليلة التي نتابعها في قطر. المصدر: سجل Open Charge Map، آخر تحقق منه في سبتمبر 2023، لذا عامل الحالة كغير مؤكدة حديثًا وتحقق قبل الاعتماد عليها.",
    "operator": "Operator not confirmed",
-   "pricing": "variable",
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "darb-al-andalus-monoprix-parking",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "Open Charge Map، نقطة 274343 (آخر تحقق سبتمبر 2023)",
     "en": "Open Charge Map POI 274343 (last verified Sep 2023)"
@@ -1072,10 +1097,10 @@
    "districtAr": "الريان",
    "facilities": {
     "accessNotes": "Charger in B1 parking, Red Zone.",
-    "email": "info@mallofqatar.com",
+    "email": "info@mallofqatar.com.qa",
     "food": true,
-    "hours": "Mall: Sun-Wed 10:00-22:00, Thu-Fri 10:00-00:00, Sat 10:00-23:00",
-    "parking": "7,000 spaces including underground",
+    "hours": "Mall: Sun-Wed 10:00-22:00, Thu-Fri 10:00-00:00, Sat 10:00-23:00; closed Friday 11:30-13:00 for Jumu'ah prayers",
+    "parking": "Large mall car parks (official pages conflict: 7,000 vs 18,000 spaces, so we do not publish a number)",
     "phone": "+974 4034 6000",
     "toilets": true,
     "website": "https://www.mallofqatar.com.qa/en/services",
@@ -1097,13 +1122,13 @@
     "ar": "قطر مول",
     "en": "Mall of Qatar"
    },
-   "notes": "EV charging in B1 parking, Red Zone, in partnership with Kahramaa, per the mall's official services page. Power, connectors and plug count are not published, so check the Tarsheed app before you go.",
-   "notesAr": "شحن السيارات الكهربائية في مواقف الطابق B1، المنطقة الحمراء، بالشراكة مع كهرماء، حسب صفحة خدمات المول الرسمية. القدرة والموصلات وعدد المنافذ غير منشورة، فتحقق من تطبيق ترشيد قبل الذهاب.",
+   "notes": "EV charging in B1 parking, Red Zone, in partnership with Kahramaa, confirmed on the mall's official services page and listed by Marhaba in December 2026. Power, plug type and plug count are not published, so check the Tarsheed app. The mall closes on Friday 11:30-13:00 for Jumu'ah prayers. Official mall pages conflict on parking capacity (7,000 vs 18,000 spaces), so we do not publish a parking number.",
+   "notesAr": "شحن السيارات الكهربائية في مواقف B1، المنطقة الحمراء، بالشراكة مع كهرماء، مؤكد في صفحة خدمات المول الرسمية ومدرج لدى مرحبا في ديسمبر 2026. القدرة ونوع الموصل وعدد المنافذ غير منشورة، فتحقق من تطبيق ترشيد. يغلق المول يوم الجمعة 11:30-13:00 لصلاة الجمعة. صفحات المول الرسمية متضاربة حول سعة المواقف (7,000 مقابل 18,000 موقف)، فلا ننشر رقمًا للمواقف.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "mall-of-qatar",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026) والموقع الرسمي لقطر مول",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026) and Mall of Qatar official site"
@@ -1127,7 +1152,7 @@
     "accessNotes": "Mall car park; exact charger bay not confirmed.",
     "food": true,
     "parking": true,
-    "phone": "+974 4433 4545",
+    "phone": "+974 4433 4141 (mall); +974 4433 4545 (leasing)",
     "website": "https://wakra.ezdanmall.qa/"
    },
    "facilitiesSource": "https://wakra.ezdanmall.qa/",
@@ -1151,7 +1176,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "ezdan-mall-al-wakra",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ إعلان وكالة الأنباء القطرية عن المرحلة الأولى 2018",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); QNA Phase 1 announcement 2018"
@@ -1201,7 +1226,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "qatar-national-library",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "إعلان كهرماء، سبتمبر 2021؛ مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
     "en": "Kahramaa announcement, Sep 2021; Listed in Marhaba's EV guide (updated 16 Dec 2026)"
@@ -1248,7 +1273,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "qatar-science-technology-park",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ إعلان وكالة الأنباء القطرية عن المرحلة الأولى 2018",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); QNA Phase 1 announcement 2018"
@@ -1293,7 +1318,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "qatar-scientific-club",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقرير غلف تايمز عن الافتتاح 2019",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times inauguration report 2019"
@@ -1341,10 +1366,10 @@
    "notes": "Listed by Marhaba's Dec 2026 EV guide; no second source confirming the charger was found, so power, connectors and operator are not confirmed. The centre is a women-only space.",
    "notesAr": "مدرجة في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026؛ لم نجد مصدرًا ثانيًا يؤكد الشاحن، لذا القدرة والموصلات والمشغل غير مؤكدة. المركز مخصص للنساء.",
    "operator": "Operator not confirmed",
-   "pricing": "variable",
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "al-mujadilah-center-mosque",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
@@ -1391,7 +1416,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "qatar-foundation-headquarters",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ إعلان وكالة الأنباء القطرية عن المرحلة الأولى 2018",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); QNA Phase 1 announcement 2018"
@@ -1430,13 +1455,13 @@
     "ar": "كورنيش الدوحة — منطقة حديقة متحف الفن الإسلامي",
     "en": "Doha Corniche — MIA Park area"
    },
-   "notes": "Marhaba lists Doha Corniche charging; the exact spot is not pinned in any source we found, so this pin marks the MIA Park end of the Corniche approximately. Check the Tarsheed app for the live charger location.",
-   "notesAr": "يذكر دليل مرحبا وجود شحن على كورنيش الدوحة؛ الموقع الدقيق غير محدد في أي مصدر وجدناه، لذا تشير هذه العلامة تقريبًا إلى طرف حديقة متحف الفن الإسلامي من الكورنيش. تحقق من تطبيق ترشيد لموقع الشاحن المباشر.",
+   "notes": "Marhaba lists Doha Corniche charging; the exact spot is not pinned in any source we found, so this pin marks the MIA Park end of the Corniche approximately. Check the Tarsheed app for the live charger location. Possible duplicate: Marhaba lists both Doha Corniche and Museum of Islamic Art charging, and they may be one charger counted twice; we keep both pages labelled until a Tarsheed-app pin check settles it, so do not count them as two confirmed chargers.",
+   "notesAr": "يذكر دليل مرحبا وجود شحن على كورنيش الدوحة؛ الموقع الدقيق غير محدد في أي مصدر وجدناه، لذا تشير هذه العلامة تقريبًا إلى طرف حديقة متحف الفن الإسلامي من الكورنيش. تحقق من تطبيق ترشيد لموقع الشاحن المباشر. احتمال تكرار: تدرج مرحبا شحن كورنيش الدوحة ومتحف الفن الإسلامي معًا، وقد يكونان شاحنًا واحدًا محسوبًا مرتين؛ نبقي الصفحتين موسومتين حتى يحسم التحقق من علامة تطبيق ترشيد الأمر، فلا تحسبهما شاحنين مؤكدين.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "doha-corniche-mia-park",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
@@ -1486,7 +1511,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "fire-station-museum",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "إعلان كهرماء، سبتمبر 2021؛ مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
     "en": "Kahramaa announcement, Sep 2021; Listed in Marhaba's EV guide (updated 16 Dec 2026)"
@@ -1533,7 +1558,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "lusail-marina-promenade",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
@@ -1576,13 +1601,13 @@
     "ar": "متحف الفن الإسلامي",
     "en": "Museum of Islamic Art"
    },
-   "notes": "Listed by Marhaba's Dec 2026 EV guide. Operator, power and connectors are not confirmed; the pin marks the museum, not an exact charger bay.",
-   "notesAr": "مدرج في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026. المشغل والقدرة والموصلات غير مؤكدة؛ تشير العلامة إلى المتحف لا إلى موقف شاحن دقيق.",
+   "notes": "Listed by Marhaba's Dec 2026 EV guide. Operator, power and connectors are not confirmed; the pin marks the museum, not an exact charger bay. Possible duplicate: Marhaba lists both Doha Corniche and Museum of Islamic Art charging, and they may be one charger counted twice; we keep both pages labelled until a Tarsheed-app pin check settles it, so do not count them as two confirmed chargers.",
+   "notesAr": "مدرج في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026. المشغل والقدرة والموصلات غير مؤكدة؛ تشير العلامة إلى المتحف لا إلى موقف شاحن دقيق. احتمال تكرار: تدرج مرحبا شحن كورنيش الدوحة ومتحف الفن الإسلامي معًا، وقد يكونان شاحنًا واحدًا محسوبًا مرتين؛ نبقي الصفحتين موسومتين حتى يحسم التحقق من علامة تطبيق ترشيد الأمر، فلا تحسبهما شاحنين مؤكدين.",
    "operator": "Operator not confirmed",
-   "pricing": "variable",
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "museum-of-islamic-art",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"
@@ -1626,7 +1651,7 @@
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "alfardan-towers-al-dafna",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقارير غلف تايمز عن المرحلة الأولى",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times Phase 1 reports"
@@ -1665,13 +1690,13 @@
     "ar": "حديقة كهرماء للتوعية",
     "en": "Kahramaa Awareness Park"
    },
-   "notes": "Qatar's first public EV charging station, launched February 2018, still listed by Marhaba in Dec 2026. Driver reports describe slow AC charging; power and connectors are not officially confirmed.",
-   "notesAr": "أول محطة شحن عامة للسيارات الكهربائية في قطر، أُطلقت في فبراير 2018، وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. تصف تقارير السائقين شحنًا بطيئًا بالتيار المتردد؛ القدرة والموصلات غير مؤكدة رسميًا.",
+   "notes": "Qatar's first public EV charging station, launched February 2018, still listed by Marhaba in Dec 2026. Driver reports describe slow AC charging; power and connectors are not officially confirmed. Kahramaa: 991, WhatsApp 3030 3991.",
+   "notesAr": "أول محطة شحن عامة للسيارات الكهربائية في قطر، أُطلقت في فبراير 2018، وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. تصف تقارير السائقين شحنًا بطيئًا بالتيار المتردد؛ القدرة والموصلات غير مؤكدة رسميًا. كهرماء: 991، واتساب 3030 3991.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "kahramaa-awareness-park",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقرير غلف تايمز عن الإطلاق 2018",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times launch report 2018"
@@ -1692,9 +1717,9 @@
    "districtAr": "الخليج الغربي",
    "facilities": {
     "accessNotes": "Headquarters building; driver listings say employee-only access.",
-    "email": "contactus@km.qa",
+    "email": "customercare@km.qa",
     "parking": true,
-    "phone": "+974 4484 5555",
+    "phone": "991 / WhatsApp 3030 3991",
     "website": "https://www.km.qa/"
    },
    "facilitiesSource": "https://www.km.qa/",
@@ -1713,13 +1738,13 @@
     "ar": "المبنى الرئيسي لكهرماء",
     "en": "Kahramaa Main Building"
    },
-   "notes": "Phase 1 Kahramaa/Tarsheed station at headquarters, reported functional in 2019 and still listed by Marhaba in Dec 2026. Driver listings say employee-only access, so do not rely on it as a public charger.",
-   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى عند المقر الرئيسي، أُبلغ أنها تعمل عام 2019 وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. تقول قوائم السائقين إن الوصول للموظفين فقط، فلا تعتمد عليها كشاحن عام.",
+   "notes": "Phase 1 Kahramaa/Tarsheed station at headquarters, reported functional in 2019 and still listed by Marhaba in Dec 2026. Driver listings say employee-only access, so do not rely on it as a public charger. Kahramaa: 991, WhatsApp 3030 3991.",
+   "notesAr": "محطة كهرماء وترشيد من المرحلة الأولى عند المقر الرئيسي، أُبلغ أنها تعمل عام 2019 وما تزال مدرجة في دليل مرحبا في ديسمبر 2026. تقول قوائم السائقين إن الوصول للموظفين فقط، فلا تعتمد عليها كشاحن عام. كهرماء: 991، واتساب 3030 3991.",
    "operator": "Kahramaa / Tarsheed",
    "pricing": "check-tarsheed-app",
    "reportedKw": null,
    "slug": "kahramaa-main-building",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)؛ تقارير غلف تايمز عن المرحلة الأولى",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026); Gulf Times Phase 1 reports"
@@ -1742,7 +1767,7 @@
     "accessNotes": "Ministry headquarters; visitor charger access not confirmed.",
     "email": "info@mot.gov.qa",
     "parking": true,
-    "phone": "+974 4045 1111",
+    "phone": "+974 4045 1111; hotline 16016",
     "website": "https://www.mot.gov.qa/en/contact-us"
    },
    "facilitiesSource": "https://www.mot.gov.qa/en/contact-us",
@@ -1762,10 +1787,10 @@
    "notes": "Listed by Marhaba's Dec 2026 EV guide; no second source confirming the charger was found, so operator, power and public access are not confirmed.",
    "notesAr": "مدرجة في دليل مرحبا للسيارات الكهربائية في ديسمبر 2026؛ لم نجد مصدرًا ثانيًا يؤكد الشاحن، لذا المشغل والقدرة والوصول العام غير مؤكدة.",
    "operator": "Operator not confirmed",
-   "pricing": "variable",
+   "pricing": "check-app",
    "reportedKw": null,
    "slug": "ministry-of-transport",
-   "sourceChecked": "2026-12-20",
+   "sourceChecked": "2026-12-24",
    "sourceName": {
     "ar": "مدرجة في دليل مرحبا للسيارات الكهربائية (محدّث 16 ديسمبر 2026)",
     "en": "Listed in Marhaba's EV guide (updated 16 Dec 2026)"

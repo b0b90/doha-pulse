@@ -8,8 +8,8 @@ import type { Lang } from './site';
  * - `fieldVisit` = ISO date of our own in-person check (null until visited)
  * - `coordsApproximate` = pin is the landmark, not the exact charger bay
  */
-export type ConnectorType = 'CCS2' | 'Type 2' | 'CHAdeMO' | 'Type 1' | 'Tesla';
-export type Pricing = 'free-reported' | 'check-tarsheed-app' | 'variable';
+export type ConnectorType = 'CCS2' | 'Type 2' | 'CHAdeMO' | 'Type 1' | 'Tesla' | 'Combo (CCS)';
+export type Pricing = 'free-reported' | 'check-tarsheed-app' | 'check-app' | 'complimentary-reported';
 export type Status = 'listed' | 'unverified' | 'reported-broken';
 
 /** Venue facilities, populated only from citable official/public sources.
@@ -58,6 +58,10 @@ export interface Station {
   facilitiesSources?: string[];
   fieldVisit: string | null;
   sourceChecked: string;
+  /** Rating/plug appear in directories but in no official source found. */
+  powerUnverified?: boolean;
+  plugUnverified?: boolean;
+  plugCount?: number;
 }
 
 export const stations: Station[] = (raw as { stations: Station[] }).stations
@@ -75,7 +79,8 @@ export const STATUS: Record<Status, { en: string; ar: string; tone: 'ok' | 'warn
 export const PRICING: Record<Pricing, { en: string; ar: string }> = {
   'free-reported': { en: 'Free (reported by drivers)', ar: 'مجاني (حسب السائقين)' },
   'check-tarsheed-app': { en: 'Price shown in the Tarsheed app', ar: 'السعر في تطبيق ترشيد' },
-  variable: { en: 'Varies, check the operator app', ar: 'متغير، راجع تطبيق المشغل' },
+  'check-app': { en: 'Price not published — check the operator app', ar: 'السعر غير منشور — تحقق من تطبيق المشغل' },
+  'complimentary-reported': { en: 'Complimentary at launch (Dec 2022) — check current terms in the app', ar: 'كان مجانيًا عند الإطلاق (ديسمبر 2022) — تحقق من الشروط الحالية في التطبيق' },
 };
 
 export const AREA: Record<Station['areaTag'], { en: string; ar: string }> = {
@@ -90,8 +95,9 @@ export const AREA: Record<Station['areaTag'], { en: string; ar: string }> = {
 
 export const speedLabel = (s: Station, lang: Lang) => {
   if (s.maxKw == null) return lang === 'ar' ? 'القدرة غير مؤكدة' : 'Power not confirmed';
-  const kind = isFast(s) ? (lang === 'ar' ? 'سريع DC' : 'Fast DC') : lang === 'ar' ? 'AC' : 'AC';
-  return `${kind} · ${s.maxKw} kW`;
+  const kind = isFast(s) ? (lang === 'ar' ? 'سريع DC' : 'Fast DC') : 'AC';
+  const unverified = s.powerUnverified ? (lang === 'ar' ? ' (غير مؤكدة رسميًا)' : ' (unverified)') : '';
+  return `${kind} · ${s.maxKw} kW${unverified}`;
 };
 
 export const navigateUrl = (s: Station) =>

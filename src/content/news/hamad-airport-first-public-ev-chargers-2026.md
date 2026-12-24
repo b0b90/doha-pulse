@@ -1,7 +1,8 @@
 ---
-title: "Hamad International Airport opens its first public EV chargers"
+title: "Hamad Airport opens first public EV chargers"
 excerpt: "A 50 kW fast charger in the East car park can serve two cars at once and is linked to the Tarsheed Smart EV app."
 date: "2026-01-19"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["new-chargers"]
 cover: "/images/stations/hamad-international-airport-east-car-park.webp"
@@ -16,3 +17,7 @@ The fast charger can serve two vehicles at the same time at up to 50 kW. The air
 Charging is tied into the Tarsheed Smart EV mobile app, so drivers can find the point, check its status in real time, start or stop a session remotely and track how much electricity they used. Normal airport parking arrangements still need to be checked separately before travelling.
 
 The airport framed the chargers as part of a wider sustainability programme that already includes district-cooling optimisation and more efficient lighting, and said it plans to expand the EV charging initiative. For DohaPulse readers, this adds an airport option to a network previously centred on malls, hotels, metro car parks and public buildings.
+
+## What it means for drivers
+
+Use the [Hamad International Airport East Car Park station page](/stations/hamad-international-airport-east-car-park/) for location and price notes, the [Tarsheed app guide](/guides/tarsheed-smart-ev-app-guide/) before you travel, and the [airport and mall charging guide](/guides/ev-charging-hamad-airport-malls-hotels-doha/) for alternatives.

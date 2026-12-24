@@ -6,7 +6,7 @@ import Skyline from './Skyline.astro';
 import StationCard from './StationCard.astro';
 import ChargeNow from './ChargeNow.astro';
 import QatarMap from './QatarMap.astro';
-import { HERO_IMAGES, coverImage } from '../lib/images';
+import { HERO_IMAGES, coverImage, srcsetFor, dimsFor } from '../lib/images';
 import { getCollection } from 'astro:content';
 import { stations, isFast, fmtDate } from '../lib/stations';
 import { SITE, t, localePath, type Lang } from '../lib/site';
@@ -39,20 +39,24 @@ const ld = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
     name: SITE.name,
     alternateName: SITE.nameAr,
     url: SITE.url,
-    inLanguage: ['en', 'ar'],
+    inLanguage: lang,
+    publisher: { '@id': `${SITE.url}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${SITE.url}/stations/?q={search_term_string}`,
+      target: `${SITE.url}${ar ? '/ar' : ''}/stations/?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
     name: SITE.name,
+    alternateName: SITE.nameAr,
     url: SITE.url,
     logo: `${SITE.url}/icon-512.png`,
     email: SITE.email,
@@ -69,7 +73,7 @@ const ld = [
   <Fragment slot="top" />
   <section class="band hero">
     <div class="hero-strip" aria-hidden="true">
-      {HERO_IMAGES.map((img) => <img src={img.src} alt="" loading="eager" />)}
+      {HERO_IMAGES.map((img, i) => <img src={img.src} srcset={srcsetFor(img.src)} sizes="(max-width: 760px) 34vw, 17vw" alt="" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />)}
     </div>
     <Header lang={lang} alternate={ar ? '/' : '/ar/'} />
     <Skyline />
@@ -88,8 +92,8 @@ const ld = [
         )}
         <p class="intro">
           {ar
-            ? 'محطات شحن السيارات الكهربائية العامة في الدوحة ولوسيل والريان والوكرة وطريق سلوى: القدرة المعلنة، والموصلات، وما يمكنك فعله بالقرب منها أثناء الشحن. الدليل ينمو محطة بعد محطة.'
-            : 'Public EV charging stations in Doha, Lusail, Al Rayyan, Al Wakrah and on the Salwa Road: rated speed, connectors, price notes, and what to do nearby while you wait. The directory grows station by station.'}
+            ? 'وين أشحن سيارتي الكهربائية في قطر؟ نتابع 32 محطة عامة في الدوحة ولوسيل والريان والوكرة وطريق سلوى، وهي مجموعة مختارة من شبكة وطنية أكبر بكثير. القدرة والموصلات وملاحظات السعر، وما يمكنك فعله أثناء الشحن.'
+            : 'Where do I charge an electric car in Qatar? We track 32 public stations in Doha, Lusail, Al Rayyan, Al Wakrah and on the Salwa Road: a curated subset of a much larger national network, with rated speed, connectors and honest price notes.'}
         </p>
         <ChargeNow lang={lang} />
         <form class="search" action={p('/stations/')} method="get" role="search">
@@ -174,7 +178,7 @@ const ld = [
       <div class="ed-layout home-ed-layout">
         { guides.slice(0, 1).map((g) => { const img = coverFor(g); return (
           <a class="ed-story ed-featured" href={p(`/guides/${g.id}/` )} data-reveal>
-            {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
+            {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="(max-width: 760px) 100vw, 640px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
             <span class="ed-body">
               <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'المدونة' : 'Blog')}</span>
               <span class="ed-title">{g.data.title}</span>
@@ -186,7 +190,7 @@ const ld = [
         <div class="ed-rows">
           { guides.slice(1).map((g) => { const img = coverFor(g); return (
             <a class="ed-story ed-row" href={p(`/guides/${g.id}/` )} data-reveal>
-              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+              {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="200px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
               <span class="ed-body">
                 <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'المدونة' : 'Blog')}</span>
                 <span class="ed-title">{g.data.title}</span>
@@ -211,7 +215,7 @@ const ld = [
       <div class="ed-layout home-ed-layout">
         { news.slice(0, 1).map((g) => { const img = coverFor(g); return (
           <a class="ed-story ed-featured" href={p(`/news/${g.id}/` )} data-reveal>
-            {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="1200" height="675" /></span>}
+            {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="(max-width: 760px) 100vw, 640px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
             <span class="ed-body">
               <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'الأخبار' : 'News')}</span>
               <span class="ed-title">{g.data.title}</span>
@@ -223,7 +227,7 @@ const ld = [
         <div class="ed-rows">
           { news.slice(1).map((g) => { const img = coverFor(g); return (
             <a class="ed-story ed-row" href={p(`/news/${g.id}/` )} data-reveal>
-              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+              {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="200px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
               <span class="ed-body">
                 <span class="ed-cat">{g.data.tags[0] ?? (ar ? 'الأخبار' : 'News')}</span>
                 <span class="ed-title">{g.data.title}</span>

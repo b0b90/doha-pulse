@@ -24,7 +24,16 @@ const T = ar ? {
   lead: 'An independent guide to driving electric in Qatar. Not affiliated with Kahramaa, Tarsheed, WOQOD or any government body.',
 };
 ---
-<Base lang={lang} title={T.title} description={T.desc} alternate={ar ? '/about/' : '/ar/about/'}>
+<Base lang={lang} title={T.title} description={T.desc} alternate={ar ? '/about/' : '/ar/about/'} jsonLd={[
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: T.h1, description: T.desc,
+    url: new URL(ar ? '/ar/about/' : '/about/', SITE.url).href, inLanguage: lang,
+    about: { '@id': `${SITE.url}/#organization` } },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`,
+    name: SITE.name, alternateName: SITE.nameAr, url: SITE.url, email: SITE.email, logo: `${SITE.url}/icon-512.png` },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ar ? 'الرئيسية' : 'Home', item: new URL(ar ? '/ar/' : '/', SITE.url).href },
+    { '@type': 'ListItem', position: 2, name: T.h1, item: new URL(ar ? '/ar/about/' : '/about/', SITE.url).href } ] },
+]}>
   <section class="band intro"><div class="wrap"><h1>{T.h1}</h1><p class="lead">{T.lead}</p></div></section>
   <div class="wrap"><article class="prose">
     {ar ? (

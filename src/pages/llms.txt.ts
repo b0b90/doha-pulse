@@ -5,6 +5,7 @@ import { SITE } from '../lib/site';
 
 export async function GET() {
   const guides = await getCollection('guides');
+  const news = await getCollection('news');
   const lines = [
     `# ${SITE.name}`,
     '',
@@ -16,7 +17,7 @@ export async function GET() {
     '',
     `- [All EV charging stations in Qatar](${SITE.url}/stations/): ${stations.length} public sites`,
     `- [Arabic station directory](${SITE.url}/ar/stations/)`,
-    ...stations.map((s) => `- [${s.name.en}](${SITE.url}/stations/${s.slug}/): ${s.district}, ${s.maxKw ?? '?'} kW ${s.connectors.map((c) => c.type).join('/')}, ${PRICING[s.pricing].en.toLowerCase()}`),
+    ...stations.map((s) => `- [${s.name.en}](${SITE.url}/stations/${s.slug}/): ${s.district}, ${s.maxKw ? `${s.maxKw} kW${s.powerUnverified ? ' (unverified)' : ''}` : 'power unconfirmed'} ${s.connectors.map((c) => c.type).join('/') || 'plug unconfirmed'}, ${PRICING[s.pricing].en.toLowerCase()}, sources checked ${s.sourceChecked}`),
     '',
     '## Browse by area and type',
     '',
@@ -25,6 +26,10 @@ export async function GET() {
     '## Guides',
     '',
     ...guides.map((g) => `- [${g.data.title}](${SITE.url}/guides/${g.id}/): ${g.data.excerpt}`),
+    '',
+    '## News',
+    '',
+    ...news.map((g) => `- [${g.data.title}](${SITE.url}/news/${g.id}/): ${g.data.excerpt}`),
     '',
     '## Tools',
     '',

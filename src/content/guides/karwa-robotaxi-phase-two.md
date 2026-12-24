@@ -1,10 +1,12 @@
 ---
-title: "Doha's robotaxis enter phase two: what the trial actually is"
-excerpt: "Two Level-4 electric robotaxis are now running supervised trial routes along the Corniche, Souq Waqif and West Bay. Here is what phase two of Qatar's robotaxi trial really means — and what it is not."
+cover: "msheireb-downtown-doha"
+title: "Doha robotaxis phase two: what the trial is"
+excerpt: "Two Level-4 electric robotaxis run supervised trial routes on the Corniche, Souq Waqif and West Bay. What phase two means, and what it is not."
 date: "2026-11-28"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["robotaxi", "self-driving", "karwa"]
-coverAlt: "A self-driving electric taxi on the Doha Corniche"
+coverAlt: "Msheireb Downtown Doha tram at night"
 faq:
   - q: "Can I ride in a driverless taxi in Doha?"
     a: "Not yet as a public driverless service. Phase two of the trial, which started on 22 November 2026, runs two Level-4 electric robotaxis on approved routes with a supervisor riding in the front passenger seat. Booking is via the Karwa app."
@@ -37,3 +39,7 @@ One account of phase two described the cars as operating remotely "with no safet
 Booking is via the Karwa app, which added autonomous support in version 7.0.1 in December 2025. The trial sits inside a bigger agenda — the Transportation Master Plan 2050 and the Autonomous e-Mobility Forum held in Doha in 2026 — but for now, the honest description is a supervised trial on a fixed route. We will update this article when the Ministry publishes phase-two results or a next step.
 
 *Sources: Ministry of Transport release, 22 November 2026; Qatar Tribune, November 2026; QatarAlive robotaxi guide, November 2026.*
+
+## Related
+
+The trial route passes [Souq Waqif car park charging](/stations/souq-waqif-car-park/) and [Msheireb Downtown Doha](/stations/msheireb-downtown-doha/). For the wider picture, read [Qatar EV targets to 2030](/guides/qatar-ev-targets-2030-1000-chargers/) and browse [all charging stations in Qatar](/stations/).

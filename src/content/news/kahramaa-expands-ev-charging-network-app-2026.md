@@ -1,7 +1,8 @@
 ---
-title: "Kahramaa expands EV charging and pushes drivers to check the Smart EV app first"
+title: "Kahramaa expands EV charging, urges app checks"
 excerpt: "Kahramaa says it is adding chargers and backing them with a colour-coded app, a 24-hour control room and maintenance every three months."
 date: "2026-10-04"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["charging-network"]
 cover: "/images/stations/msheireb-downtown-doha.webp"
@@ -16,3 +17,7 @@ The practical message for drivers is to check the Smart EV application before se
 Behind the app sits a dedicated control room that monitors chargers around the clock and dispatches specialist teams when faults appear. Kahramaa says the data also helps it judge network performance and plan where chargers should go next, and that a charge to about 80 percent typically takes roughly 25 to 40 minutes.
 
 Routine maintenance is carried out every three months, with corrective work when the monitoring system or users report a fault. Kahramaa also asks drivers to put the cable back properly and move out of the charging bay when finished, and lists 991 as the number for technical problems, enquiries or complaints.
+
+## What it means for drivers
+
+Browse [Kahramaa Tarsheed chargers in Qatar](/stations/kahramaa-tarsheed/), read the [Tarsheed app guide](/guides/tarsheed-smart-ev-app-guide/) for the colour codes, and check [whether charging is free in Qatar](/guides/ev-charging-cost-qatar-free-or-paid/) before assuming a price.

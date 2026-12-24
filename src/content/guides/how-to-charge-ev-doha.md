@@ -1,10 +1,12 @@
 ---
+cover: "katara-cultural-village"
 title: "How to charge an electric car in Doha"
-excerpt: "One operator, one app, and no single published price. A practical guide to charging an EV in Doha: the Tarsheed app, charger speeds, connectors, and what it actually costs."
+excerpt: "One operator, one app, no single published price. How charging an EV in Doha works: Tarsheed, speeds, connectors and what it costs."
 date: "2026-11-28"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["charging", "guide", "kahramaa", "tarsheed"]
-coverAlt: "An EV plugged into a DC fast charger in Doha"
+coverAlt: "Katara Cultural Village in Doha"
 faq:
   - q: "Where do I charge an EV in Doha?"
     a: "Almost all public charging is run by Kahramaa through its Tarsheed programme — at malls, metro park-and-rides, WOQOD petrol stations, hotels and public buildings. The Tarsheed Smart EV Charging app shows live availability. Tesla drivers use the Tesla Supercharger at Doha Festival City and the Tesla app."
@@ -41,3 +43,7 @@ As of October 2026, **no single nationwide per-kWh tariff for public EV charging
 Our rule on this site: a station's price field says "Free (reported)" or "Check Tarsheed app" — never a made-up number. If you are planning costs, open the Tarsheed app, pick the station, and read the price there before you plug in.
 
 *Sources: Kahramaa / Tarsheed (km.qa); Marhaba EV guide, updated 19 October 2026; Selfdrive Qatar EV charging guide, 15 October 2026; The Peninsula, September 2025; PlugShare Doha check-ins.*
+
+## Start here
+
+New to this? Read [where to charge in Qatar, by area](/guides/ev-charging-stations-qatar-where-to-charge/), then the [Tarsheed app guide](/guides/tarsheed-smart-ev-app-guide/). Compare the [fastest chargers in Qatar](/stations/fast-dc/), check [Katara Cultural Village](/stations/katara-cultural-village/) and the [Tesla Supercharger at Doha Festival City](/stations/tesla-supercharger-doha-festival-city/), and run your numbers in the [charging cost calculator](/tools/charging-cost/).

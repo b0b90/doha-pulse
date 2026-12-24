@@ -14,16 +14,24 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: object | object[];
   noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  /** 404-style pages: no canonical/hreflang pointing at a non-page. */
+  bare?: boolean;
 }
 const {
   lang = 'en', title, description, alternate, ogType = 'website', jsonLd, noindex = false,
+  ogImage, ogImageAlt, publishedTime, modifiedTime, bare = false,
 } = Astro.props;
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const altHref = alternate ? new URL(alternate, SITE.url).href : undefined;
 const en = lang === 'en' ? canonical : altHref;
 const ar = lang === 'ar' ? canonical : altHref;
-const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const fullTitle = title.includes(SITE.name) || title.includes(SITE.nameAr) ? title : `${title} | ${SITE.name}`;
+const ogImg = ogImage ? new URL(ogImage, SITE.url).href : `${SITE.url}/og.png`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 // Google Analytics 4 (property DohaPulse, created 20 Dec 2026).
 // PUBLIC_GA_MEASUREMENT_ID in the build environment overrides the default;
@@ -37,10 +45,10 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-4W59EXLMY5';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  {en && <link rel="alternate" hreflang="en" href={en} />}
-  {ar && <link rel="alternate" hreflang="ar" href={ar} />}
-  {en && <link rel="alternate" hreflang="x-default" href={en} />}
+  {!bare && <link rel="canonical" href={canonical} />}
+  {!bare && en && <link rel="alternate" hreflang="en" href={en} />}
+  {!bare && ar && <link rel="alternate" hreflang="ar" href={ar} />}
+  {!bare && en && <link rel="alternate" hreflang="x-default" href={en} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#5c0931" />
   <meta name="msvalidate.01" content="4EC8D7195D8F49AAC5BC8EA79756722B" />
@@ -53,15 +61,23 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? 'G-4W59EXLMY5';
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DohaPulse" />
-  <link rel="alternate" type="application/rss+xml" title="DohaPulse" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="DohaPulse" href={lang === 'ar' ? '/ar/rss.xml' : '/rss.xml'} />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={`${SITE.url}/og.png`} />
+  <meta property="og:image" content={ogImg} />
+  {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
   <meta property="og:locale" content={lang === 'ar' ? 'ar_QA' : 'en_QA'} />
+  <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_QA' : 'ar_QA'} />
+  {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+  {ogType === 'article' && <meta property="article:author" content="Ayesha Hussain" />}
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImg} />
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   {gaId && (
     <>

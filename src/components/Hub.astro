@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import StationCard from './StationCard.astro';
 import ChargeNow from './ChargeNow.astro';
 import { HUBS, hubStations } from '../lib/hubs';
+import { stations } from '../lib/stations';
 import { SITE, localePath, type Lang } from '../lib/site';
 
 interface Props { hub: string; lang: Lang }
@@ -12,13 +13,15 @@ const hub = HUBS.find((h) => h.slug === slug)!;
 const list = hubStations(hub);
 const p = (path: string) => localePath(lang, path);
 const url = new URL(p(`/stations/${hub.slug}/`), SITE.url).href;
+const fill = (s: string) => s.replaceAll('{count}', String(list.length)).replaceAll('{total}', String(stations.length));
+const ranked = [...list].sort((a, b) => (b.maxKw ?? 0) - (a.maxKw ?? 0));
 const ld = [
   {
     '@context': 'https://schema.org', '@type': 'ItemList', name: hub.title[lang],
     numberOfItems: list.length,
     itemListElement: list.map((s, i) => ({
       '@type': 'ListItem', position: i + 1,
-      url: new URL(p(`/stations/${s.slug}/`), SITE.url).href, name: s.name[lang],
+      item: { '@type': 'Place', '@id': `${new URL(p(`/stations/${s.slug}/`), SITE.url).href}#station`, name: s.name[lang], url: new URL(p(`/stations/${s.slug}/`), SITE.url).href },
     })),
   },
   {
@@ -53,8 +56,29 @@ const ld = [
   </section>
   <div class="wrap body">
     <div class="prose">
-      {hub.intro[lang].map((para) => <p>{para}</p>)}
+      {hub.intro[lang].map((para) => <p>{fill(para)}</p>)}
     </div>
+    {hub.extra && (
+      <section class="extra">
+        <h2>{hub.extra[lang].h}</h2>
+        {hub.extra[lang].paras.map((para) => <p>{fill(para)}</p>)}
+        <p class="extra-links">{hub.extra[lang].links.map((l) => <a href={p(l.href)}>{l.label}</a>)}</p>
+      </section>
+    )}
+    {(hub.slug === 'fast-dc' || hub.slug === 'ccs2') && (
+      <section class="ranked">
+        <h2>{hub.slug === 'fast-dc' ? (ar ? 'مرتبة حسب القدرة المذكورة' : 'Ranked by listed rating') : (ar ? 'محطات CCS2 حسب القدرة' : 'CCS2 sites by listed rating')}</h2>
+        <div class="tablebox"><table>
+          <thead><tr><th>{ar ? 'المحطة' : 'Station'}</th><th>{ar ? 'القدرة' : 'Rating'}</th><th>{ar ? 'الموصل' : 'Plug'}</th><th>{ar ? 'الحالة' : 'Evidence'}</th></tr></thead>
+          <tbody>{ranked.map((s) => (
+            <tr><td><a href={p(`/stations/${s.slug}/`)}>{s.name[lang]}</a></td>
+            <td>{s.maxKw ? `${s.maxKw} kW` : (ar ? 'غير مؤكدة' : 'Unconfirmed')}</td>
+            <td>{[...new Set(s.connectors.map((c) => c.type))].join(' · ') || (ar ? 'غير مؤكد' : 'Unconfirmed')}</td>
+            <td>{s.powerUnverified ? (ar ? 'القدرة غير مؤكدة رسميًا' : 'Rating unverified') : s.status === 'unverified' ? (ar ? 'المحطة غير مؤكدة' : 'Site unverified') : (ar ? 'مدرجة' : 'Listed')}</td></tr>
+          ))}</tbody>
+        </table></div>
+      </section>
+    )}
     <h2 class="h2 list-h">{ar ? 'المحطات' : 'Stations'}</h2>
     <div class="grid">
       {list.map((s) => <StationCard station={s} lang={lang} />)}
@@ -90,6 +114,14 @@ const ld = [
   details { border-top: 1px solid var(--line); padding: 16px 0; }
   summary { font-weight: 500; font-size: 18px; cursor: pointer; min-height: 44px; }
   details p { margin-block-start: 8px; color: var(--ink-2); }
+  .extra, .ranked { max-width: 760px; padding-block-start: 36px; }
+  .extra h2, .ranked h2 { font-size: 28px; margin-block-end: 12px; }
+  .extra p { color: var(--ink-2); margin-block-end: 12px; }
+  .extra-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .tablebox { overflow-x: auto; }
+  .ranked table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+  .ranked th { text-align: start; color: var(--muted); font-weight: 500; padding: 8px 12px 8px 0; }
+  .ranked td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); }
   .more { padding-block-start: 48px; }
   .more-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
   .chip-line { border: 1px solid var(--line-2); color: var(--ink); background: #fff; min-height: 44px; }

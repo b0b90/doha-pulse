@@ -1,6 +1,7 @@
 ---
 import { SITE, localePath, type Lang } from '../lib/site';
 import { stations, isFast } from '../lib/stations';
+import { HUBS } from '../lib/hubs';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === 'ar';
@@ -48,9 +49,7 @@ const policies = [
       <a href={p('/stations/')}>{ar ? 'كل المحطات' : 'All stations'}</a>
       <a href={p('/guides/')}>{ar ? 'الأدلة' : 'Guides'}</a>
       <a href={p('/news/')}>{ar ? 'الأخبار' : 'News'}</a>
-      <a href={p('/stations/fast-dc/')}>{ar ? 'شحن سريع' : 'Fast DC'}</a>
-      <a href={p('/stations/lusail/')}>{ar ? 'لوسيل' : 'Lusail'}</a>
-      <a href={p('/stations/24-hours/')}>{ar ? 'على مدار الساعة' : '24 hours'}</a>
+      {HUBS.map((h) => <a href={p(`/stations/${h.slug}/`)}>{h.chip[lang]}</a>)}
       <a href="/rss.xml">RSS</a>
     </nav>
   </div>

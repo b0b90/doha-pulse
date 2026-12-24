@@ -1,7 +1,8 @@
 ---
 title: "Qatar Free Zones and BYD sign MoU for a regional EV hub"
-excerpt: "Qatar Free Zones Authority and BYD will explore a phased regional presence in Qatar, starting with trade, service, training and technology, with charging infrastructure also in scope."
+excerpt: "Qatar Free Zones and BYD will explore a phased regional presence, starting with trade, service, training and technology. Charging is also in scope."
 date: "2026-11-29"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["industry"]
 cover: "/images/stations/doha-festival-city.webp"
@@ -16,3 +17,7 @@ The first step under discussion is a phased regional presence inside Qatar's fre
 For drivers, the charging angle matters too. The agreement leaves room for work on battery storage, renewable-energy integration and electric-vehicle charging infrastructure, including demonstration projects, as well as pilots for public transport, government fleets, airports, ports and logistics.
 
 A public BYD Technology and Mobility Experience Centre is also proposed, alongside training and research links with local universities. This is an MoU to explore cooperation, not a confirmed factory or a dated opening, so the practical effect for EV owners will depend on which projects are approved next.
+
+## What it means for drivers
+
+An MoU is not a factory or a launch date. For today's reality, read [charging a BYD in Qatar](/guides/byd-charging-qatar/), [buying an electric car in Qatar](/guides/buying-electric-car-qatar-2026/) and browse [charging stations in Qatar](/stations/).

@@ -5,8 +5,8 @@ export const SITE = {
   email: 'hello@dohapulse.com',
   tagline: { en: 'Charge smarter in Qatar', ar: 'اشحن بذكاء في قطر' },
   description: {
-    en: 'The independent guide to driving electric in Qatar: public EV charging stations in Doha, Lusail, Al Rayyan, Al Wakrah and on the Salwa Road, charging costs in QAR, and what to do nearby while you charge.',
-    ar: 'الدليل المستقل للسيارات الكهربائية في قطر: محطات الشحن العامة في الدوحة ولوسيل والريان والوكرة وطريق سلوى، وتكلفة الشحن بالريال القطري، وما يمكنك فعله بالقرب منها أثناء الشحن.',
+    en: 'Independent guide to EV charging in Qatar: 32 tracked stations in Doha, Lusail and beyond, rated speeds, connectors, costs in QAR and what to do while you charge.',
+    ar: 'دليل مستقل لشحن السيارات الكهربائية في قطر: 32 محطة نتابعها في الدوحة ولوسيل وغيرهما، مع القدرة والموصلات والتكلفة بالريال وما تفعله أثناء الشحن.',
   },
 } as const;
 

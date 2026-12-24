@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import '../styles/editorial.css';
 import { getCollection } from 'astro:content';
 import { fmtDate } from '../lib/stations';
-import { coverImage } from '../lib/images';
+import { coverImage, srcsetFor, dimsFor } from '../lib/images';
+import { SITE } from '../lib/site';
 import { localePath, type Lang } from '../lib/site';
 interface Props { lang: Lang; kind?: 'guides' | 'news' }
 const { lang, kind = 'guides' } = Astro.props;
@@ -23,20 +24,31 @@ const COVERS: Record<string, string> = {
 const minutes = (body?: string) => Math.max(1, Math.round((body ?? '').split(/\s+/).length / 220));
 const cat = (g: any) => g.data.tags[0] ?? (ar ? 'أدلة' : 'Guides');
 const [featured, ...rest] = all;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage',
+    name: isNews ? (ar ? 'أخبار الشحن في قطر' : 'Qatar EV charging news') : (ar ? 'أدلة الشحن في قطر' : 'EV charging guides for Qatar'),
+    url: new URL(p(`/${kind}/`), SITE.url).href, inLanguage: lang },
+  { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: all.length,
+    itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1,
+      item: { '@type': isNews ? 'NewsArticle' : 'Article', headline: g.data.title, url: new URL(p(`/${kind}/${g.id}/`), SITE.url).href } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ar ? 'الرئيسية' : 'Home', item: new URL(p('/'), SITE.url).href },
+    { '@type': 'ListItem', position: 2, name: isNews ? (ar ? 'الأخبار' : 'News') : (ar ? 'الأدلة' : 'Guides'), item: new URL(p(`/${kind}/`), SITE.url).href } ] },
+];
 const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) : undefined;
 ---
 <Base lang={lang}
-  title={isNews ? (ar ? 'أخبار الشحن والسيارات الكهربائية في قطر' : 'Qatar EV and charging news') : (ar ? 'أدلة وأخبار السيارات الكهربائية في قطر' : 'EV guides and news for Qatar')}
+  title={isNews ? (ar ? 'أخبار الشحن والسيارات الكهربائية في قطر' : 'Qatar EV and charging news') : (ar ? 'أدلة شحن السيارات الكهربائية في قطر' : 'EV charging guides for Qatar')}
   description={isNews
     ? (ar ? 'أخبار موثقة ومؤرخة عن شحن السيارات الكهربائية في قطر: كهرماء وترشيد ووقود ومحطات جديدة وتحديثات الدليل.' : 'Sourced, dated news on EV charging in Qatar: Kahramaa, Tarsheed, WOQOD, new chargers and directory updates.')
     : (ar
       ? 'أدلة عملية للقيادة الكهربائية في قطر: الشحن في الدوحة والتكلفة وتطبيق ترشيد وقوانين السكوترات الكهربائية وتجارب سيارات الأجرة ذاتية القيادة.'
       : 'Practical guides to driving electric in Qatar: charging in Doha, costs, the Tarsheed app, new laws for e-scooters, and robotaxi trials.')}
-  alternate={ar ? `/${kind}/` : `/ar/${kind}/`}>
+  alternate={ar ? `/${kind}/` : `/ar/${kind}/`} jsonLd={ld}>
   <section class="band intro">
     <div class="wrap">
       <p class="ed-kicker on-band">{isNews ? (ar ? 'قطر · سيارات كهربائية' : 'Qatar · Electric vehicles') : (ar ? 'المدونة' : 'The blog')}</p>
-      <h1>{isNews ? (ar ? 'الأخبار' : 'News') : (ar ? 'الأدلة والأخبار' : 'Guides and news')}</h1>
+      <h1>{isNews ? (ar ? 'أخبار الشحن في قطر' : 'Qatar charging news') : (ar ? 'أدلة الشحن في قطر' : 'EV charging guides')}</h1>
       <p class="lead">{isNews
         ? (ar ? 'أخبار حقيقية بمصادرها وتواريخها، وتحديثات الدليل عند إضافة محطات.' : 'Real news with sources and dates, plus directory updates when stations are added.')
         : (ar
@@ -50,7 +62,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
       <div class="main-col">
         {featured && (
           <a class="ed-story ed-featured" href={p(`/${kind}/${featured.id}/`)} data-reveal>
-            {fimg && <span class="ed-cover"><img src={fimg.src} alt={fimg.venue[lang]} width="1200" height="675" fetchpriority="high" /></span>}
+            {fimg && <span class="ed-cover"><img src={fimg.src} srcset={srcsetFor(fimg.src)} sizes="(max-width: 760px) 100vw, 720px" alt={fimg.venue[lang]} width={dimsFor(fimg.src)[0]} height={dimsFor(fimg.src)[1]} fetchpriority="high" /></span>}
             <span class="ed-body">
               <span class="ed-cat">{cat(featured)}</span>
               <span class="ed-title">{featured.data.title}</span>
@@ -69,7 +81,7 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
                 <span class="ed-ex">{g.data.excerpt}</span>
                 <span class="ed-meta"><span class="ed-avatar" aria-hidden="true">AH</span><span><b>Ayesha Hussain</b> · {fmtDate(g.data.updated ?? g.data.date, lang)} · {minutes(g.body)} {ar ? 'دقائق قراءة' : 'min read'}</span></span>
               </span>
-              {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="800" height="600" /></span>}
+              {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="(max-width: 760px) 100vw, 400px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
             </a>
           );
         })}
@@ -77,13 +89,13 @@ const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) :
 
       <aside class="ed-rail">
         <div class="ed-rail-box">
-          <h3>{isNews ? (ar ? 'أحدث الأدلة' : 'Latest guides') : (ar ? 'أحدث الأخبار' : 'Latest news')}</h3>
+          <h2>{isNews ? (ar ? 'أحدث الأدلة' : 'Latest guides') : (ar ? 'أحدث الأخبار' : 'Latest news')}</h2>
           <div class="ed-rows">
             {other.map((g) => {
               const img = coverImage(g.data.cover ?? COVERS[g.id]);
               return (
                 <a class="ed-story ed-row" href={p(`/${otherKind}/${g.id}/`)} data-reveal>
-                  {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+                  {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="200px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
                   <span class="ed-body">
                     <span class="ed-cat">{cat(g)}</span>
                     <span class="ed-title">{g.data.title}</span>

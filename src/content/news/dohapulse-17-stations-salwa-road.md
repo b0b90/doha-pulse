@@ -1,7 +1,8 @@
 ---
-title: "DohaPulse now tracks 17 chargers, including two 150 kW stops on the Salwa Road"
+title: "DohaPulse tracked 17 chargers, incl. Salwa Road"
 excerpt: "Directory update: WOQOD Bu Samra and WOQOD Sawda Natheel join the map, plus a CHAdeMO option at Darb Al Andalus. What changed and what is still unconfirmed."
 date: "2026-12-20"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["site update", "salwa road", "woqod"]
 cover: "lusail-boulevard"
@@ -22,3 +23,7 @@ The third addition is [Darb Al Andalus, Monoprix P3 parking](/stations/darb-al-a
 These three records were last verified in Open Charge Map in September 2023, so their pages are marked "Not yet confirmed" and say so plainly. We have not published a price for them, because the source data did not carry a credible one. If you charge at any of them, tell us what you found and we will update the page with the date.
 
 The directory now covers 15 fast DC sites across 12 areas. Live availability still lives in the operator apps; for Kahramaa chargers that is Tarsheed.
+
+## Update, 24 December 2026
+
+This article described the directory at 17 stations. DohaPulse now tracks 32 stations, and the Salwa Road and Darb Al Andalus details were rechecked on 24 December 2026; their power and plug detail still rests on September 2023 Open Charge Map records. See [all 32 stations](/stations/) and the [WOQOD hub](/stations/woqod/).

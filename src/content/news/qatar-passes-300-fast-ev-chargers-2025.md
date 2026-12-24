@@ -1,7 +1,8 @@
 ---
 title: "Qatar passes 300 fast EV chargers, Kahramaa tells owners"
-excerpt: "At a Kahramaa Awareness Park event in Al Thumama, officials said more than 300 fast chargers were installed nationwide, with more planned in residential areas, malls and public parking."
+excerpt: "Kahramaa said more than 300 fast chargers were installed nationwide by August 2025, with more planned in residential areas, malls and public parking."
 date: "2025-08-01"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["kahramaa"]
 cover: "/images/stations/kahramaa-solar-pv-mesaimeer.webp"
@@ -16,3 +17,7 @@ The event was presented as a listening exercise as much as an announcement. Owne
 Kahramaa also showed its EV charging mobile application at the event. The app lets drivers follow charging progress, receive notifications and see real-time data, while giving the corporation a way to monitor and optimise charger performance nationally.
 
 Looking ahead, Kahramaa said expansion would focus especially on residential areas, malls and public parking zones as demand rises. The 300-plus figure is a fast-charger count from that date, not a live total, so it should be read as a milestone in the build-out rather than today's exact number.
+
+## What the number means
+
+300 fast chargers is a dated milestone, not a live total, and it is not the same unit as charging stations. Our directory tracks 32 curated sites; see [all stations we track](/stations/), [where to charge by area](/guides/ev-charging-stations-qatar-where-to-charge/) and [Qatar EV targets to 2030](/guides/qatar-ev-targets-2030-1000-chargers/).

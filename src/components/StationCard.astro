@@ -1,6 +1,6 @@
 ---
 import { STATUS, AREA, amenityLabel, navigateUrl, districtLabel, type Station } from '../lib/stations';
-import { STATION_IMAGES } from '../lib/images';
+import { STATION_IMAGES, variantSrc } from '../lib/images';
 import { localePath, type Lang } from '../lib/site';
 interface Props { station: Station; lang: Lang; km?: number }
 const { station: s, lang, km } = Astro.props;
@@ -16,9 +16,9 @@ const img = STATION_IMAGES[s.slug];
   data-search={`${s.name.en} ${s.name.ar} ${s.district} ${s.districtAr ?? ''} ${s.operator} ${s.address}`.toLowerCase()}>
   <a class="sc-main" href={localePath(lang, `/stations/${s.slug}/`)}>
     <div class:list={['top', { 'has-img img-grid': img }]}
-      style={img ? `background-image: linear-gradient(160deg, rgba(58,6,32,.84), rgba(92,9,49,.52)), url('${img.src}')` : undefined}>
-      {s.maxKw ? <span class="kw"><b>{s.maxKw}</b> kW</span> : <span class="kw unknown">{ar ? 'القدرة غير مؤكدة' : 'Power not confirmed'}</span>}
-      <span class="type">{s.maxKw == null ? (ar ? 'غير مؤكد' : 'Unconfirmed') : fast ? (ar ? 'شحن سريع DC' : 'Fast DC') : 'AC'}</span>
+      style={img ? `background-image: linear-gradient(160deg, rgba(58,6,32,.84), rgba(92,9,49,.52)), url('${variantSrc(img.src, 480)}')` : undefined}>
+      {s.maxKw ? <span class="kw"><b>{s.maxKw}</b> kW{s.powerUnverified ? <small> {ar ? 'غير مؤكدة' : 'unverified'}</small> : ''}</span> : <span class="kw unknown">{ar ? 'القدرة غير مؤكدة' : 'Power not confirmed'}</span>}
+      <span class="type">{s.maxKw == null || s.powerUnverified ? (ar ? 'غير مؤكد' : 'Unconfirmed') : fast ? (ar ? 'شحن سريع DC' : 'Fast DC') : 'AC'}</span>
       <span class="dist" data-dist-live>{km != null ? `${km.toFixed(1)} ${ar ? 'كم' : 'km'}` : ''}</span>
     </div>
     <div class="body">
@@ -28,7 +28,7 @@ const img = STATION_IMAGES[s.slug];
       </div>
       <h3>{s.name[lang]}</h3>
       {s.amenities.length > 0 && <p class="am">{s.amenities.slice(0, 4).map((a) => amenityLabel(a, lang)).join(' · ')}</p>}
-      <p class="muted small">{connectors} · {s.operator}</p>
+      <p class="muted small">{connectors ? `${connectors}${s.plugUnverified ? (ar ? ' (الموصل غير مؤكد)' : ' (plug unverified)') : ''} · ` : ''}{s.operator}</p>
     </div>
   </a>
   <a class="sc-nav" href={navigateUrl(s)} target="_blank" rel="noopener"

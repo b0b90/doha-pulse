@@ -23,7 +23,7 @@ const X = (lng: number) => ox + (lng - minLng) * kx * scale;
 const Y = (lat: number) => oy + (maxLat - lat) * scale;
 const path = pts.map((c, i) => `${i === 0 ? 'M' : 'L'}${X(c[0]).toFixed(1)},${Y(c[1]).toFixed(1)}`).join(' ') + ' Z';
 const dots = stations.map((s) => ({
-  x: X(s.lng), y: Y(s.lat), fast: isFast(s), name: s.name[lang], slug: s.slug, kw: s.maxKw,
+  x: X(s.lng), y: Y(s.lat), fast: isFast(s) && !s.powerUnverified, name: s.name[lang], slug: s.slug, kw: s.maxKw, unverified: !!s.powerUnverified,
 }));
 const labels = [
   { text: ar ? 'لوسيل' : 'Lusail', lng: 51.49, lat: 25.42 },
@@ -66,11 +66,11 @@ const rings = [R, R * 0.78, R * 0.56, R * 0.34];
         <text x={X(l.lng) - 26} y={Y(l.lat)} text-anchor="end" fill="#f6e3ec" font-size="16" font-weight="600">{l.text}</text>
       ))}
       {dots.map((d) => (
-        <a href={p(`/stations/${d.slug}/`)} aria-label={`${d.name}, ${d.kw} kW`}>
+        <a href={p(`/stations/${d.slug}/`)} aria-label={d.kw ? `${d.name}, ${d.kw} kW${d.unverified ? (ar ? ' غير مؤكدة' : ' unverified') : ''}` : `${d.name}, ${ar ? 'القدرة غير مؤكدة' : 'power unconfirmed'}`}>
           <circle class="halo" cx={d.x} cy={d.y} r="15" fill="transparent" />
           <circle class="pin" cx={d.x} cy={d.y} r={d.fast ? 7 : 5.5}
             fill={d.fast ? '#ffffff' : '#c9a3b6'} stroke="#5c0931" stroke-width="1.8">
-            <title>{d.name} · {d.kw} kW</title>
+            <title>{d.name}{d.kw ? ` · ${d.kw} kW${d.unverified ? (ar ? ' (غير مؤكدة)' : ' (unverified)') : ''}` : (ar ? ' · القدرة غير مؤكدة' : ' · power unconfirmed')}</title>
           </circle>
         </a>
       ))}

@@ -1,10 +1,12 @@
 ---
-title: "Qatar's new traffic law: e-scooters now need registration, plates and a helmet"
-excerpt: "Traffic Law No. 19 of 2026 brings e-scooters and e-bikes into Qatar's traffic law for the first time. From 19 December 2026 they must be registered, plated and ridden with a helmet."
+cover: "souq-waqif-car-park"
+title: "Qatar e-scooter law 2026: registration and helmets"
+excerpt: "Traffic Law No. 19 of 2026 covers e-scooters and e-bikes for the first time. From 19 December 2026: registration, plates and a helmet."
 date: "2026-11-28"
+updated: "2026-12-24"
 author: "Ayesha Hussain"
 tags: ["e-scooters", "law", "micromobility"]
-coverAlt: "An e-scooter rider on the Doha Corniche"
+coverAlt: "Souq Waqif in Doha"
 faq:
   - q: "Do I need to register my e-scooter in Qatar?"
     a: "Yes. Under Traffic Law No. 19 of 2026, an e-scooter or e-bike must be registered with the licensing authority and the fee paid before it is used. The registration procedure and fees depend on implementing regulations that had not been published when this article was written."
@@ -34,3 +36,7 @@ The Ministry of Transport's safety guidance still applies: riders should be 18 o
 Doha has no city-wide public bike-share scheme; bikes are rented on site at parks and waterfront promenades for leisure. For short, flat trips in Lusail, The Pearl, Corniche and West Bay, the e-scooter remains the main pay-as-you-go option — now a regulated one.
 
 *Sources: The Peninsula, 18 November 2026; Qatar Living's summary of Traffic Law No. 19 of 2026; Ministry of Transport safety guidance. Plate and fee details are pending implementing regulations.*
+
+## Related
+
+Charging a car instead? Start with [where to charge in Qatar](/guides/ev-charging-stations-qatar-where-to-charge/), [Souq Waqif car park](/stations/souq-waqif-car-park/) and the [charging cost calculator](/tools/charging-cost/).

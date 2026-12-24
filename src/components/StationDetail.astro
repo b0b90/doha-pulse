@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { STATUS, PRICING, AREA, nearest, navigateUrl, fmtDate, isFast, amenityLabel, districtLabel, notesLabel, type Station } from '../lib/stations';
-import { STATION_IMAGES, galleryFor } from '../lib/images';
+import { STATION_IMAGES, galleryFor, variantSrc } from '../lib/images';
+import { HUBS } from '../lib/hubs';
 import StationGallery from './StationGallery.astro';
 import { SITE, localePath, type Lang } from '../lib/site';
 
@@ -15,6 +16,8 @@ const near = nearest(s, 3);
 const p = (path: string) => localePath(lang, path);
 const other = ar ? `/stations/${s.slug}/` : `/ar/stations/${s.slug}/`;
 const speed = s.maxKw ? `${s.maxKw} kW` : ar ? 'غير مؤكدة' : 'not confirmed';
+const speedShort = s.maxKw && !s.powerUnverified ? speed : '';
+const myHubs = HUBS.filter((h) => h.match(s));
 const img = STATION_IMAGES[s.slug];
 const gallery = galleryFor(s.slug);
 const f = s.facilities ?? {};
@@ -37,21 +40,27 @@ const facilityRows: { label: string; value: string; href?: string }[] = [
 const district = districtLabel(s, lang);
 const connectorNames = [...new Set(s.connectors.map((c) => c.type))].join(ar ? ' و' : ' and ') || (ar ? 'غير مؤكد بعد' : 'not yet confirmed');
 
-const title = ar ? `${name}: شحن ${speed}` : `${name}: EV charging, ${speed}`;
+const title = ar
+  ? (speedShort ? `${name}: شحن ${speedShort}` : `شحن السيارات الكهربائية في ${name}`)
+  : (speedShort && name.length < 42 ? `${name}: EV charging, ${speedShort}` : `EV charging at ${name}`);
 const description = ar
-  ? s.maxKw ? `${name} في ${district}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed}، موصل ${connectorNames}. الموقع، والسعر، والمحطات القريبة.` : `${name} في ${district}: شحن سيارات كهربائية مدرج، القدرة والموصلات غير مؤكدة بعد. الموقع والسعر والمحطات القريبة.`
-  : s.maxKw ? `${name} in ${district}: ${fast ? 'fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}. Location, price notes and nearby stations.` : `${name} in ${district}: EV charging listed, power and connectors not yet confirmed. Location, price notes and nearby stations.`;
+  ? s.maxKw && !s.powerUnverified
+    ? `وين أشحن في ${district}؟ ${name}: شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed} بموصل ${connectorNames}، مع الموقع وملاحظات السعر والمحطات القريبة وآخر تحقق من المصادر.`
+    : `وين أشحن في ${district}؟ ${name}: محطة شحن سيارات كهربائية مدرجة، والقدرة أو الموصلات غير مؤكدة رسميًا بعد. الموقع وملاحظات السعر والمحطات القريبة وآخر تحقق.`
+  : s.maxKw && !s.powerUnverified
+    ? `${name} in ${district}: ${fast ? 'fast DC' : 'AC'} EV charging up to ${speed} with ${connectorNames}. Exact location, price notes, nearby stations and when we last checked the sources.`
+    : `${name} in ${district}: EV charging listed here, with power or connectors not yet officially confirmed. Location, honest price notes, nearby stations and last source check.`;
 
 const faq = ar
   ? [
-      { q: `ما سرعة الشحن في ${name}؟`, a: `القدرة الاسمية ${speed}${s.reportedKw ? `، وأبلغ السائقون عن نحو ${s.reportedKw} kW فعليًا` : ''}. السرعة الفعلية غالبًا أقل من المكتوب على الشاحن.` },
+      { q: `ما سرعة الشحن في ${name}؟`, a: s.maxKw ? (s.powerUnverified ? `تذكر الأدلة قدرة ${speed}، لكننا لم نجدها في مصدر رسمي حتى 24 ديسمبر 2026، فعاملها كغير مؤكدة وتحقق من تطبيق المشغل. السرعة الفعلية غالبًا أقل من الرقم المعلن.` : `القدرة الاسمية ${speed}${s.reportedKw ? `، وأبلغ السائقون عن نحو ${s.reportedKw} kW فعليًا` : ''}. السرعة الفعلية غالبًا أقل من المكتوب على الشاحن.`) : 'قدرة الشحن غير مؤكدة رسميًا بعد؛ تحقق من تطبيق المشغل قبل الذهاب. لا ننشر رقمًا لم نتحقق منه.' },
       { q: `كم يكلف الشحن في ${name}؟`, a: `${PRICING[s.pricing].ar}. لا ننشر سعرًا لم نتحقق منه.` },
-      { q: `ما الموصل المستخدم في ${name}؟`, a: `${connectorNames}${s.connectors.some((c) => c.count) ? ` (${s.connectors.map((c) => `${c.count ?? '?'} × ${c.type}`).join('، ')})` : '، وعدد المنافذ لم يُؤكَّد بعد'}.` },
+      { q: `ما الموصل المستخدم في ${name}؟`, a: s.connectors.length ? `${connectorNames} (${s.connectors.map((c) => `${c.count ?? s.plugCount ?? 'عدد غير مؤكد'} × ${c.type}`).join('، ')})${s.plugUnverified ? '، لكن نوع الموصل غير مؤكد في مصدر رسمي وجدناه' : ''}.` : 'نوع الموصل غير مؤكد رسميًا بعد؛ تحقق من تطبيق المشغل قبل الذهاب.' },
     ]
   : [
-      { q: `How fast is charging at ${name}?`, a: `The chargers are rated at ${speed}${s.reportedKw ? `, and drivers report about ${s.reportedKw} kW delivered` : ''}. Real-world speed is often below the number on the charger.` },
+      { q: `How fast is charging at ${name}?`, a: s.maxKw ? (s.powerUnverified ? `Directories list ${speed}, but we found no official source for that rating on 24 December 2026, so treat it as unverified and check the operator app. Real-world speed is often below the number on the charger.` : `The chargers are rated at ${speed}${s.reportedKw ? `, and drivers report about ${s.reportedKw} kW delivered` : ''}. Real-world speed is often below the number on the charger.`) : 'Charging power is not yet officially confirmed; check the operator app before you go. We do not publish a rating we have not verified.' },
       { q: `How much does it cost to charge at ${name}?`, a: `${PRICING[s.pricing].en}. We do not publish a price we have not confirmed.` },
-      { q: `Which connector does ${name} use?`, a: `${connectorNames}${s.connectors.some((c) => c.count) ? ` (${s.connectors.map((c) => `${c.count ?? '?'} × ${c.type}`).join(', ')})` : '; the number of plugs is not yet confirmed'}.` },
+      { q: `Which connector does ${name} use?`, a: s.connectors.length ? `${connectorNames} (${s.connectors.map((c) => `${c.count ?? s.plugCount ?? 'count unconfirmed'} × ${c.type}`).join(', ')})${s.plugUnverified ? ', but the plug type is not confirmed in an official source we found' : ''}.` : 'The plug type is not yet officially confirmed; check the operator app before you go.' },
     ];
 
 const url = new URL(p(`/stations/${s.slug}/`), SITE.url).href;
@@ -65,13 +74,18 @@ const ld = [
   {
     '@context': 'https://schema.org',
     '@type': 'Place',
+    '@id': `${url}#station`,
     additionalType: 'https://www.wikidata.org/wiki/Q2140665',
     name,
     url,
-    address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.district, addressCountry: 'QA' },
+    ...(img ? { image: `${SITE.url}${img.src}` } : {}),
+    address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.address.split(',').map((x) => x.trim()).at(-2) ?? 'Doha', addressCountry: 'QA' },
     geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lng },
+    hasMap: navigateUrl(s),
+    brand: { '@type': 'Organization', name: s.operator },
+    ...(f.phone ? { telephone: f.phone } : {}),
     ...(s.hours === '24/7' ? { openingHours: 'Mo-Su 00:00-24:00' } : {}),
-    amenityFeature: s.connectors.map((c) => ({ '@type': 'LocationFeatureSpecification', name: `${c.type} ${c.kw} kW`, value: true })),
+    ...(s.connectors.length ? { amenityFeature: s.connectors.map((c) => ({ '@type': 'LocationFeatureSpecification', name: `EV charging ${c.type} ${c.kw} kW${s.plugUnverified ? ' (plug unverified)' : ''}`, value: true })) } : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -84,8 +98,8 @@ const ld = [
   },
 ];
 ---
-<Base lang={lang} title={title} description={description} alternate={other} jsonLd={ld}>
-  <section class:list={['band', 'top', { 'img-grid': img }]} style={img ? `background-image: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)), url('${img.src}'); background-size: cover; background-position: center;` : undefined}>
+<Base lang={lang} title={title} description={description} alternate={other} jsonLd={ld} ogImage={img?.src} ogImageAlt={img ? img.venue[lang] : undefined}>
+  <section class:list={['band', 'top', { 'img-grid': img }]} style={img ? `background-image: linear-gradient(160deg, rgba(42,5,22,.92), rgba(92,9,49,.72)), url('${variantSrc(img.src, 800)}'); background-size: cover; background-position: center;` : undefined}>
     <div class="wrap">
       <nav class="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <a href={p('/')}>{ar ? 'الرئيسية' : 'Home'}</a><span aria-hidden="true">/</span>
@@ -104,8 +118,8 @@ const ld = [
           <p class="alt" lang={ar ? 'en' : 'ar'} dir={ar ? 'ltr' : 'rtl'} style={`text-align: ${ar ? 'right' : 'left'}`}>{ar ? s.name.en : s.name.ar}</p>
           <p class="answer">
             {ar
-              ? (s.maxKw ? `شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed} بموصل ${connectorNames}، في ${s.address}.` : `شحن سيارات كهربائية مدرج هنا، والقدرة والموصلات غير مؤكدة بعد، في ${s.address}.`)
-              : (s.maxKw ? `${fast ? 'Fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}, at ${s.address}.` : `EV charging listed here; power and connectors not yet confirmed, at ${s.address}.`)}
+              ? (s.maxKw && !s.powerUnverified ? `شحن ${fast ? 'سريع DC' : 'AC'} حتى ${speed} بموصل ${connectorNames}، في ${s.address}.` : s.maxKw ? `شحن مدرج هنا بقدرة مذكورة ${speed} غير مؤكدة رسميًا بعد، في ${s.address}. تحقق من التطبيق قبل الذهاب.` : `شحن سيارات كهربائية مدرج هنا، والقدرة والموصلات غير مؤكدة رسميًا بعد، في ${s.address}.`)
+              : (s.maxKw && !s.powerUnverified ? `${fast ? 'Fast DC' : 'AC'} charging up to ${speed} with ${connectorNames}, at ${s.address}.` : s.maxKw ? `Charging listed here at a reported ${speed} that is not yet officially confirmed, at ${s.address}. Check the app before you go.` : `EV charging listed here; power and connectors not yet officially confirmed, at ${s.address}.`)}
           </p>
         </div>
         <div class="actions">
@@ -133,9 +147,9 @@ const ld = [
             <thead><tr><th>{ar ? 'الموصل' : 'Connector'}</th><th>{ar ? 'القدرة' : 'Power'}</th><th>{ar ? 'العدد' : 'Plugs'}</th></tr></thead>
             <tbody>
               {s.connectors.length ? s.connectors.map((c) => (
-                <tr><td><b>{c.type}</b> {c.kw >= 50 ? '(DC)' : '(AC)'}</td><td>{c.kw} kW</td><td>{c.count ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
+                <tr><td><b>{c.type}</b> {c.kw >= 50 ? '(DC)' : '(AC)'}{s.plugUnverified ? (ar ? ' (غير مؤكد رسميًا)' : ' (plug unverified)') : ''}</td><td>{c.kw} kW{s.powerUnverified ? (ar ? ' (غير مؤكدة)' : ' (unverified)') : ''}</td><td>{c.count ?? s.plugCount ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
               )) : (
-                <tr><td>{ar ? 'غير مؤكد بعد' : 'Not yet confirmed'}</td><td>{s.maxKw ? `${s.maxKw} kW` : (ar ? 'غير مؤكدة' : 'Not confirmed')}</td><td>{ar ? 'غير مؤكد' : 'Not confirmed'}</td></tr>
+                <tr><td>{ar ? 'غير مؤكد رسميًا بعد' : 'Not yet officially confirmed'}</td><td>{s.maxKw ? `${s.maxKw} kW` : (ar ? 'غير مؤكدة' : 'Not confirmed')}</td><td>{s.plugCount ?? (ar ? 'غير مؤكد' : 'Not confirmed')}</td></tr>
               )}
             </tbody>
           </table>
@@ -205,7 +219,7 @@ const ld = [
     <aside class="side">
       <div class="facts card pad">
         <dl>
-          <dt>{ar ? 'السرعة' : 'Speed'}</dt><dd>{speed}</dd>
+          <dt>{ar ? 'السرعة' : 'Speed'}</dt><dd>{s.maxKw ? `${speed}${s.powerUnverified ? (ar ? ' (غير مؤكدة رسميًا)' : ' (unverified)') : ''}` : (ar ? 'غير مؤكدة رسميًا' : 'Not yet confirmed')}</dd>
           <dt>{ar ? 'السعر' : 'Price'}</dt><dd>{PRICING[s.pricing][lang]}</dd>
           <dt>{ar ? 'الساعات' : 'Hours'}</dt><dd>{s.hours ?? (ar ? 'غير مؤكدة' : 'Not confirmed')}</dd>
           <dt>{ar ? 'المشغل' : 'Operator'}</dt><dd>{s.operator}</dd>
@@ -221,10 +235,16 @@ const ld = [
         <p class="muted small">{ar ? 'أخبرنا إذا تعطل شاحن أو تغير موقعه. نراجع كل بلاغ.' : 'Tell us if a charger is broken or has moved. We check every report.'}</p>
         <a class="btn btn-ghost" href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Report: ${s.name.en}`)}`}>{ar ? 'أبلغ عن مشكلة' : 'Report a problem'}</a>
       </div>
+      {myHubs.length > 0 && (
+        <div class="card pad">
+          <p class="rt">{ar ? 'تصفح حسب' : 'Browse by'}</p>
+          <div class="hubchips">{myHubs.map((h) => <a class="chip chip-line" href={p(`/stations/${h.slug}/`)}>{h.h1[lang]}</a>)}</div>
+        </div>
+      )}
       <div class="nearby">
         <p class="muted small">{ar ? 'محطات قريبة' : 'Nearby stations'}</p>
         {near.map(({ station: n, km }) => (
-          <a href={p(`/stations/${n.slug}/`)}>{n.name[lang]} <span class="muted">· {km.toFixed(1)} km · {n.maxKw ?? '?'} kW</span></a>
+          <a href={p(`/stations/${n.slug}/`)}>{n.name[lang]} <span class="muted">· {km.toFixed(1)} km{n.maxKw ? ` · ${n.maxKw} kW${n.powerUnverified ? (ar ? ' (غير مؤكدة)' : ' (unverified)') : ''}` : (ar ? ' · القدرة غير مؤكدة' : ' · power unconfirmed')}</span></a>
         ))}
       </div>
     </aside>
@@ -271,4 +291,6 @@ const ld = [
   .nearby { display: flex; flex-direction: column; }
   .nearby a { padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 15px; }
   .nearby a:hover { color: var(--maroon); }
+  .hubchips { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+  .chip-line { border: 1px solid var(--line-2); color: var(--ink); background: #fff; min-height: 44px; text-decoration: none; }
 </style>

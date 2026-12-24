@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import '../styles/editorial.css';
 import { render, getCollection, type CollectionEntry } from 'astro:content';
 import { fmtDate } from '../lib/stations';
-import { coverImage } from '../lib/images';
+import { coverImage, srcsetFor, dimsFor } from '../lib/images';
 import { SITE, localePath, type Lang } from '../lib/site';
 
 interface Props { g: CollectionEntry<'guides'> | CollectionEntry<'guidesAr'> | CollectionEntry<'news'> | CollectionEntry<'newsAr'>; lang: Lang; kind?: 'guides' | 'news' }
@@ -17,7 +17,7 @@ const url = new URL(p(`/${kind}/${g.id}/`), SITE.url).href;
 const words = (g.body ?? '').split(/\s+/).length;
 const minutes = Math.max(1, Math.round(words / 220));
 const toc = headings.filter((h) => h.depth === 2);
-const author = 'Ayesha Hussain';
+const author = d.author || 'Ayesha Hussain';
 const category = d.tags[0] ?? (ar ? 'أدلة' : 'Guides');
 const COVERS: Record<string, string> = {
   'how-to-charge-ev-doha': 'katara-cultural-village',
@@ -36,12 +36,12 @@ const share = {
 };
 const ld = [
   {
-    '@context': 'https://schema.org', '@type': 'Article',
+    '@context': 'https://schema.org', '@type': kind === 'news' ? 'NewsArticle' : 'Article', '@id': `${url}#article`,
     headline: d.title, description: d.excerpt,
     datePublished: d.date.toISOString(),
     dateModified: (d.updated ?? d.date).toISOString(),
     author: { '@type': 'Person', name: author, url: `${SITE.url}${p('/about/')}` },
-    publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png` } },
+    publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png` } },
     mainEntityOfPage: url, image: hero ? `${SITE.url}${hero.src}` : `${SITE.url}/og.png`, inLanguage: lang,
     articleSection: category, keywords: d.tags.join(', '),
   },
@@ -63,6 +63,8 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={d.title} description={d.excerpt} ogType="article" jsonLd={ld}
+  ogImage={hero?.src} ogImageAlt={d.coverAlt ?? hero?.venue[lang]}
+  publishedTime={d.date.toISOString()} modifiedTime={(d.updated ?? d.date).toISOString()}
   alternate={ar ? `/${kind}/${g.id}/` : `/ar/${kind}/${g.id}/`}>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <section class="band top">
@@ -106,7 +108,7 @@ const ld = [
       <article class="prose-col">
         {hero && (
           <figure class="hero-fig" data-reveal>
-            <span class="ed-cover hero-cover"><img src={hero.src} alt={d.coverAlt ?? hero.venue[lang]} width="1200" height="675" fetchpriority="high" /></span>
+            <span class="ed-cover hero-cover"><img src={hero.src} srcset={srcsetFor(hero.src)} sizes="(max-width: 760px) 100vw, 720px" alt={d.coverAlt ?? hero.venue[lang]} width={dimsFor(hero.src)[0]} height={dimsFor(hero.src)[1]} fetchpriority="high" /></span>
             {hero.artist && (
               <figcaption class="ed-credit">
                 {hero.venue[lang]} · {ar ? 'صورة' : 'Photo'}: {hero.filePage ? <a href={hero.filePage} rel="noopener">{hero.artist}</a> : hero.artist}
@@ -150,6 +152,12 @@ const ld = [
           <b>{ar ? 'اشحن الآن بالقرب مني' : 'Charge now near me'}</b>
           <span>{ar ? 'أقرب محطة شحن إليك' : 'Your nearest charging station'} {ar ? '←' : '→'}</span>
         </a>
+        <nav class="rail-links" aria-label={ar ? 'روابط مفيدة' : 'Useful links'}>
+          <a href={p('/stations/')}>{ar ? 'كل محطات الشحن في قطر' : 'All EV charging stations in Qatar'}</a>
+          <a href={p('/stations/fast-dc/')}>{ar ? 'أسرع الشواحن في قطر' : 'Fastest chargers in Qatar'}</a>
+          <a href={p('/stations/kahramaa-tarsheed/')}>{ar ? 'شواحن كهرماء وترشيد' : 'Kahramaa Tarsheed chargers'}</a>
+          <a href={p('/tools/charging-cost/')}>{ar ? 'حاسبة تكلفة الشحن' : 'Charging cost calculator'}</a>
+        </nav>
       </aside>
     </div>
 
@@ -167,7 +175,7 @@ const ld = [
             const img = coverImage(g2.data.cover ?? COVERS[g2.id]);
             return (
               <a class="ed-story ed-row" href={p(`/${kind}/${g2.id}/`)} data-reveal>
-                {img && <span class="ed-cover"><img src={img.src} alt={img.venue[lang]} loading="lazy" width="400" height="300" /></span>}
+                {img && <span class="ed-cover"><img src={img.src} srcset={srcsetFor(img.src)} sizes="200px" alt={img.venue[lang]} loading="lazy" width={dimsFor(img.src)[0]} height={dimsFor(img.src)[1]} /></span>}
                 <span class="ed-body">
                   <span class="ed-cat">{g2.data.tags[0] ?? sectionLabel}</span>
                   <span class="ed-title">{g2.data.title}</span>
@@ -241,6 +249,8 @@ const ld = [
   details { border-top: 1px solid var(--line); padding: 16px 0; }
   summary { font-weight: 500; font-size: 18px; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
   details p { margin-block-start: 8px; color: var(--ink-2); }
+  .rail-links { display: flex; flex-direction: column; gap: 4px; margin-block-start: 18px; }
+  .rail-links a { padding-block: 8px; font-weight: 600; }
   .related { padding-block-end: 80px; }
   .related-rows { max-width: 860px; padding-block-start: 8px; }
   .related-rows .ed-row { grid-template-columns: 180px minmax(0, 1fr); padding-block: 24px; }

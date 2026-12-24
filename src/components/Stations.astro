@@ -30,21 +30,30 @@ const title = ar
   ? `محطات شحن السيارات الكهربائية في قطر (${stations.length} محطة)`
   : `EV charging stations in Qatar: ${stations.length} sites on one map`;
 const description = ar
-  ? `خريطة وقائمة بمحطات شحن السيارات الكهربائية العامة التي نتابعها في الدوحة ولوسيل والريان والوكرة وطريق سلوى: ${fast} محطة شحن سريع، مع القدرة والموصلات والموقع لكل محطة.`
-  : `Map and list of the public EV charging stations we track in Doha, Lusail, Al Rayyan, Al Wakrah and on the Salwa Road: ${fast} fast DC sites, with rated speed, connectors and location for each.`;
+  ? `محطات شحن السيارات الكهربائية في قطر على خريطة واحدة: ${stations.length} محطة نتابعها في الدوحة ولوسيل وغيرهما، منها ${fast} سريعة، مع القدرة والموصلات والموقع.`
+  : `EV charging stations in Qatar on one map: ${stations.length} tracked sites in Doha, Lusail and beyond, ${fast} of them fast DC, with rated speed, connectors and location.`;
 
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: title,
-  numberOfItems: stations.length,
-  itemListElement: stations.map((s, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    url: new URL(localePath(lang, `/stations/${s.slug}/`), SITE.url).href,
-    name: s.name[lang],
-  })),
-};
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description,
+    url: new URL(localePath(lang, '/stations/'), SITE.url).href, inLanguage: lang,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: title,
+    numberOfItems: stations.length,
+    itemListElement: stations.map((s, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': 'Place', name: s.name[lang], url: new URL(localePath(lang, `/stations/${s.slug}/`), SITE.url).href },
+    })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ar ? 'الرئيسية' : 'Home', item: new URL(localePath(lang, '/'), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: ar ? 'المحطات' : 'Stations', item: new URL(localePath(lang, '/stations/'), SITE.url).href },
+    ],
+  },
+];
 ---
 <Base lang={lang} title={title} description={description} alternate={ar ? '/stations/' : '/ar/stations/'} jsonLd={ld}>
   <section class="band intro">
@@ -52,8 +61,8 @@ const ld = {
       <h1>{ar ? 'محطات شحن السيارات الكهربائية في قطر' : 'EV charging stations in Qatar'}</h1>
       <p class="lead">
         {ar
-          ? `${stations.length} محطة عامة، منها ${fast} للشحن السريع. آخر تحديث للبيانات ${fmtDate(lastCheck, lang)}. للحالة المباشرة استخدم تطبيق ترشيد.`
-          : `${stations.length} public sites, ${fast} of them fast DC. Data last checked ${fmtDate(lastCheck, lang)}. For live availability, use the Tarsheed app.`}
+          ? `وين أشحن سيارتي الكهربائية في الدوحة؟ ${stations.length} محطة عامة نتابعها، منها ${fast} للشحن السريع، وهي مجموعة مختارة لا كل الشبكة الوطنية. آخر تحقق من المصادر ${fmtDate(lastCheck, lang)}. للحالة المباشرة استخدم تطبيق ترشيد.`
+          : `${stations.length} public sites we track, ${fast} of them fast DC: a curated subset, not the whole national network. Sources last checked ${fmtDate(lastCheck, lang)}. For live availability, use the Tarsheed app.`}
       </p>
       <div class="cn-wrap"><ChargeNow lang={lang} autorun /></div>
       <nav class="hub-links" aria-label={ar ? 'تصفح حسب' : 'Browse by'}>
