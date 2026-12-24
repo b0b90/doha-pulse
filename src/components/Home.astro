@@ -65,7 +65,7 @@ const ld = [
 ---
 <Base
   lang={lang}
-  title={ar ? 'نبض الدوحة: محطات شحن السيارات الكهربائية في قطر' : 'DohaPulse: EV charging stations in Qatar and Doha'}
+  title={ar ? 'محطات شحن السيارات الكهربائية في قطر والدوحة | نبض الدوحة' : 'Electric car charging stations in Qatar | DohaPulse'}
   description={SITE.description[lang]}
   alternate={ar ? '/' : '/ar/'}
   jsonLd={ld}
@@ -92,8 +92,8 @@ const ld = [
         )}
         <p class="intro">
           {ar
-            ? 'وين أشحن سيارتي الكهربائية في قطر؟ نتابع 32 محطة عامة في الدوحة ولوسيل والريان والوكرة وطريق سلوى، وهي مجموعة مختارة من شبكة وطنية أكبر بكثير. القدرة والموصلات وملاحظات السعر، وما يمكنك فعله أثناء الشحن.'
-            : 'Where do I charge an electric car in Qatar? We track 32 public stations in Doha, Lusail, Al Rayyan, Al Wakrah and on the Salwa Road: a curated subset of a much larger national network, with rated speed, connectors and honest price notes.'}
+            ? 'تبحث عن شاحن سيارة كهربائية الدوحة أو أي منطقة في قطر؟ نتابع 32 محطة عامة في الدوحة ولوسيل والريان والوكرة وطريق سلوى، وهي مجموعة مختارة من شبكة وطنية أكبر بكثير. القدرة والموصلات وملاحظات السعر، وما يمكنك فعله أثناء الشحن.'
+            : 'Looking for an electric car charging station in Qatar? We track 32 public stations in Doha, Lusail, Al Rayyan, Al Wakrah and on the Salwa Road: a curated subset of a much larger national network, with rated speed, connectors and honest price notes.'}
         </p>
         <ChargeNow lang={lang} />
         <form class="search" action={p('/stations/')} method="get" role="search">

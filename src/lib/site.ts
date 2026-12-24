@@ -23,7 +23,7 @@ export const t = {
     search: 'Area, mall or station name',
     find: 'Find chargers',
     nearMe: 'Near me',
-    allStations: 'See all stations',
+    allStations: 'See all charging stations',
     km: 'km',
   },
   ar: {

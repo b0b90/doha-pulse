@@ -26,7 +26,7 @@ const cat = (g: any) => g.data.tags[0] ?? (ar ? 'أدلة' : 'Guides');
 const [featured, ...rest] = all;
 const ld = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage',
-    name: isNews ? (ar ? 'أخبار الشحن في قطر' : 'Qatar EV charging news') : (ar ? 'أدلة الشحن في قطر' : 'EV charging guides for Qatar'),
+    name: isNews ? (ar ? 'أخبار الشحن في قطر' : 'Qatar EV charging news') : (ar ? 'أدلة الشحن في قطر' : 'EV charger in Qatar: home charger and charging cost guides'),
     url: new URL(p(`/${kind}/`), SITE.url).href, inLanguage: lang },
   { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: all.length,
     itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1,
@@ -38,22 +38,22 @@ const ld = [
 const fimg = featured ? coverImage(featured.data.cover ?? COVERS[featured.id]) : undefined;
 ---
 <Base lang={lang}
-  title={isNews ? (ar ? 'أخبار الشحن والسيارات الكهربائية في قطر' : 'Qatar EV and charging news') : (ar ? 'أدلة شحن السيارات الكهربائية في قطر' : 'EV charging guides for Qatar')}
+  title={isNews ? (ar ? 'أخبار الشحن والسيارات الكهربائية في قطر' : 'Qatar EV and charging news') : (ar ? 'شاحن سيارة كهربائية الدوحة وقطر: أدلة الشحن والتكلفة' : 'EV charger in Qatar: home charger and charging cost guides')}
   description={isNews
     ? (ar ? 'أخبار موثقة ومؤرخة عن شحن السيارات الكهربائية في قطر: كهرماء وترشيد ووقود ومحطات جديدة وتحديثات الدليل.' : 'Sourced, dated news on EV charging in Qatar: Kahramaa, Tarsheed, WOQOD, new chargers and directory updates.')
     : (ar
       ? 'أدلة عملية للقيادة الكهربائية في قطر: الشحن في الدوحة والتكلفة وتطبيق ترشيد وقوانين السكوترات الكهربائية وتجارب سيارات الأجرة ذاتية القيادة.'
-      : 'Practical guides to driving electric in Qatar: charging in Doha, costs, the Tarsheed app, new laws for e-scooters, and robotaxi trials.')}
+      : 'Practical guides to every EV charger in Qatar: charging stations, charging cost, a home EV charger in Qatar, the Tarsheed app and e-scooter laws.')}
   alternate={ar ? `/${kind}/` : `/ar/${kind}/`} jsonLd={ld}>
   <section class="band intro">
     <div class="wrap">
       <p class="ed-kicker on-band">{isNews ? (ar ? 'قطر · سيارات كهربائية' : 'Qatar · Electric vehicles') : (ar ? 'المدونة' : 'The blog')}</p>
-      <h1>{isNews ? (ar ? 'أخبار الشحن في قطر' : 'Qatar charging news') : (ar ? 'أدلة الشحن في قطر' : 'EV charging guides')}</h1>
+      <h1>{isNews ? (ar ? 'أخبار الشحن في قطر' : 'Qatar charging news')  : (ar ? 'أدلة شاحن السيارة الكهربائية في قطر' : 'EV charger guides for Qatar')}</h1>
       <p class="lead">{isNews
         ? (ar ? 'أخبار حقيقية بمصادرها وتواريخها، وتحديثات الدليل عند إضافة محطات.' : 'Real news with sources and dates, plus directory updates when stations are added.')
         : (ar
-          ? 'عملية وموثقة ومؤرخة. نحدّث الدليل عندما تتغير الحقائق ونقول ما الذي تغير.'
-          : 'Practical, sourced and dated. We update a guide when the facts change and say what changed.')}</p>
+          ? 'من العثور على شاحن سيارة كهربائية الدوحة إلى تركيب شاحن منزلي وحساب تكلفة الشحن: أدلة عملية موثقة ومؤرخة.'
+          : 'From finding a charging station to installing a home EV charger in Qatar and working out charging cost: practical, sourced and dated.')}</p>
     </div>
   </section>
 

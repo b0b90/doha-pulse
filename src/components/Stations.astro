@@ -28,10 +28,10 @@ const mapData = stations.map((s) => ({
 
 const title = ar
   ? `محطات شحن السيارات الكهربائية في قطر (${stations.length} محطة)`
-  : `EV charging stations in Qatar: ${stations.length} sites on one map`;
+  : `Electric car charging stations in Qatar: ${stations.length} sites on one map`;
 const description = ar
   ? `محطات شحن السيارات الكهربائية في قطر على خريطة واحدة: ${stations.length} محطة نتابعها في الدوحة ولوسيل وغيرهما، منها ${fast} سريعة، مع القدرة والموصلات والموقع.`
-  : `EV charging stations in Qatar on one map: ${stations.length} tracked sites in Doha, Lusail and beyond, ${fast} of them fast DC, with rated speed, connectors and location.`;
+  : `Find an EV charger in Qatar on one map: electric car charging stations across Qatar, ${stations.length} tracked sites in Doha, Lusail and beyond, ${fast} of them fast DC, with rated speed, connectors and location.`;
 
 const ld = [
   {
@@ -58,10 +58,10 @@ const ld = [
 <Base lang={lang} title={title} description={description} alternate={ar ? '/stations/' : '/ar/stations/'} jsonLd={ld}>
   <section class="band intro">
     <div class="wrap">
-      <h1>{ar ? 'محطات شحن السيارات الكهربائية في قطر' : 'EV charging stations in Qatar'}</h1>
+      <h1>{ar ? 'محطات شحن السيارات الكهربائية في قطر' : 'Electric car charging stations in Qatar'}</h1>
       <p class="lead">
         {ar
-          ? `وين أشحن سيارتي الكهربائية في الدوحة؟ ${stations.length} محطة عامة نتابعها، منها ${fast} للشحن السريع، وهي مجموعة مختارة لا كل الشبكة الوطنية. آخر تحقق من المصادر ${fmtDate(lastCheck, lang)}. للحالة المباشرة استخدم تطبيق ترشيد.`
+          ? `تبحث عن شاحن سيارة كهربائية الدوحة؟ ${stations.length} محطة عامة نتابعها، منها ${fast} للشحن السريع، وهي مجموعة مختارة لا كل الشبكة الوطنية. آخر تحقق من المصادر ${fmtDate(lastCheck, lang)}. للحالة المباشرة استخدم تطبيق ترشيد.`
           : `${stations.length} public sites we track, ${fast} of them fast DC: a curated subset, not the whole national network. Sources last checked ${fmtDate(lastCheck, lang)}. For live availability, use the Tarsheed app.`}
       </p>
       <div class="cn-wrap"><ChargeNow lang={lang} autorun /></div>
