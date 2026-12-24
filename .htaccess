@@ -1,0 +1,48 @@
+# DohaPulse on Hostinger (Apache / LiteSpeed)
+Options -Indexes
+# Mailer send log must never be web-readable (fallback location only;
+# the sender prefers writing it outside the web root)
+<FilesMatch "^dohapulse-(mailer-log\.txt|smtp-config\.json)$">
+  Require all denied
+</FilesMatch>
+AddType text/javascript .mjs
+AddType application/manifest+json .webmanifest
+AddType image/avif .avif
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# Force HTTPS and the bare domain
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://dohapulse.com%{REQUEST_URI} [L,R=301]
+# Add a trailing slash to folder URLs
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/ -d
+RewriteRule ^(.*)$ /$1/ [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org https://www.google-analytics.com; connect-src 'self' https://tiles.openfreemap.org https://www.google-analytics.com https://region1.google-analytics.com; worker-src 'self' blob:; font-src 'self' https://tiles.openfreemap.org; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  # Only Astro's hashed bundles are immutable. Unhashed files (logo, og.png,
+  # vendor MapLibre) get a week, so an update actually reaches visitors.
+  SetEnvIf Request_URI "^/_astro/" HASHED_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED_ASSET
+  <FilesMatch "\.(js|mjs|css|woff2|png|svg|webp|avif|ico)$">
+    Header set Cache-Control "public, max-age=604800" env=!HASHED_ASSET
+  </FilesMatch>
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/xml application/xml text/plain image/svg+xml application/json
+</IfModule>

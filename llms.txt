@@ -1,0 +1,97 @@
+# DohaPulse
+
+> Independent guide to EV charging in Qatar: 32 tracked stations in Doha, Lusail and beyond, rated speeds, connectors, costs in QAR and what to do while you charge.
+
+Independent; not affiliated with Kahramaa or any government body. Every station page states when its data was last checked. We never invent prices, power ratings or plug counts.
+
+## Stations
+
+- [All EV charging stations in Qatar](https://dohapulse.com/stations/): 32 public sites
+- [Arabic station directory](https://dohapulse.com/ar/stations/)
+- [Tesla Supercharger — Doha Festival City](https://dohapulse.com/stations/tesla-supercharger-doha-festival-city/): Doha Festival City, 250 kW CCS2, price not published — check the operator app, sources checked 2026-12-24
+- [Katara Cultural Village](https://dohapulse.com/stations/katara-cultural-village/): Katara, 180 kW CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [The Pearl — Medina Centrale](https://dohapulse.com/stations/the-pearl-medina-centrale/): The Pearl, 180 kW CCS2, price not published — check the operator app, sources checked 2026-12-24
+- [Qatar University Metro Park & Ride](https://dohapulse.com/stations/qatar-university-metro-park-ride/): Qatar University, 150 kW (unverified) CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [WOQOD Bu Samra — Salwa Road](https://dohapulse.com/stations/woqod-bu-samra-salwa-road/): Salwa Road, 150 kW CCS2, price not published — check the operator app, sources checked 2026-12-24
+- [WOQOD Sawda Natheel — Salwa Road](https://dohapulse.com/stations/woqod-sawda-natheel-salwa-road/): Salwa Road, 150 kW CCS2, price not published — check the operator app, sources checked 2026-12-24
+- [Lusail Boulevard](https://dohapulse.com/stations/lusail-boulevard/): Lusail, 100 kW (unverified) CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [General Directorate of Traffic — Madinat Khalifa](https://dohapulse.com/stations/general-directorate-traffic-madinat-khalifa/): Madinat Khalifa, 100 kW CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [Kahramaa Solar PV Station — Mesaimeer](https://dohapulse.com/stations/kahramaa-solar-pv-mesaimeer/): Mesaimeer, 100 kW Combo (CCS)/CHAdeMO, price shown in the tarsheed app, sources checked 2026-12-24
+- [Msheireb Downtown Doha](https://dohapulse.com/stations/msheireb-downtown-doha/): Msheireb, 60 kW (unverified) CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [Place Vendôme Mall — Lusail](https://dohapulse.com/stations/place-vendome-mall-lusail/): Lusail, 60 kW (unverified) CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [Souq Waqif Car Park](https://dohapulse.com/stations/souq-waqif-car-park/): Souq Waqif, 50 kW (unverified) CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [Hamad International Airport — East Car Park](https://dohapulse.com/stations/hamad-international-airport-east-car-park/): Hamad International Airport, 50 kW CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [Legtaifiya Metro Station](https://dohapulse.com/stations/legtaifiya-metro-station/): Legtaifiya, 50 kW (unverified) CCS2, price shown in the tarsheed app, sources checked 2026-12-24
+- [Doha Festival City — Kahramaa Chargers](https://dohapulse.com/stations/doha-festival-city-kahramaa/): Doha Festival City, 50 kW plug unconfirmed, complimentary at launch (dec 2022) — check current terms in the app, sources checked 2026-12-24
+- [Darb Al Andalus — Monoprix P3 Parking](https://dohapulse.com/stations/darb-al-andalus-monoprix-parking/): The Pearl, 50 kW CCS2/Type 2/CHAdeMO, price not published — check the operator app, sources checked 2026-12-24
+- [Qatar National Library](https://dohapulse.com/stations/qatar-national-library/): Education City, 50 kW plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Fire Station Museum](https://dohapulse.com/stations/fire-station-museum/): Al Bidda, 50 kW plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Crescent Park — Lusail](https://dohapulse.com/stations/crescent-park-lusail/): Lusail, 22 kW (unverified) Type 2, price shown in the tarsheed app, sources checked 2026-12-24
+- [Mall of Qatar](https://dohapulse.com/stations/mall-of-qatar/): Al Rayyan, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Ezdan Mall Al Wakra](https://dohapulse.com/stations/ezdan-mall-al-wakra/): Al Wakrah, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Qatar Science and Technology Park](https://dohapulse.com/stations/qatar-science-technology-park/): Education City, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Qatar Scientific Club](https://dohapulse.com/stations/qatar-scientific-club/): Mesaimeer, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Al-Mujadilah Center and Mosque for Women](https://dohapulse.com/stations/al-mujadilah-center-mosque/): Education City, power unconfirmed plug unconfirmed, price not published — check the operator app, sources checked 2026-12-24
+- [Qatar Foundation Headquarters](https://dohapulse.com/stations/qatar-foundation-headquarters/): Education City, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Doha Corniche — MIA Park area](https://dohapulse.com/stations/doha-corniche-mia-park/): Doha Corniche, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Lusail Marina Promenade](https://dohapulse.com/stations/lusail-marina-promenade/): Lusail, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Museum of Islamic Art](https://dohapulse.com/stations/museum-of-islamic-art/): Doha Corniche, power unconfirmed plug unconfirmed, price not published — check the operator app, sources checked 2026-12-24
+- [Alfardan Towers — Al Dafna](https://dohapulse.com/stations/alfardan-towers-al-dafna/): Al Dafna, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Kahramaa Awareness Park](https://dohapulse.com/stations/kahramaa-awareness-park/): Al Thumama, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Kahramaa Main Building](https://dohapulse.com/stations/kahramaa-main-building/): West Bay, power unconfirmed plug unconfirmed, price shown in the tarsheed app, sources checked 2026-12-24
+- [Ministry of Transport](https://dohapulse.com/stations/ministry-of-transport/): West Bay, power unconfirmed plug unconfirmed, price not published — check the operator app, sources checked 2026-12-24
+
+## Browse by area and type
+
+- [EV charging stations in Lusail](https://dohapulse.com/stations/lusail/): 4 stations
+- [Fast DC EV chargers in Doha and Qatar (50 kW+)](https://dohapulse.com/stations/fast-dc/): 18 stations
+- [EV charging at malls in Doha and Lusail](https://dohapulse.com/stations/malls/): 5 stations
+- [EV charging at Doha Metro park and ride stations](https://dohapulse.com/stations/metro/): 2 stations
+- [24-hour EV charging stations in Doha](https://dohapulse.com/stations/24-hours/): 2 stations
+- [CCS2 EV charging stations in Qatar](https://dohapulse.com/stations/ccs2/): 14 stations
+- [Kahramaa Tarsheed EV charging stations in Qatar](https://dohapulse.com/stations/kahramaa-tarsheed/): 24 stations
+- [Tesla Supercharger in Doha, Qatar](https://dohapulse.com/stations/tesla/): 1 stations
+- [WOQOD EV charging stations in Qatar](https://dohapulse.com/stations/woqod/): 2 stations
+
+## Guides
+
+- [Buying an electric car in Qatar in 2026](https://dohapulse.com/guides/buying-electric-car-qatar-2026/): Buying an EV in Qatar in 2026: charging access first, official brands, incentives we could not verify, warranty questions and total-cost method.
+- [Charging a BYD in Qatar: plugs, apps, adapters](https://dohapulse.com/guides/byd-charging-qatar/): Where and how to charge a BYD in Qatar: official Mannai cars, CCS2 public charging, GB/T import adapter risks, home charging and cost checks.
+- [CCS2, CHAdeMO or Type 2? EV plugs in Qatar](https://dohapulse.com/guides/ccs2-chademo-type-2-connectors-qatar/): Which EV plug does Qatar use? CCS2 for DC fast charging, Type 2 for AC, CHAdeMO at a few sites, plus GB/T and US-import adapter warnings.
+- [EV charging cost in Qatar: free or paid?](https://dohapulse.com/guides/ev-charging-cost-qatar-free-or-paid/): Is EV charging free in Qatar? No single published public tariff was found. Home cost by Kahramaa tier, app pricing, and how to work out your real cost.
+- [EV charging at Hamad Airport, malls and hotels](https://dohapulse.com/guides/ev-charging-hamad-airport-malls-hotels-doha/): EV charging at Hamad International Airport East Car Park, Doha Festival City, Mall of Qatar, Katara and Lusail: where, how fast, and what to check first.
+- [EV charging stations in Qatar: where to charge](https://dohapulse.com/guides/ev-charging-stations-qatar-where-to-charge/): Where to charge an electric car in Qatar, by area: Doha, Lusail, The Pearl, malls, airport and Salwa Road, with honest speeds and app checks.
+- [EVs in Qatar summer heat: range and battery care](https://dohapulse.com/guides/ev-summer-heat-qatar-battery-range/): Do electric cars work in Qatar summer heat? Temporary range loss, parking, pre-cooling while plugged in, charging habits and questions for the dealer.
+- [Home EV charger in Qatar: Kahramaa approval steps](https://dohapulse.com/guides/home-ev-charger-installation-qatar-kahramaa-approval/): Installing a home EV charger in Qatar needs Kahramaa approval first: AC only, max 22 kW, certified contractor via KMSP. Villa, compound and tower paths explained.
+- [How to charge an electric car in Doha](https://dohapulse.com/guides/how-to-charge-ev-doha/): One operator, one app, no single published price. How charging an EV in Doha works: Tarsheed, speeds, connectors and what it costs.
+- [Doha robotaxis phase two: what the trial is](https://dohapulse.com/guides/karwa-robotaxi-phase-two/): Two Level-4 electric robotaxis run supervised trial routes on the Corniche, Souq Waqif and West Bay. What phase two means, and what it is not.
+- [Qatar EV targets: 10% sales and 1,000 chargers by 2030](https://dohapulse.com/guides/qatar-ev-targets-2030-1000-chargers/): Qatar's EV targets explained: 10% of vehicle sales by 2030, 1,000+ charging stations by 2030, electric buses, and which numbers to retire.
+- [Qatar e-scooter law 2026: registration and helmets](https://dohapulse.com/guides/qatar-scooter-law-2026/): Traffic Law No. 19 of 2026 covers e-scooters and e-bikes for the first time. From 19 December 2026: registration, plates and a helmet.
+- [Tarsheed Smart EV app: register, charge, pay](https://dohapulse.com/guides/tarsheed-smart-ev-app-guide/): How to register for the Tarsheed Smart EV Charging app in Qatar, read green orange and grey, start a charge, see the price and report a fault.
+- [Tesla charging in Qatar: Supercharger and home](https://dohapulse.com/guides/tesla-charging-qatar-supercharger-guide/): Tesla charging in Qatar: one Supercharger site at Doha Festival City, 12 stalls up to 250 kW, fault reports, home AC rules and Kahramaa backup options.
+- [WOQOD EV charging stations in Qatar: the list](https://dohapulse.com/guides/woqod-ev-charging-stations-guide/): Which WOQOD petrol stations have EV chargers in Qatar? WOQOD reports 22-25 chargers at 19 stations; we track Bu Samra and Sawda Natheel on Salwa Road.
+
+## News
+
+- [AEMOB Forum 2026 brings e-mobility leaders to Doha](https://dohapulse.com/news/aemob-forum-doha-2026/): The second Autonomous e-Mobility Forum ran in Doha in September 2026. Keynote fleet and charger claims are attributed claims, not new official totals.
+- [BYD ATTO 8 launched in Qatar through Mannai](https://dohapulse.com/news/byd-atto-8-qatar-launch-2025/): Mannai launched the seven-seat BYD ATTO 8 in Qatar in December 2025. Launch claims are manufacturer claims; charging plug and warranty need written confirmation.
+- [DohaPulse tracked 17 chargers, incl. Salwa Road](https://dohapulse.com/news/dohapulse-17-stations-salwa-road/): Directory update: WOQOD Bu Samra and WOQOD Sawda Natheel join the map, plus a CHAdeMO option at Darb Al Andalus. What changed and what is still unconfirmed.
+- [Hamad Airport opens first public EV chargers](https://dohapulse.com/news/hamad-airport-first-public-ev-chargers-2026/): A 50 kW fast charger in the East car park can serve two cars at once and is linked to the Tarsheed Smart EV app.
+- [Kahramaa expands EV charging, urges app checks](https://dohapulse.com/news/kahramaa-expands-ev-charging-network-app-2026/): Kahramaa says it is adding chargers and backing them with a colour-coded app, a 24-hour control room and maintenance every three months.
+- [Kahramaa updates home charger approval rules](https://dohapulse.com/news/kahramaa-home-charger-procedures-2025/): Kahramaa now requires prior approval via KMSP for home EV chargers: AC only, max 22 kW, certified contractor. What villa and tower residents must do.
+- [PwC: Qatar BEV sales forecast to reach 14.4% by 2035](https://dohapulse.com/news/pwc-qatar-ev-forecast-2035/): PwC forecasts battery-electric cars rising from 1.1% of Qatar sales in 2024 to 14.4% in 2035, with 1,000+ charging stations targeted by 2030.
+- [Qatar passes 300 fast EV chargers, Kahramaa tells owners](https://dohapulse.com/news/qatar-passes-300-fast-ev-chargers-2025/): Kahramaa said more than 300 fast chargers were installed nationwide by August 2025, with more planned in residential areas, malls and public parking.
+- [Qatar Free Zones and BYD sign MoU for a regional EV hub](https://dohapulse.com/news/qfz-byd-regional-hub-mou-2026/): Qatar Free Zones and BYD will explore a phased regional presence, starting with trade, service, training and technology. Charging is also in scope.
+- [Tarsheed charging platform recognised by Gartner](https://dohapulse.com/news/tarsheed-platform-gartner-recognition-2025/): Kahramaa's Smart EV Charging Platform was recognised in Gartner's Eye on Innovation awards as APAC runner-up, with 130+ stations integrated at that date.
+- [Tesla opens Cybertruck orders in Qatar](https://dohapulse.com/news/tesla-cybertruck-orders-qatar-2025/): Tesla opened Cybertruck configuration and orders in Qatar in October 2025, with AWD and Cyberbeast pricing reported. Delivery status needs rechecking.
+- [WOQOD: 25 EV chargers at 19 petrol stations](https://dohapulse.com/news/woqod-25-ev-chargers-19-stations-2025/): In its nine-month results announcement, WOQOD said installation of 25 electric-vehicle chargers at 19 petrol stations with Kahramaa was complete.
+- [XPENG officially enters Qatar via Almana](https://dohapulse.com/news/xpeng-qatar-launch-2025/): XPENG entered Qatar through Almana Group and Pioneer Motors, introducing G6 and G9. Qatar prices and specs must come from the local seller, not UAE listings.
+
+## Tools
+
+- [EV charging cost calculator (QAR)](https://dohapulse.com/tools/charging-cost/)
+
+## Optional
+
+- [About and how we verify](https://dohapulse.com/about/)
+- [RSS feed](https://dohapulse.com/rss.xml)
